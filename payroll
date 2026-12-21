@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payroll System</title>
+<meta name="claude:search" content="A payroll system with a dashboard. Manage employees, run payroll for each pay period with overtime, bonuses and deductions, and review totals and trends. Clean card layout with tabs; works like a simple HR or payroll app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1c2430;--mu:#6b7686;--bd:#e3e7ed;--ac:#2563eb;--ac2:#e8f0fe;--ok:#15803d;--bad:#b91c1c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1a1f26;--tx:#e8ecf1;--mu:#93a0b2;--bd:#2a313b;--ac:#6ea0ff;--ac2:#1e2a40;--ok:#4ade80;--bad:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111418;--card:#1a1f26;--tx:#e8ecf1;--mu:#93a0b2;--bd:#2a313b;--ac:#6ea0ff;--ac2:#1e2a40;--ok:#4ade80;--bad:#f87171;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:16px 20px 0;max-width:1100px;margin:auto}
+h1{font-size:20px;margin:0 0 12px}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--bd)}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;color:var(--mu);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--ac);border-color:var(--ac)}
+main{max-width:1100px;margin:auto;padding:16px 20px 40px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
+.k{color:var(--mu);font-size:13px}.v{font-size:24px;font-weight:700;margin-top:2px}
+h2{font-size:16px;margin:0 0 10px}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.03em}
+td.n,th.n{text-align:right}
+input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;width:100%}
+td input{width:90px;padding:5px 7px;text-align:right}
+label{display:block;font-size:13px;color:var(--mu)}
+.f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+button.g{background:var(--ac2);color:var(--ac)}
+button.l{background:none;border:0;color:var(--ac);cursor:pointer;font:inherit;padding:2px 6px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.bar span:first-child{width:110px;color:var(--mu);overflow:hidden;text-overflow:ellipsis}
+.bar i{display:block;height:14px;background:var(--ac);border-radius:4px;min-width:2px}
+.cols{display:flex;align-items:flex-end;gap:10px;height:140px}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mu)}
+.cols i{display:block;width:100%;max-width:44px;background:var(--ac);border-radius:5px 5px 0 0}
+.em{color:var(--mu);padding:14px 0}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.tot td{font-weight:700;border-top:2px solid var(--bd)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.mod{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;width:100%;max-width:460px;max-height:90vh;overflow:auto}
+.mod .f{grid-template-columns:1fr}
+button:disabled{opacity:.4;cursor:not-allowed}
+textarea{width:100%;height:90px;font:12px monospace;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<header><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h1>Payroll System</h1><div id="who" class="k"></div></div>
+<nav id="nav"></nav></header>
+<main id="app"></main>
+<script>
+var KEY='payroll_v1',tab='dash',editId=null,adding=false,runRows={};
+var S={emps:[{id:1,last:'Santos',first:'Maria',mid:'Lopez',dept:'Operations',pos:'Operations Manager',type:'monthly',rate:32000,comp:{allow:2000,comm:0,bonus:0,m13:0,oth:0}},{id:2,last:'Cole',first:'James',mid:'',dept:'Sales',pos:'Sales Executive',type:'monthly',rate:28000,comp:{allow:1500,comm:3000,bonus:0,m13:0,oth:0}},{id:3,last:'Reyes',first:'Ana',mid:'Cruz',dept:'Support',pos:'Support Agent',type:'daily',rate:1200,comp:{allow:500,comm:0,bonus:0,m13:0,oth:0}}],runs:[],cfg:{cur:'₱',div:1,ot:1.25,soc:4.5,hlth:2.5,pag:200},nid:4};
+try{var x=localStorage.getItem(KEY);if(x){S=JSON.parse(x);if(S.cfg.cur==='$'){S.cfg.cur='₱'}S.emps.forEach(function(e){if(e.last===undefined){var p=(e.name||'').split(' ');e.last=p.length>1?p.pop():'';e.first=p.join(' ');e.mid='';e.pos='';if(e.type==='hourly'){e.type='daily';e.rate=e.rate*8}e.comp={}}})}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function fn(e){return e.last+', '+e.first+(e.mid?' '+e.mid:'')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function m(n){return S.cfg.cur+(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function num(v){v=parseFloat(v);return isNaN(v)?0:v}
+function calc(e,r){var c=S.cfg,base,hr;
+ if(e.type==='daily'){hr=e.rate/8;base=e.rate*((r.hrs===undefined?curDays():num(r.hrs))+num(r.pl))}else{hr=e.rate*12/2080;base=Math.max(0,e.rate/c.div-num(r.ul)*(e.rate/c.div)/Math.max(1,curDays()))}
+ var cp=e.comp||{},al=cv(cp.allow,r.al),cm=cv(cp.comm,r.cm),bn=cv(cp.bonus,r.bn),m13=cv(cp.m13,r.m13),co=cv(cp.oth,r.co),oc=al+cm+bn+m13+co;var ot=hr*c.ot*num(r.ot),gross=base+ot+oc;
+ var soc=Math.round(sss((gross-m13)*c.div)/c.div*100)/100,hl=gross*c.hlth/100,pg=num(c.pag),tx=wtax(gross-soc-hl-pg,c.div),l1=num(r.lo1),l2=num(r.lo2),l3=num(r.lo3),oth=l1+l2+l3;
+ return{base:base,ot:ot,al:al,cm:cm,bn:bn,m13:m13,co:co,gross:gross,soc:soc,hl:hl,pag:pg,tax:tx,lo1:l1,lo2:l2,lo3:l3,oth:oth,ded:soc+hl+pg+tx+oth,net:gross-soc-hl-pg-tx-oth}}
+var tabs=[['dash','Dashboard'],['emp','Employees'],['run','Run payroll'],['hist','History'],['set','Settings'],['usr','Users'],['db','Database']];
+function nav(){$('who').innerHTML=ME?esc(ME.name)+' · '+RL[ME.role]+' <button class="l" onclick="go(&quot;pw&quot;)">Password</button><button class="l" onclick="logout()">Log out</button>':'';$('nav').innerHTML=!ME||ME.must?'':tabs.filter(function(t){return can(t[0])}).map(function(t){return'<button class="'+(t[0]===tab?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')}
+function go(t){tab=t;pend=null;render()}
+function render(){if(!ME){nav();$('app').innerHTML=loginV()+(rdone?'<div class="ov"><div class="mod" style="text-align:center"><h2>Restoration complete</h2><p>Your data has been restored successfully. Please log in to continue.</p><button class="b" onclick="closeRd()">Log in</button></div></div>':'')+(tmpPw?'<div class="ov"><div class="mod" style="text-align:center"><h2>Password reset</h2><p>Temporary password for <b>'+esc(tmpPw.u)+'</b>:</p><p style="font:700 22px monospace;user-select:all;margin:10px 0">'+esc(tmpPw.p)+'</p><p class="k">Share it with the user. They will be asked to set a new password at their next login.</p><button class="b" onclick="tmpPw=null;render()">Go to log in</button></div></div>':'');return}
+if(ME.must){nav();$('app').innerHTML=pwV(true);return}
+if(!can(tab))tab='dash';nav();$('app').innerHTML={dash:dash,emp:emp,run:run,hist:hist,set:set,usr:usr,db:dbv,pw:function(){return pwV(false)}}[tab]();if(tab==='run')sumRun()}
+function dash(){var A=AR(),L=A[A.length-1],h='';
+ h+='<div class="grid"><div class="card"><div class="k">Employees</div><div class="v">'+S.emps.length+'</div></div>';
+ h+='<div class="card"><div class="k">Monthly base payroll (est.)</div><div class="v">'+m(S.emps.reduce(function(a,e){return a+(e.type==='monthly'?e.rate:e.rate*22)},0))+'</div></div>';
+ h+='<div class="card"><div class="k">Last run gross</div><div class="v">'+(L?m(L.gross):'—')+'</div></div>';
+ h+='<div class="card"><div class="k">Last run net pay</div><div class="v">'+(L?m(L.net):'—')+'</div></div></div>';
+ if(!L)return h+'<div class="card"><h2>Welcome</h2><div class="em">No payroll runs yet. Add your employees, then open “Run payroll” to process your first period. This dashboard updates automatically after every run.</div></div>';
+ var rs=A.slice(-6),mx=Math.max.apply(null,rs.map(function(r){return r.gross}));
+ h+='<div class="card"><h2>Gross pay, recent runs</h2><div class="cols">'+rs.map(function(r){return'<div><i style="height:'+Math.max(4,r.gross/mx*100)+'%"></i>'+esc(r.period)+'</div>'}).join('')+'</div></div>';
+ var d={};L.rows.forEach(function(r){d[r.dept]=(d[r.dept]||0)+r.gross});var dm=Math.max.apply(null,Object.keys(d).map(function(k){return d[k]}));
+ h+='<div class="card"><h2>Last run by department ('+esc(L.period)+')</h2>'+Object.keys(d).map(function(k){return'<div class="bar"><span>'+esc(k)+'</span><i style="width:'+d[k]/dm*60+'%"></i><span>'+m(d[k])+'</span></div>'}).join('')+'</div>';
+ h+='<div class="card"><h2>Last run deductions</h2><div class="grid"><div><div class="k">SSS</div><b>'+m(L.soc)+'</b></div><div><div class="k">PhilHealth</div><b>'+m(L.hl)+'</b></div><div><div class="k">Pag-IBIG</div><b>'+m(L.pag)+'</b></div><div><div class="k">W/tax</div><b>'+m(L.tax)+'</b></div><div><div class="k">Loans</div><b>'+m(L.oth)+'</b></div></div></div>';
+ return h}
+function emp(){var e=S.emps.filter(function(x){return x.id===editId})[0]||{last:'',first:'',mid:'',dept:'',pos:'',type:'monthly',rate:'',comp:{}};var cp=e.comp||{};
+ var h=can('empw')?'<div style="margin-bottom:12px"><button class="b" onclick="adding=true;render()">+ Add employee</button></div>':'';
+ if(adding||editId)h+='<div class="ov" onclick="if(event.target===this)closeM()"><div class="mod"><h2>'+(editId?'Edit employee':'Add employee')+'</h2><div class="f">'
+ +'<div><label>Last name</label><input id="el" value="'+esc(e.last)+'"></div><div><label>First name</label><input id="ef" value="'+esc(e.first)+'"></div><div><label>Middle name</label><input id="em" value="'+esc(e.mid||'')+'"></div>'
+ +'<div><label>Department</label><input id="ed" value="'+esc(e.dept)+'"></div><div><label>Position</label><input id="ep" value="'+esc(e.pos||'')+'"></div>'
+ +'<div><label>Pay type</label><select id="et"><option value="monthly"'+(e.type==='monthly'?' selected':'')+'>1. Monthly</option><option value="daily"'+(e.type==='daily'?' selected':'')+'>2. Daily</option></select></div>'
+ +'<div><label>Basic pay (monthly salary or daily rate)</label><input id="er" type="number" min="0" step="0.01" value="'+e.rate+'"></div>'+'<div style="font-weight:700;margin-top:6px">Other forms of compensation <span class="k" style="font-weight:400">(per pay period)</span></div>'+'<div><label>Allowance</label><input id="ca" type="number" min="0" step="0.01" value="'+(cp.allow||0)+'"></div><div><label>Commission</label><input id="cc" type="number" min="0" step="0.01" value="'+(cp.comm||0)+'"></div><div><label>Bonus</label><input id="cb" type="number" min="0" step="0.01" value="'+(cp.bonus||0)+'"></div><div><label>13th month pay</label><input id="c13" type="number" min="0" step="0.01" value="'+(cp.m13||0)+'"></div><div><label>Others</label><input id="co" type="number" min="0" step="0.01" value="'+(cp.oth||0)+'"></div>'
+ +'<div><button class="b" onclick="saveEmp()">'+(editId?'Save changes':'Add')+'</button> <button class="b g" onclick="closeM()">Cancel</button></div></div></div></div>';
+ h+='<div class="card sc"><table><tr><th>Name</th><th>Department</th><th>Position</th><th>Pay type</th><th class="n">Basic pay</th><th></th></tr>';
+ h+=S.emps.map(function(x){return'<tr><td>'+esc(fn(x))+'</td><td>'+esc(x.dept)+'</td><td>'+esc(x.pos||'')+'</td><td>'+(x.type==='daily'?'Daily':'Monthly')+'</td><td class="n">'+m(x.rate)+'</td><td class="n">'+(can('empw')?'<button class="l" onclick="editId='+x.id+';render();scrollTo(0,0)">Edit</button>':'')+(can('empd')?'<button class="l bad" onclick="delEmp('+x.id+')">Remove</button>':'')+'</td></tr>'}).join('')+'</table>'+(S.emps.length?'':'<div class="em">No employees yet.</div>')+'</div>';
+ return h}
+function saveEmp(){var n=$('el').value.trim(),f1=$('ef').value.trim(),r=num($('er').value);if(!n||!f1||r<=0){$('el').style.borderColor=n?'':'var(--bad)';$('ef').style.borderColor=f1?'':'var(--bad)';$('er').style.borderColor=r>0?'':'var(--bad)';return}
+ var o={last:n,first:f1,mid:$('em').value.trim(),pos:$('ep').value.trim(),dept:$('ed').value.trim()||'General',type:$('et').value,rate:r,comp:{allow:num($('ca').value),comm:num($('cc').value),bonus:num($('cb').value),m13:num($('c13').value),oth:num($('co').value)}};
+ if(editId){S.emps.forEach(function(x){if(x.id===editId)Object.assign(x,o)})}else{o.id=S.nid++;S.emps.push(o)}
+ editId=null;adding=false;save();render()}
+function closeM(){editId=null;adding=false;render()}
+function delEmp(id){S.emps=S.emps.filter(function(x){return x.id!==id});delete runRows[id];save();render()}
+function run(){var d=new Date(),p=d.toLocaleString('en',{month:'short',year:'numeric'});
+ if(!S.emps.length)return'<div class="card em">Add employees first.</div>';
+ var h='<div class="card"><div class="f"><div><label>Pay period: from</label><input id="pf" type="date" value="'+(PP.f||iso(new Date(d.getFullYear(),d.getMonth(),1)))+'" onchange="PP.f=this.value;render()"></div><div><label>Pay period: to</label><input id="pt" type="date" value="'+(PP.t||iso(new Date(d.getFullYear(),d.getMonth()+1,0)))+'" onchange="PP.t=this.value;render()"></div><div><button class="b" onclick="finalize()">'+(ME.role==='admin'?'Finalize &amp; save run':'Submit for approval')+'</button></div></div><div class="k" style="margin-top:8px">Days per payroll: <b>'+curDays()+'</b> (days in the pay period less every '+RD()+')</div><div id="pe2" class="bad" style="margin-top:8px"></div></div>';
+ h+='<div class="card sc"><table><tr><th style="white-space:nowrap">Actions<div style="margin-top:4px"><button class="l" onclick="hdrEdit()">1. Edit</button><button class="b" style="padding:4px 12px" onclick="hdrSave()">2. Save</button></div></th><th>Employee</th><th class="n">Days worked</th><th class="n">Paid leave (days)</th><th class="n">Unpaid leave (days)</th><th class="n">OT hours</th>'+CKL.map(function(l){return'<th class="n">'+l+'</th>'}).join('')+'</tr>';
+ h+=S.emps.map(function(e){var r=runRows[e.id]||(runRows[e.id]={ot:0,pl:0,ul:0,al:0,cm:0,bn:0,m13:0,co:0,lo1:0,lo2:0,lo3:0});
+  return'<tr'+(edId===e.id?' style="background:var(--ac2)"':'')+'><td style="white-space:nowrap">'+rb(e.id,r)+'</td><td>'+esc(fn(e))+'<div class="k">'+(e.type==='daily'?'Daily basic pay':'Monthly basic pay')+'</div></td><td class="n">'+(e.type==='daily'?inp(e.id,'hrs',r.hrs===undefined?curDays():r.hrs):'<span id="dw'+e.id+'"></span>')+'</td><td class="n">'+inp(e.id,'pl',r.pl||0)+'</td><td class="n">'+inp(e.id,'ul',r.ul||0)+'</td><td class="n">'+inp(e.id,'ot',r.ot)+'</td>'+CK.map(function(k){return(/^lo/.test(k)||(CM[k]&&!(num((e.comp||{})[CM[k]])>0)))?'<td class="n">'+inp(e.id,k,(r[k]||0))+'</td>':'<td class="n" id="c_'+k+'_'+e.id+'"></td>'}).join('')+'</tr>'}).join('');
+ return h+'<tr class="tot"><td></td><td>Total</td><td></td><td></td><td></td><td></td>'+CK.map(function(k){return'<td class="n" id="t_'+k+'"></td>'}).join('')+'</tr></table></div>'}
+function inp(id,f,v){return'<input type="number" min="0" step="any" value="'+v+'"'+(edId!==id?' disabled':'')+' oninput="runRows['+id+'].'+f+'=this.value;sumRun()">'}
+function rb(id,r){return'<label style="white-space:nowrap;cursor:pointer"><input type="radio" name="rsel" style="width:auto;padding:0"'+(selId===id?' checked':'')+' onclick="pick('+id+')"> Select</label><div class="k" style="color:'+(edId===id?'var(--ac)':'var(--ok)')+'">'+(edId===id?'Editing':r.sv?'✓ Saved':'')+'</div>'}
+function rr(){var q=document.querySelector('.sc'),x=q?q.scrollLeft:0,y=window.scrollY;render();var q2=document.querySelector('.sc');if(q2)q2.scrollLeft=x;window.scrollTo(0,y)}
+function pm(t,ok){var e=$('pe2');if(e){e.className=ok?'ok':'bad';e.textContent=t}}
+function pick(id){if(edId!==null&&edId!==id){rr();pm('Save the employee you are editing first.');return}selId=id;rr()}
+function hdrEdit(){if(selId===null){pm('Select an employee first.');return}if(edId!==null&&edId!==selId){pm('Save the employee you are editing first.');return}edId=selId;runRows[selId].sv=false;rr()}
+function hdrSave(){if(edId===null){pm('Nothing to save. Select an employee and click Edit.');return}runRows[edId].sv=true;edId=null;rr();pm('Saved.',1)}
+function rowSet(id,v){var q=document.querySelector('.sc'),x=q?q.scrollLeft:0,y=window.scrollY;runRows[id].lk=v;render();var q2=document.querySelector('.sc');if(q2)q2.scrollLeft=x;window.scrollTo(0,y)}
+function rowEdit(id){rowSet(id,false)}
+function rowSave(id){rowSet(id,true)}
+function sumRun(){var t={};CK.forEach(function(k){t[k]=0});S.emps.forEach(function(e){var c=calc(e,runRows[e.id]||{});CK.forEach(function(k){t[k]+=c[k];var el=$('c_'+k+'_'+e.id);if(el)el.textContent=m(c[k])});var dw=$('dw'+e.id);if(dw){var rr=runRows[e.id]||{};dw.textContent=Math.round(Math.max(0,curDays()-num(rr.pl)-num(rr.ul))*100)/100}
+ });
+ CK.forEach(function(k){var el=$('t_'+k);if(el)el.textContent=m(t[k])})}
+function RD(){return['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][S.cfg.rest||0]}
+function cntDays(a,b){if(!a||!b||b<a)return 0;var x=a.split('-'),y=b.split('-'),s=new Date(+x[0],x[1]-1,+x[2]),e=new Date(+y[0],y[1]-1,+y[2]),n=0,r=S.cfg.rest||0;for(;s<=e;s.setDate(s.getDate()+1)){if(s.getDay()!==r)n++}return n}
+function curDays(){var d=new Date();return cntDays(PP.f||iso(new Date(d.getFullYear(),d.getMonth(),1)),PP.t||iso(new Date(d.getFullYear(),d.getMonth()+1,0)))}
+function iso(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+function fmtP(s){var a=s.split('-');return new Date(+a[0],a[1]-1,+a[2]).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'})}
+function finalize(){var pf=$('pf').value,pt=$('pt').value;if(!pf||!pt){$('pe2').textContent='Enter the pay period dates (from and to).';return}if(pt<pf){$('pe2').textContent='The end date cannot be earlier than the start date.';return}if(edId!==null){$('pe2').textContent='Click Save for the employee you are editing first.';return}var rows=[],T={gross:0,net:0,soc:0,hl:0,pag:0,tax:0,oth:0};
+ S.emps.forEach(function(e){var c=calc(e,runRows[e.id]||{});var q={name:fn(e),dept:e.dept};CK.forEach(function(k){q[k]=c[k]});rows.push(q);T.gross+=c.gross;T.net+=c.net;T.soc+=c.soc;T.hl+=c.hl;T.pag+=c.pag;T.tax+=c.tax;T.oth+=c.oth});
+ S.runs.push(Object.assign({period:fmtP(pf)+' to '+fmtP(pt),pf:pf,pt:pt,date:new Date().toISOString().slice(0,10),status:ME.role==='admin'?'approved':'pending',by:ME.name,rows:rows},T));
+ runRows={};edId=selId=null;PP.f=PP.t=null;save();tab=ME.role==='admin'?'dash':'hist';render()}
+function hist(){if(!S.runs.length)return'<div class="card em">No saved runs yet.</div>';
+ return S.runs.slice().reverse().map(function(r,i){var ix=S.runs.length-1-i;return'<div class="card sc"><div style="display:flex;justify-content:space-between;gap:8px"><h2>'+esc(r.period)+' <span class="k">· '+r.date+(r.by?' · by '+esc(r.by):'')+'</span> '+(r.status==='pending'?'<span class="bad">Pending approval</span>':r.status==='rejected'?'<span class="bad">Rejected by '+esc(r.ap||'')+'</span>':'<span class="ok">Approved'+(r.ap?' by '+esc(r.ap):'')+'</span>')+'</h2><div>'+(r.status==='pending'&&can('appr')?'<button class="l" onclick="appr('+ix+',1)">Approve</button><button class="l bad" onclick="appr('+ix+',0)">Reject</button>':'')+(can('histd')?'<button class="l bad" onclick="S.runs.splice('+ix+',1);save();render()">Delete run</button>':'')+'</div></div><table><tr><th>Employee</th><th>Department</th>'+CKL.map(function(l){return'<th class="n">'+l+'</th>'}).join('')+'</tr>'
+ +r.rows.map(function(x){return'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.dept)+'</td>'+CK.map(function(k){return'<td class="n">'+mv(x,k)+'</td>'}).join('')+'</tr>'}).join('')
+ +'<tr class="tot"><td>Total</td><td></td>'+CK.map(function(k){return'<td class="n">'+(r.rows.some(function(x){return x[k]===undefined})?'—':m(r.rows.reduce(function(a,x){return a+x[k]},0)))+'</td>'}).join('')+'</tr></table></div>'}).join('')}
+function set(){var c=S.cfg;function f(id,l,v,s){return'<div><label>'+l+'</label><input id="'+id+'" type="number" step="'+(s||'0.01')+'" value="'+v+'"></div>'}
+ return'<div class="card"><h2>Payroll settings</h2><p class="k">Update these any time. They apply to future payroll calculations and the dashboard.</p><div class="f"><div><label>Currency symbol</label><input id="sc" value="'+esc(c.cur)+'"></div>'
+ +'<div><label>Payroll frequency (selects the W/tax table)</label><select id="sd"><option value="1"'+(c.div==1?' selected':'')+'>Monthly</option><option value="2"'+(c.div==2?' selected':'')+'>Semi-monthly</option><option value="4.3333"'+(c.div==4.3333?' selected':'')+'>Weekly</option><option value="21.75"'+(c.div==21.75?' selected':'')+'>Daily</option></select></div>'
+ +'<div><label>Rest day (not counted in the days per payroll)</label><select id="sx">'+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map(function(n,i){return'<option value="'+i+'"'+((c.rest||0)===i?' selected':'')+'>'+n+'</option>'}).join('')+'</select></div>'+f('so','Overtime multiplier',c.ot)+f('sh','PhilHealth contribution %',c.hlth)+f('sp','Pag-IBIG contribution (amount per pay period)',c.pag||0)
+ +'<div><button class="b" onclick="saveSet()">Save settings</button></div></div><div id="sm" style="margin-top:10px;font-weight:600"></div></div>'
+ +taxV()+sssV()+'<div class="card"><h2>Data</h2><button class="b g" onclick="resetAll()">Reset all data</button> <span class="k">Clears employees and history stored in this browser.</span></div>'}
+function saveSet(){S.cfg={cur:$('sc').value||'$',div:+$('sd').value,rest:+$('sx').value,ot:num($('so').value),hlth:num($('sh').value),pag:num($('sp').value)};save();render();var e=$('sm');if(e){e.className='ok';e.textContent='✓ Changes have been made. Your settings were saved.'}}
+function resetAll(){S.emps=[];S.runs=[];runRows={};save();render()}
+var ME=null,RL={admin:'Administrator',user:'User',approver:'Approver'};
+var ACL={admin:{dash:1,emp:1,empw:1,empd:1,run:1,hist:1,appr:1,histd:1,set:1,usr:1,db:1},user:{dash:1,emp:1,empw:1,run:1,hist:1},approver:{dash:1,emp:1,hist:1,appr:1}};
+function can(a){return a==='pw'||!!(ME&&ACL[ME.role][a])}
+function AR(){return S.runs.filter(function(r){return !r.status||r.status==='approved'})}
+function appr(ix,ok){var r=S.runs[ix];r.status=ok?'approved':'rejected';r.ap=ME.name;save();render()}
+async function sha(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pr1:'+s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function loginV(){return'<div class="card" style="max-width:380px;margin:40px auto"><h2>Log in</h2><div class="f" style="grid-template-columns:1fr"><div><label>Username</label><input id="lu" autocomplete="username"></div><div><label>Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.keyCode==13)login()"></div><div id="le" class="bad"></div><div><button class="b" onclick="login()">Log in</button></div>'+(S.users.some(function(u){return u.must&&u.user==='admin'})?'<div class="k">First-time access: username admin, password admin123. You will be asked to set a new password.</div>':'')+'</div></div>'}
+async function login(){var u=$('lu').value.trim().toLowerCase(),h=await sha($('lp').value);var x=S.users.filter(function(y){return y.user===u&&y.hash===h&&!y.off})[0];if(!x){$('le').textContent='Incorrect username or password, or the account is disabled.';return}ME=x;try{sessionStorage.setItem('pr_sess',x.user)}catch(e){}tab='dash';render()}
+function logout(){ME=null;try{sessionStorage.removeItem('pr_sess')}catch(e){}render()}
+function pwV(force){return'<div class="card" style="max-width:380px;margin:30px auto"><h2>'+(force?'Set a new password':'Change password')+'</h2><div class="f" style="grid-template-columns:1fr"><div><label>New password (at least 6 characters)</label><input id="p1" type="password"></div><div><label>Confirm new password</label><input id="p2" type="password"></div><div id="pe" class="bad"></div><div><button class="b" onclick="setPw()">Save password</button>'+(force?' <button class="b g" onclick="logout()">Log out</button>':'')+'</div></div></div>'}
+async function setPw(){var a=$('p1').value;if(a.length<6){$('pe').textContent='Use at least 6 characters.';return}if(a!==$('p2').value){$('pe').textContent='Passwords do not match.';return}ME.hash=await sha(a);delete ME.must;save();tab='dash';render()}
+function uf(id){return S.users.filter(function(u){return u.id===id})[0]}
+function adm(){return S.users.filter(function(u){return u.role==='admin'&&!u.off}).length}
+function um(t,ok){var e=$('ue');if(e){e.className=ok?'ok':'bad';e.textContent=t}}
+function usr(){var M=[['View dashboard','dash'],['View employees','emp'],['Add / edit employees','empw'],['Remove employees','empd'],['Prepare payroll run (Administrator finalizes; User submits for approval)','run'],['Approve / reject submitted runs','appr'],['View payroll history','hist'],['Delete saved runs','histd'],['Change settings','set'],['Manage users','usr'],['Database backup & restore','db']],R=['admin','user','approver'];
+var h='<div class="card"><h2>Add user</h2><div class="f"><div><label>Full name</label><input id="un"></div><div><label>Username</label><input id="uu"></div><div><label>Temporary password</label><input id="up"></div><div><label>Access level</label><select id="ur"><option value="admin">1. Administrator</option><option value="user" selected>2. User</option><option value="approver">3. Approver</option></select></div><div><button class="b" onclick="addUser()">Add user</button></div></div><div id="ue" style="margin-top:8px"></div></div>';
+h+='<div class="card sc"><h2>Users</h2><table><tr><th>Name</th><th>Username</th><th>Access level</th><th>Status</th><th></th></tr>'+S.users.map(function(u){return'<tr><td>'+esc(u.name)+'</td><td>'+esc(u.user)+'</td><td><select style="width:auto" onchange="chRole('+u.id+',this.value)">'+R.map(function(r,i){return'<option value="'+r+'"'+(u.role===r?' selected':'')+'>'+(i+1)+'. '+RL[r]+'</option>'}).join('')+'</select></td><td>'+(u.off?'<span class="bad">Disabled</span>':'<span class="ok">Active</span>')+(u.must?' <span class="k">(must set password)</span>':'')+'</td><td class="n"><button class="l" onclick="resetU('+u.id+')">Reset password</button><button class="l" onclick="togU('+u.id+')">'+(u.off?'Enable':'Disable')+'</button><button class="l bad" onclick="delU('+u.id+')">Remove</button></td></tr>'}).join('')+'</table></div>';
+h+='<div class="card sc"><h2>Access matrix</h2><table><tr><th>Function</th><th class="n">1. Administrator</th><th class="n">2. User</th><th class="n">3. Approver</th></tr>'+M.map(function(r){return'<tr><td>'+r[0]+'</td>'+R.map(function(x){var y=ACL[x][r[1]];return'<td class="n '+(y?'ok':'k')+'">'+(y?'✓':'—')+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';return h}
+function chRole(id,r){var u=uf(id);if(u.role==='admin'&&r!=='admin'&&!u.off&&adm()<2){render();um('Keep at least one active administrator.');return}u.role=r;save();render()}
+function togU(id){var u=uf(id);if(u===ME){um('You cannot disable your own account.');return}if(!u.off&&u.role==='admin'&&adm()<2){um('Keep at least one active administrator.');return}u.off=!u.off;save();render()}
+function delU(id){var u=uf(id);if(u===ME){um('You cannot remove your own account.');return}if(!u.off&&u.role==='admin'&&adm()<2){um('Keep at least one active administrator.');return}S.users=S.users.filter(function(x){return x!==u});save();render()}
+async function resetU(id){var u=uf(id),t=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(function(x){return 'abcdefghjkmnpqrstuvwxyz23456789'[x%31]}).join('');u.hash=await sha(t);u.must=true;save();tmpPw={u:u.user,p:t};ME=null;tab='dash';try{sessionStorage.removeItem('pr_sess')}catch(e){}render()}
+async function addUser(){var n=$('un').value.trim(),u=$('uu').value.trim().toLowerCase(),p=$('up').value;if(!n||!u){um('Enter a name and username.');return}if(/\s/.test(u)){um('Username cannot contain spaces.');return}if(S.users.some(function(x){return x.user===u})){um('That username is already taken.');return}if(p.length<6){um('Temporary password needs at least 6 characters.');return}S.users.push({id:Date.now(),user:u,name:n,role:$('ur').value,hash:await sha(p),must:true});save();render();um('User added. They will set a new password at first login.',1)}
+async function boot(){if(!S.users||!S.users.length){S.users=[{id:1,user:'admin',name:'Administrator',role:'admin',hash:await sha('admin123'),must:true}];save()}var s='';try{s=sessionStorage.getItem('pr_sess')||''}catch(e){}ME=S.users.filter(function(u){return u.user===s&&!u.off})[0]||null;render()}
+var SNK='payroll_snap',pend=null,rdone=0,tmpPw=null,edId=null,selId=null,PP={f:null,t:null};
+var CK=['base','ot','al','cm','bn','m13','co','gross','soc','hl','pag','tax','lo1','lo2','lo3','ded','net'],CKL=['Basic pay','Overtime','Allowance','Commission','Bonus','13th month pay','Others','Gross pay','SSS','PhilHealth','Pag-IBIG','W/tax','Salary loan','SSS loan','Pag-IBIG loan','Total deductions','Net pay'],CM={al:'allow',cm:'comm',bn:'bonus',m13:'m13',co:'oth'};
+function cv(a,b){return num(a)>0?num(a):num(b)}
+var TX={'Daily':[[0,685,0,0],[685,1095.99,0,.15],[1096,2191.99,61.65,.2],[2192,5478.99,280.85,.25],[5479,21917.99,1102.6,.3],[21918,1e9,6034.3,.35]],
+'Weekly':[[0,4808,0,0],[4808,7691.99,0,.15],[7692,15384.99,432.6,.2],[15385,38461.99,1971.2,.25],[38462,153845.99,7740.45,.3],[153846,1e9,42355.65,.35]],
+'Semi-monthly':[[0,10417,0,0],[10417,16666.99,0,.15],[16667,33332.99,937.5,.2],[33333,83332.99,4270.7,.25],[83333,333332.99,16770.7,.3],[333333,1e9,91770.7,.35]],
+'Monthly':[[0,20833,0,0],[20833,33332.99,0,.15],[33333,66666.99,1875,.2],[66667,166666.99,8541.8,.25],[166667,666666.99,33541.8,.3],[666667,1e9,183541.8,.35]]};
+var SS=[[0,5250,5000,250],[5250,5749.99,5500,275],[5750,6249.99,6000,300],[6250,6749.99,6500,325],[6750,7249.99,7000,350],[7250,7749.99,7500,375],[7750,8249.99,8000,400],[8250,8749.99,8500,425],[8750,9249.99,9000,450],[9250,9749.99,9500,475],[9750,10250,10000,500],[10250,10750,10500,525],[10750,11250,11000,550],[11250,11750,11500,575],[11750,12250,12000,600],[12250,12750,12500,625],[12750,13250,13000,650],[13250,13750,13500,675],[13750,14250,14000,700],[14250,14750,14500,725],[14750,15250,15000,750],[15250,15750,15500,775],[15750,16250,16000,800],[16250,16750,16500,825],[16750,17250,17000,850],[17250,17750,17500,875],[17750,18250,18000,900],[18250,18750,18500,925],[18750,19250,19000,950],[19250,19750,19500,975],[19750,20250,20000,1000],[20250,20750,20500,1025],[20750,21250,21000,1050],[21250,21750,21500,1075],[21750,22250,22000,1100],[22250,22750,22500,1125],[22750,23250,23000,1150],[23250,23750,23500,1175],[23750,24250,24000,1200],[24250,24750,24500,1225],[24750,25250,25000,1250],[25250,25750,25500,1275],[25750,26250,26000,1300],[26250,26750,26500,1325],[26750,27250,27000,1350],[27250,27750,27500,1375],[27750,28250,28000,1400],[28250,28750,28500,1425],[28750,29250,29000,1450],[29250,29750,29500,1475],[29750,30250,30000,1500],[30250,30750,30500,1525],[30750,31250,31000,1550],[31250,31750,31500,1575],[31750,32250,32000,1600],[32250,32750,32500,1625],[32750,33250,33000,1650],[33250,33750,33500,1675],[33750,34250,34000,1700],[34250,34750,34500,1725],[34750,1e9,35000,1750]];
+function sss(x){if(x<=0)return 0;var r=SS[0];SS.forEach(function(a){if(x>=a[0])r=a});return r[3]}
+function sssV(){return'<div class="card sc"><details><summary style="cursor:pointer;font-weight:700">SSS contribution table in use (2025, Circular 2024-006)</summary><p class="k">SSS = employee share of the monthly salary credit, looked up from monthly compensation (gross pay excluding 13th month pay, converted to a monthly amount). Under semi-monthly, weekly or daily payroll the monthly share is divided across the periods.</p><table><tr><th class="n">Compensation from</th><th class="n">To</th><th class="n">Monthly salary credit</th><th class="n">Employee share</th></tr>'+SS.map(function(x,i){var nx=SS[i+1];return'<tr><td class="n">'+(i?m(x[0]):'Below '+m(SS[1][0]))+'</td><td class="n">'+(nx?m(nx[0]-0.01):'and over')+'</td><td class="n">'+m(x[2])+'</td><td class="n">'+m(x[3])+'</td></tr>'}).join('')+'</table></details></div>'}
+function ftab(d){return d==1?'Monthly':d==2?'Semi-monthly':(d>4&&d<5)?'Weekly':'Daily'}
+function wtax(t,d){if(t<=0)return 0;var T=TX[ftab(d)],r=T[0];T.forEach(function(x){if(t>=x[0])r=x});return Math.round((r[2]+r[3]*(t-r[0]))*100)/100}
+function taxV(){var T=TX[ftab(S.cfg.div)];return'<div class="card sc"><h2>W/tax table in use: '+ftab(S.cfg.div)+' (BIR 2023)</h2><p class="k">Taxable pay = gross pay minus SSS, PhilHealth and Pag-IBIG. W/tax = fixed tax + rate on excess over the bracket\u2019s lower limit.</p><table><tr><th>Bracket</th><th class="n">From</th><th class="n">To</th><th class="n">Fixed tax</th><th class="n">Rate on excess</th></tr>'+T.map(function(x,i){return'<tr><td>'+(i+1)+'</td><td class="n">'+m(x[0])+'</td><td class="n">'+(x[1]>=1e9?'and above':m(x[1]))+'</td><td class="n">'+m(x[2])+'</td><td class="n">'+Math.round(x[3]*100)+'%</td></tr>'}).join('')+'</table></div>'}
+function mv(x,k){return x[k]===undefined?'—':m(x[k])}
+function closeRd(){rdone=0;render();var e=$('lu');if(e)e.focus()}
+function snaps(){try{return JSON.parse(localStorage.getItem(SNK)||'[]')}catch(e){return[]}}
+function saveSnaps(a){try{localStorage.setItem(SNK,JSON.stringify(a.slice(-10)))}catch(e){}}
+function pack(u){var o={app:'payroll',v:1,date:new Date().toISOString(),emps:S.emps,runs:S.runs,cfg:S.cfg,nid:S.nid};if(u)o.users=S.users;return o}
+function dm(t,ok){var e=$('dm');if(e){e.className=ok?'ok':'bad';e.textContent=t}}
+function sum(o){return o.emps.length+' employees, '+o.runs.length+' payroll runs'+(o.users?', '+o.users.length+' user accounts':'')}
+function fd(x){return new Date(x).toLocaleString()}
+function dbv(){var sn=snaps().slice().reverse();
+return'<div id="dm" style="min-height:22px;margin-bottom:8px"></div>'
++(pend?'<div class="card" style="border-color:var(--ac)"><h2>Ready to restore</h2><p>'+sum(pend)+(pend.date?' · made '+fd(pend.date):'')+'</p><p class="k">This replaces the current data. A restore point of the current data is saved first.</p><button class="b" onclick="doRestore()">Restore now</button> <button class="b g" onclick="pend=null;render()">Cancel</button></div>':'')
++'<div class="card"><h2>Current data</h2><p>'+sum(pack(true))+'</p></div>'
++'<div class="card"><h2>Back up</h2><p class="k">Save employees, payroll runs and settings to a file you can keep safe.</p><label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="bu" checked style="width:auto"> Include user accounts (password hashes included, so store the file securely)</label><div style="margin-top:10px"><button class="b" onclick="dl()">Download backup file</button> <button class="b g" onclick="cp()">Copy backup as text</button></div><textarea id="bt" readonly style="display:none;margin-top:10px"></textarea></div>'
++'<div class="card"><h2>Restore from a backup</h2><div class="f"><div><label>Choose a backup file (.json)</label><input type="file" accept=".json,application/json" onchange="rdFile(this)"></div></div><div style="margin-top:10px"><label>Or paste backup text</label><textarea id="rt"></textarea><div style="margin-top:8px"><button class="b g" onclick="chk($(&quot;rt&quot;).value)">Check pasted backup</button></div></div></div>'
++'<div class="card sc"><h2>Restore points</h2><p class="k">Quick snapshots kept in this browser (latest 10). One is created automatically before every restore.</p><button class="b g" onclick="mkSnap()">Create restore point now</button>'+(sn.length?'<table style="margin-top:10px"><tr><th>Created</th><th>Type</th><th>Contents</th><th></th></tr>'+sn.map(function(s){return'<tr><td>'+fd(s.date)+'</td><td>'+esc(s.label)+'</td><td>'+sum(s.data)+'</td><td class="n"><button class="l" onclick="snapRestore('+s.id+')">Restore</button><button class="l bad" onclick="snapDel('+s.id+')">Delete</button></td></tr>'}).join('')+'</table>':'<div class="em">No restore points yet.</div>')+'</div>'}
+function bk(){return JSON.stringify(pack($('bu')&&$('bu').checked),null,1)}
+function stamp(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes())+'-'+p(d.getSeconds())}
+async function dl(){var d=null;try{d=window.claude&&await claude.use('downloads')}catch(e){}if(!d){try{var bl=new Blob([bk()],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='payroll-backup-'+stamp()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);dm('Backup downloaded to your browser\u2019s download location.',1)}catch(e){dm('Could not download. Use "Copy backup as text" instead.')}return}try{await d.save({filename:'payroll-backup-'+stamp()+'.json',data:bk()});dm('Backup saved.',1)}catch(e){if(!e||e.code!=='declined')dm('Could not save the file. Try "Copy backup as text".')}}
+async function saveAs(){var t=bk(),n='payroll-backup-'+new Date().toISOString().slice(0,10)+'.json';
+if(window.showSaveFilePicker){try{var h=await showSaveFilePicker({suggestedName:n,types:[{description:'Payroll backup',accept:{'application/json':['.json']}}]});var w=await h.createWritable();await w.write(t);await w.close();dm('Backup saved as '+h.name+' in the folder you chose.',1);return}catch(e){if(e&&e.name==='AbortError')return}}
+await dl();var x=$('dm');if(x&&x.className==='ok')x.textContent+=' Choosing a folder is not supported on this page, so your browser picked the location. To choose it each time, turn on "Ask where to save each file" in your browser\u2019s download settings.'}
+async function cp(){var t=bk();try{await navigator.clipboard.writeText(t);dm('Backup copied. Paste it into a text file and keep it safe.',1)}catch(e){var b=$('bt');b.style.display='block';b.value=t;b.select();dm('Copy this text (Ctrl+C) and save it in a file.',1)}}
+function rdFile(i){var f=i.files&&i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){chk(String(r.result))};r.onerror=function(){dm('Could not read that file.')};r.readAsText(f)}
+function chk(t){var o;try{o=JSON.parse(t)}catch(e){dm('That is not a valid backup file.');return}if(!o||o.app!=='payroll'||!Array.isArray(o.emps)||!Array.isArray(o.runs)||!o.cfg||typeof o.cfg!=='object'){dm('That file is not a payroll backup.');return}pend=o;render()}
+function mkSnap(){var a=snaps();a.push({id:Date.now(),date:new Date().toISOString(),label:'Manual',data:pack(true)});saveSnaps(a);render();dm('Restore point created.',1)}
+function snapRestore(id){var s=snaps().filter(function(x){return x.id===id})[0];if(s){pend=s.data;render()}}
+function snapDel(id){saveSnaps(snaps().filter(function(x){return x.id!==id}));render()}
+function doRestore(){if(!pend)return;var o=pend,a=snaps();a.push({id:Date.now(),date:new Date().toISOString(),label:'Before restore',data:pack(true)});saveSnaps(a);
+S.emps=o.emps;S.runs=o.runs;S.cfg=Object.assign({},S.cfg,o.cfg);S.nid=o.nid||S.nid;
+if(o.users&&o.users.some(function(u){return u.role==='admin'&&!u.off}))S.users=o.users;
+S.emps.forEach(function(e){if(!e.comp)e.comp={}});pend=null;save();
+var un=ME.user;ME=null;tab='dash';rdone=1;try{sessionStorage.removeItem('pr_sess')}catch(e){}render()}
+boot();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>
+
+{
+  "name": "Payroll System",
+  "short_name": "Payroll",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#2563eb",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
+
+# Payroll System
+
+A browser-based payroll app that installs as an offline app (PWA).
+
+Files: index.html (the app), manifest.webmanifest, sw.js (offline cache), icon-192.png, icon-512.png.
+
+Host these files at the top level of any https website (for example GitHub Pages).
+Data is stored in each user's browser only. Default login: admin / admin123 (you must change it at first login).
+When you update index.html, change the version name in sw.js (for example payroll-v3 to payroll-v4).
+
+// Payroll System offline cache. Change VERSION whenever you upload a new index.html.
+var VERSION='payroll-v3';
+var FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+self.addEventListener('install',function(e){
+  // Cache each file on its own so one missing file cannot stop the whole install.
+  e.waitUntil(caches.open(VERSION).then(function(c){
+    return Promise.all(FILES.map(function(f){return c.add(f).catch(function(){})}));
+  }).then(function(){return self.skipWaiting()}));
+});
+self.addEventListener('activate',function(e){
+  e.waitUntil(caches.keys().then(function(k){
+    return Promise.all(k.filter(function(n){return n!==VERSION}).map(function(n){return caches.delete(n)}));
+  }).then(function(){return self.clients.claim()}));
+});
+self.addEventListener('fetch',function(e){
+  var r=e.request;
+  if(r.method!=='GET')return;
+  e.respondWith(caches.match(r,{ignoreSearch:true}).then(function(hit){
+    if(hit)return hit;
+    return fetch(r).then(function(res){
+      if(res&&res.ok&&new URL(r.url).origin===location.origin){var cp=res.clone();caches.open(VERSION).then(function(c){c.put(r,cp)})}
+      return res;
+    }).catch(function(){
+      return caches.match('./index.html').then(function(x){return x||caches.match('./')});
+    });
+  }));
+});
