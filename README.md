@@ -1,9 +1,10 @@
-# Payroll System
+# Payroll System (Supabase)
 
-A browser-based payroll app that installs as an offline app (PWA).
+Multi-tenant payroll web app. Sign in with a Supabase account; data lives in the Supabase database.
 
-Files: index.html (the app), manifest.webmanifest, sw.js (offline cache), icon-192.png, icon-512.png.
+Files: index.html (the app), manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
 
-Host these files at the top level of any https website (for example GitHub Pages).
-Data is stored in each user's browser only. Default login: admin / admin123 (you must change it at first login).
-When you update index.html, change the version name in sw.js (for example payroll-v3 to payroll-v4).
+Host these at the top level of an https site (for example GitHub Pages).
+The app needs an internet connection, because it reads and saves data in Supabase.
+The publishable key inside index.html is meant to be public. Never add a secret or service_role key to it.
+When you upload a new index.html, change the version name in sw.js (for example payroll-v4 to payroll-v5).
