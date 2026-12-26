@@ -41,6 +41,7 @@ button.g{background:var(--ac2);color:var(--ac)}button.l{background:none;border:0
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0/dist/umd/supabase.js"></script>
 <script>
 var SB_URL='https://kwouqsxizekjvbsllxgh.supabase.co',SB_KEY='sb_publishable_ruqgU_Ks5z1AnXsv_Z_dFQ_aV0MgwR0';
+var REC=/type=recovery|[?&]reset=1/.test(location.search+location.hash),LINKERR=/error_code=/.test(location.search+location.hash);
 var sb=supabase.createClient(SB_URL,SB_KEY);
 var U=null,Ts=[],T=null,C=null,E=[],RUNS=[],MEM=[],WT=[],SS=[],OPEN={},tab='dash',R={},PF='',PT='',ED=null;
 var RL={admin:'Administrator',user:'User',approver:'Approver'},DIV={monthly:1,'semi-monthly':2,weekly:4.3333,daily:21.75};
@@ -110,8 +111,8 @@ async function loadAll(){if(T.approved===false)return;
  if(T.role==='admin'){var mm=await sb.rpc('list_members',{t:T.id});MEM=mm.data||[];var sn=await sb.from('tenant_snapshots').select('id,label,created_at').eq('tenant_id',T.id).order('created_at',{ascending:false});SNAPS=sn.data||[]}}
 async function refresh(){await loadAll();render()}
 async function boot(){var s=await sb.auth.getSession();U=s.data.session?s.data.session.user:null;await init();
- sb.auth.onAuthStateChange(function(ev,se){var u=se?se.user:null;if(ev==='PASSWORD_RECOVERY')tab='pw';if((u&&u.id)!==(U&&U.id)){U=u;init()}})}
-async function init(){if(!U){T=null;Ts=[];render();return}await loadTenants();render()}
+ sb.auth.onAuthStateChange(function(ev,se){var u=se?se.user:null;if(ev==='PASSWORD_RECOVERY'){REC=true;if(u&&U&&u.id===U.id)render()}if((u&&u.id)!==(U&&U.id)){U=u;init()}})}
+async function init(){if(LINKERR){LINKERR=false;setTimeout(function(){say('That link is invalid or has expired. Click Forgot password to get a new one.')},300)}if(!U){T=null;Ts=[];render();return}await loadTenants();render()}
 // ---------- auth ----------
 function authV(){return'<div class="card" style="max-width:380px;margin:40px auto"><h2>Sign in to Payroll System</h2><div class="f" style="grid-template-columns:1fr"><div><label>Email</label><input id="ae" type="email" autocomplete="username"></div><div><label>Password</label><input id="ap" type="password" autocomplete="current-password" onkeydown="if(event.keyCode==13)signin()"></div><div><button class="b" onclick="signin()">Sign in</button> <button class="b g" onclick="signup()">Create account</button> <button class="l" onclick="forgot()">Forgot password?</button></div></div></div>'}
 function chk(){var e=$('ae').value.trim(),p=$('ap').value;if(e.indexOf('@')<1){say('Type a valid email address in the Email box first.');return null}if(p.length<6){say('Type a password of at least 6 characters in the Password box.');return null}return{email:e,password:p}}
@@ -125,6 +126,7 @@ async function swT(id){T=Ts.filter(function(x){return x.id===id})[0];tab='dash';
 function render(){var a=$('app'),h=$('hd');
  if(!U){h.innerHTML='';a.innerHTML=authV()+(RD?'<div class="ov"><div class="mod" style="text-align:center"><h2>Restoration complete</h2><p>Your data has been restored successfully. Please log in to continue.</p><button class="b" onclick="RD=false;render()">Log in</button></div></div>':'');return}
  var top='<div class="top"><h1>Payroll System</h1><div class="k">'+esc(U.email)+(T?' · '+esc(T.name)+' ('+RL[T.role]+')':'')+(Ts.length>1?' <select style="width:auto" onchange="swT(this.value)">'+Ts.map(function(x){return'<option value="'+x.id+'"'+(x.id===T.id?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select>':'')+' <button class="l" onclick="go(\'pw\')">Password</button><button class="l" onclick="out()">Sign out</button></div></div>';
+ if(REC){h.innerHTML=top;a.innerHTML=pwV();return}
  if(!T){h.innerHTML=top;a.innerHTML=pendV()+noco();return}
  if(T.approved===false){h.innerHTML=top;a.innerHTML=pendV()+waitV();return}
  if(!can(tab))tab='dash';
@@ -222,8 +224,8 @@ function matrixV(){var M=[['View dashboard, employees and history',1,1,1],['Add 
  return'<div class="card sc"><h2>Access matrix</h2><table><tr><th>Function</th><th class="n">1. Administrator</th><th class="n">2. User</th><th class="n">3. Approver</th></tr>'+M.map(function(r){return'<tr><td>'+r[0]+'</td>'+[1,2,3].map(function(i){return'<td class="n '+(r[i]?'ok':'k')+'">'+(r[i]?'✓':'—')+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>'}
 // ---------- password ----------
 function pwV(){return'<div class="card" style="max-width:420px"><h2>Change password</h2><div class="f" style="grid-template-columns:1fr"><div><label>New password (at least 6 characters)</label><input id="p1" type="password"></div><div><label>Confirm new password</label><input id="p2" type="password"></div><div><button class="b" onclick="setPw()">Save password</button></div></div></div>'}
-async function setPw(){var a=$('p1').value;if(a.length<6){say('Use at least 6 characters.');return}if(a!==$('p2').value){say('Passwords do not match.');return}var r=await sb.auth.updateUser({password:a});if(r.error){say(r.error.message);return}say('Password changed.',1);tab='dash';render()}
-async function forgot(){var e=$('ae').value.trim();if(e.indexOf('@')<1){say('Type your email in the Email box first.');return}var r=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.href.split('#')[0]});if(r.error)say(r.error.message);else say('Password reset link sent. Check your email.',1)}
+async function setPw(){var a=$('p1').value;if(a.length<6){say('Use at least 6 characters.');return}if(a!==$('p2').value){say('Passwords do not match.');return}var r=await sb.auth.updateUser({password:a});if(r.error){say(r.error.message);return}say('Password changed.',1);REC=false;history.replaceState(null,'',location.pathname);tab='dash';render()}
+async function forgot(){var e=$('ae').value.trim();if(e.indexOf('@')<1){say('Type your email in the Email box first.');return}var r=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+'/?reset=1'});if(r.error)say(r.error.message);else say('Password reset link sent. Check your email.',1)}
 // ---------- database: backup and restore ----------
 function stamp(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes())+'-'+p(d.getSeconds())}
 async function allRows(tbl){var out=[],f=0;for(;;){var r=await sb.from(tbl).select().eq('tenant_id',T.id).range(f,f+999);if(r.error)throw r.error;out=out.concat(r.data);if(r.data.length<1000)break;f+=1000}return out}
