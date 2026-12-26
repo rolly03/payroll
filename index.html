@@ -97,11 +97,11 @@ function calc(e,r){var d=DIV[C.frequency],D=pdays(e),dy=e.pay_type==='daily',bp=
 async function loadTenants(){var r=await sb.from('tenant_members').select('role,tenants(id,name,approved)').eq('user_id',U.id).eq('active',true);
  Ts=(r.data||[]).filter(function(x){return x.tenants}).map(function(x){return{id:x.tenants.id,name:x.tenants.name,approved:x.tenants.approved,role:x.role}});
  T=Ts.filter(function(x){return T&&x.id===T.id})[0]||Ts[0]||null;
- var ia=await sb.rpc('is_app_admin');ADM=ia.data===true;PEND=[];if(ADM){var pc=await sb.rpc('pending_companies');if(pc.error)say(pc.error.message);else PEND=pc.data||[]}
+ var ia=await sb.rpc('is_app_admin');ADM=ia.data===true;PCO=[];if(ADM){var pc=await sb.rpc('pending_companies');if(pc.error)say(pc.error.message);else PCO=pc.data||[]}
  if(T)await loadAll()}
-var ADM=false,PEND=[];
-function pendV(){if(!ADM||!PEND.length)return'';return'<div class="card sc"><h2>Companies waiting for your approval</h2><table><tr><th>Company</th><th>Created by</th><th></th></tr>'+PEND.map(function(p,i){return'<tr><td>'+esc(p.name)+'</td><td>'+esc(p.owner_email)+'</td><td class="n"><button class="b" onclick="decide('+i+',true)">Approve</button> <button class="l bad" onclick="decide('+i+',false)">Reject</button></td></tr>'}).join('')+'</table></div>'}
-async function decide(i,yes){var p=PEND[i];if(!yes&&!confirm('Reject and delete "'+p.name+'"?'))return;var r=await sb.rpc('approve_company',{t:p.id,approve:yes});if(r.error){say(r.error.message);return}say(yes?'Company approved.':'Company rejected.',1);await loadTenants();render()}
+var ADM=false,PCO=[];
+function pendV(){if(!ADM||!PCO.length)return'';return'<div class="card sc"><h2>Companies waiting for your approval</h2><table><tr><th>Company</th><th>Created by</th><th></th></tr>'+PCO.map(function(p,i){return'<tr><td>'+esc(p.name)+'</td><td>'+esc(p.owner_email)+'</td><td class="n"><button class="b" onclick="decide('+i+',true)">Approve</button> <button class="l bad" onclick="decide('+i+',false)">Reject</button></td></tr>'}).join('')+'</table></div>'}
+async function decide(i,yes){var p=PCO[i];if(!yes&&!confirm('Reject and delete "'+p.name+'"?'))return;var r=await sb.rpc('approve_company',{t:p.id,approve:yes});if(r.error){say(r.error.message);return}say(yes?'Company approved.':'Company rejected.',1);await loadTenants();render()}
 function waitV(){return'<div class="card" style="max-width:460px;margin:30px auto"><h2>Waiting for approval</h2><p class="k">'+esc(T.name)+' must be approved by the app administrator before you can use it.</p><button class="b" onclick="init()">Check again</button></div>'}
 async function loadAll(){if(T.approved===false)return;
  var q=await Promise.all([sb.from('tenant_settings').select().eq('tenant_id',T.id).single(),sb.from('employees').select().eq('tenant_id',T.id).eq('is_active',true).order('last_name'),sb.from('payroll_runs').select().eq('tenant_id',T.id).order('created_at',{ascending:false}),sb.from('wtax_brackets').select(),sb.from('sss_schedule').select()]);
