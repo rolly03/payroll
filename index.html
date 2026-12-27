@@ -46,7 +46,7 @@ var sb=supabase.createClient(SB_URL,SB_KEY);
 var U=null,Ts=[],T=null,C=null,E=[],RUNS=[],MEM=[],WT=[],SS=[],OPEN={},tab='dash',R={},PF='',PT='',ED=null;
 var RL={admin:'Administrator',user:'User',approver:'Approver'},DIV={monthly:1,'semi-monthly':2,weekly:4.3333,daily:21.75};
 var CP={al:'allowance',cm:'commission',bn:'bonus',m13:'thirteenth_month',co:'other_comp'};
-var ALL=['admin','user','approver'],TABS=[['dash','Dashboard',ALL],['emp','Employees',ALL],['run','Run payroll',['admin','user']],['hist','History',ALL],['set','Settings',['admin']],['mem','Members',['admin']],['db','Database',['admin']]];
+var ALL=['admin','user','approver'],TABS=[['dash','Dashboard',ALL],['co','Company Profile',ALL],['emp','Employees',ALL],['run','Run payroll',['admin','user']],['hist','History',ALL],['rep','Reports',ALL],['set','Settings',['admin']],['mem','Members',['admin']],['db','Database',['admin']]];
 var OUTK=[['basic_pay','Basic pay'],['overtime_pay','Overtime'],['rest_day_pay','Rest day pay'],['allowance','Allowance'],['commission','Commission'],['bonus','Bonus'],['thirteenth_month','13th month pay'],['other_comp','Others'],['gross_pay','Gross pay'],['sss','SSS'],['philhealth','PhilHealth'],['pagibig','Pag-IBIG'],['withholding_tax','W/tax'],['salary_loan','Salary loan'],['sss_loan','SSS loan'],['pagibig_loan','Pag-IBIG loan'],['total_deductions','Total deductions'],['net_pay','Net pay']];
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -104,9 +104,49 @@ var ADM=false,PCO=[];
 function pendV(){if(!ADM||!PCO.length)return'';return'<div class="card sc"><h2>Companies waiting for your approval</h2><table><tr><th>Company</th><th>Created by</th><th></th></tr>'+PCO.map(function(p,i){return'<tr><td>'+esc(p.name)+'</td><td>'+esc(p.owner_email)+'</td><td class="n"><button class="b" onclick="decide('+i+',true)">Approve</button> <button class="l bad" onclick="decide('+i+',false)">Reject</button></td></tr>'}).join('')+'</table></div>'}
 async function decide(i,yes){var p=PCO[i];if(!yes&&!confirm('Reject and delete "'+p.name+'"?'))return;var r=await sb.rpc('approve_company',{t:p.id,approve:yes});if(r.error){say(r.error.message);return}say(yes?'Company approved.':'Company rejected.',1);await loadTenants();render()}
 function waitV(){return'<div class="card" style="max-width:460px;margin:30px auto"><h2>Waiting for approval</h2><p class="k">'+esc(T.name)+' must be approved by the app administrator before you can use it.</p><button class="b" onclick="init()">Check again</button></div>'}
+var CP={},LOGO='';
+var CPF=[['company_name','Company Name','text'],['address','Address','text'],['email','Email Address','email'],['contact_number','Contact Number','tel'],['contact_person','Contact Person','text']];
+function logoV(){return LOGO&&/^data:image\/(png|jpeg);base64,/.test(LOGO)?'<img src="'+esc(LOGO)+'" alt="Company logo" style="max-width:100%;max-height:150px;object-fit:contain">':'<span class="k">No logo uploaded</span>'}
+function coV(){var ed=T.role==='admin',dis=ed?'':' disabled';
+ var F=CPF.map(function(x){var v=CP[x[0]]||(x[0]==='company_name'?T.name:'');return'<div style="margin-bottom:6px"><label style="margin:0">'+x[1]+'</label><input id="cp_'+x[0]+'" type="'+x[2]+'" value="'+esc(v)+'" style="padding-top:5px;padding-bottom:5px"'+dis+'></div>'}).join('');
+ var L='<label>Company Logo</label><div id="logobox" style="border:2px dashed #cbd5e1;border-radius:10px;height:170px;display:flex;align-items:center;justify-content:center;padding:8px;margin-bottom:8px">'+logoV()+'</div>'+(ed?'<input type="file" accept="image/png,image/jpeg" onchange="pickLogo(this)" style="max-width:100%"> <button class="l bad" onclick="LOGO=\'\';$(\'logobox\').innerHTML=logoV()">Remove logo</button>':'');
+ return'<div class="card" style="padding-top:12px;padding-bottom:12px"><h2 style="margin:0 0 8px">Company Profile</h2><div style="display:flex;flex-wrap:wrap;gap:20px"><div style="flex:1 1 300px">'+F+'</div><div style="flex:1 1 240px">'+L+'</div></div>'+(ed?'<div style="margin-top:8px"><button class="b" onclick="saveCo()">Save</button></div>':'<p class="k" style="margin:8px 0 0">Only an administrator can change the profile.</p>')+'</div>'}
+function pickLogo(el){var f=el.files[0];if(!f)return;if(!/^image\/(png|jpeg)$/.test(f.type)){say('Choose a PNG or JPG image.');return}
+ var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,300/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));c.getContext('2d').drawImage(im,0,0,c.width,c.height);LOGO=c.toDataURL('image/png');$('logobox').innerHTML=logoV()};im.onerror=function(){say('That image could not be read.')};im.src=rd.result};rd.readAsDataURL(f)}
+async function saveCo(){var o={tenant_id:T.id,logo:LOGO,updated_at:new Date().toISOString()};CPF.forEach(function(x){o[x[0]]=$('cp_'+x[0]).value.trim()});
+ if(!o.company_name){say('Enter the company name.');return}
+ if(o.email&&!/^\S+@\S+\.\S+$/.test(o.email)){say('Enter a valid email address.');return}
+ var r=await sb.from('tenant_profiles').upsert(o);if(r.error){say(r.error.message);return}CP=o;T.name=o.company_name;render();say('Company profile saved.',1)}
+var RPT=null;
+function repV(){if(!RUNS.length)return'<div class="card k">No payroll runs yet.</div>';
+ if(RPT&&(RPT.tid!==T.id||!RUNS.some(function(r){return r.id===RPT.run.id})))RPT=null;
+ var o=RUNS.map(function(r){return'<option value="'+r.id+'"'+(RPT&&RPT.run.id===r.id?' selected':'')+'>'+esc(r.period_from+' to '+r.period_to+' ('+r.status+')')+'</option>'}).join('');
+ return'<div class="card"><h2>Payroll summary report</h2><label>Pay period</label><select id="rp" style="max-width:360px">'+o+'</select> <button class="b" onclick="genRep()">Generate</button>'+(RPT?' <button class="b g" onclick="repXls()">Excel</button> <button class="b g" onclick="repPdf()">PDF</button>':'')+'</div>'+(RPT?'<div class="card sc" style="overflow:auto">'+repHtml()+'</div>':'')}
+async function genRep(){var run=RUNS.filter(function(r){return r.id===$('rp').value})[0];if(!run)return;var all=[];
+ for(var f=0;;f+=1000){var q=await sb.from('payroll_run_items').select().eq('run_id',run.id).order('employee_name').range(f,f+999);if(q.error){say(q.error.message);return}all=all.concat(q.data);if(q.data.length<1000)break}
+ RPT={tid:T.id,run:run,items:all};render()}
+function repData(){var keep=['gross_pay','total_deductions','net_pay'];
+ var cols=OUTK.filter(function(c){return keep.indexOf(c[0])>-1||RPT.items.some(function(x){return num(x[c[0]])!==0})});
+ var rows=RPT.items.map(function(x){return[x.employee_name,x.department||''].concat(cols.map(function(c){return num(x[c[0]])}))});
+ var tot=['TOTAL',''].concat(cols.map(function(c){return Math.round(RPT.items.reduce(function(s,x){return s+num(x[c[0]])},0)*100)/100}));
+ var head=[CP.company_name||T.name,CP.address||'','Payroll Summary','Pay period: '+RPT.run.period_from+' to '+RPT.run.period_to];
+ if(RPT.run.status!=='approved')head.push('Status: '+RPT.run.status.toUpperCase()+' (not approved)');
+ return{head:head,cols:['Employee','Department'].concat(cols.map(function(c){return c[1]})),rows:rows,tot:tot}}
+function repHtml(){var d=repData();function tr(r,b){return'<tr'+(b?' style="font-weight:700"':'')+'>'+r.map(function(v,i){return i<2?'<td>'+esc(v)+'</td>':'<td class="n" style="text-align:right">'+m(v)+'</td>'}).join('')+'</tr>'}
+ return'<div style="text-align:center;margin-bottom:10px">'+d.head.map(function(t,i){return'<div style="'+(i===0?'font-weight:700;font-size:18px':i===2?'font-weight:700;margin-top:6px':'')+'">'+esc(t)+'</div>'}).join('')+'</div><table style="width:100%;border-collapse:collapse"><tr>'+d.cols.map(function(c){return'<th>'+esc(c)+'</th>'}).join('')+'</tr>'+d.rows.map(function(r){return tr(r)}).join('')+tr(d.tot,true)+'</table>'}
+function repPdf(){var w=window.open('','_blank');if(!w){say('Allow pop-ups for this site, then click PDF again.');return}
+ w.document.write('<!doctype html><meta charset="utf-8"><title>Payroll summary '+esc(RPT.run.period_from+' to '+RPT.run.period_to)+'</title><style>@page{size:landscape;margin:8mm}body{font:9px Arial,sans-serif}th,td{border:1px solid #999;padding:3px}thead{display:table-header-group}</style>'+repHtml());
+ w.document.close();w.focus();setTimeout(function(){w.print()},300)}
+function repXls(){if(!window.XLSX){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=repXls;s.onerror=function(){s.remove();say('Could not load the Excel tool. Check your connection.')};document.head.appendChild(s);return}
+ var d=repData(),aoa=d.head.map(function(t){return[t]}).concat([[],d.cols],d.rows,[d.tot]),ws=XLSX.utils.aoa_to_sheet(aoa);
+ Object.keys(ws).forEach(function(k){if(k[0]!=='!'&&ws[k].t==='n')ws[k].z='#,##0.00'});
+ ws['!cols']=d.cols.map(function(c,i){return{wch:i===0?28:i===1?16:15}});
+ ws['!merges']=d.head.map(function(t,i){return{s:{r:i,c:0},e:{r:i,c:d.cols.length-1}}});
+ var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Payroll Summary');XLSX.writeFile(wb,'payroll-summary-'+RPT.run.period_from+'-to-'+RPT.run.period_to+'.xlsx')}
 async function loadAll(){if(T.approved===false)return;
  var q=await Promise.all([sb.from('tenant_settings').select().eq('tenant_id',T.id).single(),sb.from('employees').select().eq('tenant_id',T.id).eq('is_active',true).order('last_name'),sb.from('payroll_runs').select().eq('tenant_id',T.id).order('created_at',{ascending:false}),sb.from('wtax_brackets').select(),sb.from('sss_schedule').select()]);
  C=q[0].data;E=q[1].data||[];RUNS=q[2].data||[];WT=q[3].data||[];SS=q[4].data||[];R={};OPEN={};PF=PT='';MEM=[];LI=[];SEL=EDI=null;SVD={};var L0=RUNS.filter(ap)[0];if(L0){var qi=await sb.from('payroll_run_items').select().eq('run_id',L0.id);LI=qi.data||[]}
+ var cp=await sb.from('tenant_profiles').select().eq('tenant_id',T.id);CP=(cp.data&&cp.data[0])||{};LOGO=CP.logo||'';
  PRI=[];var ids=onceOn()?RUNS.filter(function(r){return ap(r)&&!eom(r.period_to)}).slice(0,12).map(function(r){return r.id}):[];
  for(var f=0;ids.length;f+=1000){var pr=await sb.from('payroll_run_items').select('run_id,employee_id,basic_pay').in('run_id',ids).range(f,f+999);if(pr.error){say(pr.error.message);break}PRI=PRI.concat(pr.data);if(pr.data.length<1000)break}
  if(T.role==='admin'){var mm=await sb.rpc('list_members',{t:T.id});MEM=mm.data||[];var sn=await sb.from('tenant_snapshots').select('id,label,created_at').eq('tenant_id',T.id).order('created_at',{ascending:false});SNAPS=sn.data||[]}}
@@ -132,7 +172,7 @@ function render(){var a=$('app'),h=$('hd');
  if(T.approved===false){h.innerHTML=top;a.innerHTML=pendV()+waitV();return}
  if(!can(tab))tab='dash';
  h.innerHTML=top+'<nav>'+TABS.filter(function(t){return can(t[0])}).map(function(t){return'<button class="'+(t[0]===tab?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</nav>';
- a.innerHTML=pendV()+({dash:dashV,emp:empV,run:runV,hist:histV,set:setV,mem:memV,db:dbV,pw:pwV})[tab]();if(tab==='run')upd()}
+ a.innerHTML=pendV()+({dash:dashV,emp:empV,run:runV,hist:histV,co:coV,rep:repV,set:setV,mem:memV,db:dbV,pw:pwV})[tab]();if(tab==='run')upd()}
 function go(t){if($('sf')&&setChanged()){askSave(function(yes){if(yes){tab=t;doSave(readSet())}else{tab=t;render()}});return}tab=t;render()}
 function setChanged(){var o=readSet();return Object.keys(o).some(function(k){return typeof o[k]==='number'?o[k]!==+C[k]:o[k]!==String(C[k])})}
 function askSave(done){if($('ask'))return;var m=document.createElement('div');m.id='ask';
