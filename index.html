@@ -45,7 +45,7 @@ var REC=/type=recovery|[?&]reset=1/.test(location.search+location.hash),LINKERR=
 var sb=supabase.createClient(SB_URL,SB_KEY);
 var U=null,Ts=[],T=null,C=null,E=[],RUNS=[],MEM=[],WT=[],SS=[],OPEN={},tab='dash',R={},PF='',PT='',ED=null;
 var RL={admin:'Administrator',user:'User',approver:'Approver'},DIV={monthly:1,'semi-monthly':2,weekly:4.3333,daily:21.75};
-var CP={al:'allowance',cm:'commission',bn:'bonus',m13:'thirteenth_month',co:'other_comp'};
+var CPM={al:'allowance',cm:'commission',bn:'bonus',m13:'thirteenth_month',co:'other_comp'};
 var ALL=['admin','user','approver'],TABS=[['dash','Dashboard',ALL],['co','Company Profile',ALL],['emp','Employees',ALL],['run','Run payroll',['admin','user']],['hist','History',ALL],['rep','Reports',ALL],['set','Settings',['admin']],['mem','Members',['admin']],['db','Database',['admin']]];
 var OUTK=[['basic_pay','Basic pay'],['overtime_pay','Overtime'],['rest_day_pay','Rest day pay'],['allowance','Allowance'],['commission','Commission'],['bonus','Bonus'],['thirteenth_month','13th month pay'],['other_comp','Others'],['gross_pay','Gross pay'],['sss','SSS'],['philhealth','PhilHealth'],['pagibig','Pag-IBIG'],['withholding_tax','W/tax'],['salary_loan','Salary loan'],['sss_loan','SSS loan'],['pagibig_loan','Pag-IBIG loan'],['total_deductions','Total deductions'],['net_pay','Net pay']];
 function $(i){return document.getElementById(i)}
@@ -87,7 +87,7 @@ function calc(e,r){var d=DIV[C.frequency],D=pdays(e),dy=e.pay_type==='daily',bp=
  var o={basic_pay:dy?bp*((r.days===undefined||r.days===''?Math.max(0,D-num(r.pl)):num(r.days))+num(r.pl)):Math.max(0,bp/d-num(r.ul)*(bp/d)/Math.max(1,D))};
  o.overtime_pay=hr*(C.overtime_multiplier*num(r.ot)+1.69*num(r.ots)+3.38*num(r.oth));
  var rate=dy?bp:bp/wdays(e);o.rest_day_pay=rate*1.3*num(r.rd)+rate*1.5*num(r.rh)+rate*2.6*num(r.rg);
- Object.keys(CP).forEach(function(k){var v=+e[CP[k]];o[CP[k]]=v>0?v:num(r[k])});
+ Object.keys(CPM).forEach(function(k){var v=+e[CPM[k]];o[CPM[k]]=v>0?v:num(r[k])});
  o.gross_pay=o.basic_pay+o.overtime_pay+o.rest_day_pay+o.allowance+o.commission+o.bonus+o.thirteenth_month+o.other_comp;
  var k=contrib(e,o.basic_pay,d);o.sss=k.sss;o.philhealth=k.philhealth;o.pagibig=k.pagibig;
  o.withholding_tax=wtax(o.gross_pay-o.sss-o.philhealth-o.pagibig);
