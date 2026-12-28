@@ -1,0 +1,398 @@
+:root {
+  --ap-primary: #0b7a53;
+  --ap-primary-hover: #085c3e;
+  --ap-mint-bg: #e6f4ee;
+  --ap-mint-text: #0b7a53;
+  --ap-amber-bg: #fef3c7;
+  --ap-amber-text: #b45309;
+  --ap-bg: #f8faf9;
+  --ap-surface: #ffffff;
+  --ap-border: #e5e7eb;
+  --ap-track: #eef2f1;
+  --ap-text-main: #111827;
+  --ap-text-muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--ap-bg);
+  color: var(--ap-text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header & Navigation */
+.topbar {
+  background-color: var(--ap-surface);
+  border-bottom: 1px solid var(--ap-border);
+}
+
+.topbar-inner,
+.subnav-inner,
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 28px;
+  height: 28px;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ap-primary);
+}
+
+.brand-divider {
+  width: 1px;
+  height: 20px;
+  background-color: var(--ap-border);
+  margin: 0 4px;
+}
+
+.brand-app {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ap-text-main);
+}
+
+.user-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.user-email {
+  font-weight: 500;
+}
+
+.user-role {
+  color: var(--ap-text-muted);
+}
+
+.user-divider {
+  width: 1px;
+  height: 16px;
+  background-color: var(--ap-border);
+}
+
+.topbar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ap-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.topbar-link:hover {
+  color: var(--ap-primary-hover);
+}
+
+.topbar-link svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+}
+
+.badge-mint {
+  background-color: var(--ap-mint-bg);
+  color: var(--ap-mint-text);
+  border-radius: 9999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.subnav {
+  border-top: 1px solid #f1f5f4;
+}
+
+.subnav-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  overflow-x: auto;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ap-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 14px 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.8;
+}
+
+.nav-link:hover {
+  color: var(--ap-text-main);
+}
+
+.nav-link.active {
+  color: var(--ap-primary);
+  border-bottom-color: var(--ap-primary);
+  font-weight: 600;
+}
+
+/* Main Container */
+.container {
+  padding-top: 24px;
+  padding-bottom: 40px;
+}
+
+/* Cards */
+.card {
+  background-color: var(--ap-surface);
+  border: 1px solid var(--ap-border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+/* 5-Card KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.kpi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.kpi-label {
+  font-size: 13px;
+  color: var(--ap-text-muted);
+  font-weight: 500;
+}
+
+.kpi-icon-mint {
+  background-color: var(--ap-mint-bg);
+  color: var(--ap-mint-text);
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpi-icon-mint svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2;
+}
+
+.kpi-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ap-text-main);
+  letter-spacing: -0.02em;
+}
+
+/* Analytics Grid */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 20px;
+}
+
+.right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ap-text-main);
+  margin-bottom: 4px;
+}
+
+.section-subtitle {
+  font-size: 13px;
+  color: var(--ap-text-muted);
+  margin-bottom: 16px;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 220px;
+}
+
+/* Departments */
+.dept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.dept-card {
+  border: 1px solid var(--ap-border);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.dept-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.dept-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dept-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dept-icon.mint {
+  background-color: var(--ap-mint-bg);
+  color: var(--ap-mint-text);
+}
+
+.dept-icon.amber {
+  background-color: var(--ap-amber-bg);
+  color: var(--ap-amber-text);
+}
+
+.dept-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.9;
+}
+
+.dept-name {
+  font-weight: 600;
+}
+
+.dept-amount {
+  font-weight: 600;
+  color: var(--ap-text-main);
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--ap-track);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--ap-primary);
+  border-radius: 9999px;
+}
+
+/* Deductions */
+.deductions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.deduction-item {
+  border: 1px solid var(--ap-border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.deduction-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background-color: var(--ap-bg);
+  color: var(--ap-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.deduction-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.8;
+}
+
+.deduction-label {
+  font-size: 12px;
+  color: var(--ap-text-muted);
+  font-weight: 500;
+}
+
+.deduction-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ap-text-main);
+}
+
+/* Mobile & Tablet */
+@media (max-width: 900px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
