@@ -64,6 +64,21 @@ header h1 b{color:var(--ac)}header h1 span{border-color:var(--bd)}
 header nav button{border-radius:0}header nav button:hover{background:var(--ac2);color:var(--ac)}
 header nav button.on{background:none;color:var(--ac);border-color:var(--ac)}
 </style>
+<style>/* dashboard layout */
+.ds-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.ds-title{font-size:22px;margin:0}.ds-sub{color:var(--mu);font-size:12.5px;margin-top:4px}
+.ds-act{display:flex;gap:10px;flex-wrap:wrap}.ds-act select{width:auto}
+.ds-kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:12px}
+.ds-kpi .card{border-top:3px solid var(--ac);margin:0}
+.ds-two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-bottom:12px}.ds-two .card{margin:0;min-width:0}
+.ds-chart{display:flex;align-items:flex-end;gap:10px;margin-top:20px;overflow-x:auto}
+.ds-chart>div{flex:1;text-align:center;font-size:11px;color:var(--mu)}
+.ds-chart span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:175px;border-bottom:1px solid var(--bd);color:var(--tx)}
+.ds-chart i{display:block;width:100%;max-width:48px;background:#bfe0d0;border-radius:3px 3px 0 0;margin-top:4px}.ds-chart .on i{background:#1c9a66}
+.ds-chart small{display:block;margin-top:6px}
+.ds-dep{margin-top:14px}.ds-dep>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.ds-track{height:8px;background:#eef1f3;border-radius:4px;margin-top:6px}.ds-track i{display:block;height:100%;background:var(--ac);border-radius:4px}
+</style>
 </head>
 <body>
 <header id="hd"></header>
@@ -225,16 +240,21 @@ function askSave(done){if($('ask'))return;var m=document.createElement('div');m.
 // ---------- dashboard ----------
 function ico(n){n=n.toLowerCase();var P={"dash": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z", "compan|profile": "M4 21V4h11v17M15 9h5v12M2 21h20M8 8h3M8 12h3M8 16h3", "emp": "M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M17 4a4 4 0 010 7M18 14a7 7 0 014 7", "run": "M12 22a10 10 0 100-20 10 10 0 000 20zM15 8.5c-1-2-6-2-6 .7 0 3 6 2 6 5 0 2.700-5 3-6.500 1M12 5v14", "hist": "M3 12a9 9 0 103-6.700L3 8M3 3v5h5M12 7v5l4 2", "report": "M4 20V10M10 20V4M16 20v-7M2 20h20", "sett": "M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M16 4v4M8 10v4M18 16v4", "member": "M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M19 8v6M16 11h6", "data|backup|snap": "M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"};for(var k in P)if(new RegExp(k).test(n))return'<svg class="ic" viewBox="0 0 24 24"><path d="'+P[k]+'"/></svg>';return''}
 function kp(l,v){return'<div class="card"><div class="k">'+l+'</div><div class="v">'+v+'</div></div>'}
-function dashV(){var A=RUNS.filter(ap),L=A[0],pend=RUNS.filter(function(r){return r.status==='pending'}).length;
+var DSEL='',DC={};
+function pickRun(id){DSEL=id;if(DC[id]){render();return}sb.from('payroll_run_items').select().eq('run_id',id).then(function(r){if(r.error){say(r.error.message);return}DC[id]=r.data||[];render()})}
+function dashV(){var A=RUNS.filter(ap),L=A.filter(function(r){return String(r.id)===DSEL&&DC[DSEL]})[0]||A[0],items=L&&L!==A[0]?DC[DSEL]:LI;
+ var pend=RUNS.filter(function(r){return r.status==='pending'}).length,act=E.filter(function(e){return e.is_active!==false}).length;
  var base=E.reduce(function(a,e){return a+(e.pay_type==='monthly'?+e.basic_pay:e.basic_pay*wdays(e))},0);
- var h='<div class="grid">'+kp('Employees',E.length)+kp('Monthly base payroll (est.)',m(base))+kp('Last run gross',L?m(L.total_gross):'—')+kp('Last run net pay',L?m(L.total_net):'—')+kp('Runs waiting for approval',pend)+'</div>';
- if(!L)return h+'<div class="card"><h2>Welcome</h2><div class="k">No approved payroll runs yet. Add your employees, then open “Run payroll” to process your first period. This dashboard updates after every approved run.</div></div>';
+ var h='<div class="ds-top"><div><h2 class="ds-title">Dashboard</h2><div class="ds-sub">'+(L?'Period: '+esc(per(L)):'No approved runs yet')+'</div></div><div class="ds-act">'+(L?'<select aria-label="Pay period" onchange="pickRun(this.value)">'+A.map(function(r){return'<option value="'+esc(r.id)+'"'+(r===L?' selected':'')+'>'+esc(per(r))+'</option>'}).join('')+'</select>':'')+(can('run')?'<button class="b" onclick="go(\'run\')">+ Run Payroll</button>':'')+'</div></div>';
+ function k(l,v,s,c){return'<div class="card"><div class="k">'+l+'</div><div class="v'+(c||'')+'">'+v+'</div><div class="ds-sub">'+s+'</div></div>'}
+ h+='<div class="ds-kpi">'+k('Employees',E.length,act+' active')+k('Monthly base payroll (est.)',m(base),'Based on current pay rates')+k('Last run gross',L?m(L.total_gross):'—',L?esc(fd(L.period_to)):'')+k('Last run net pay',L?m(L.total_net):'—',L?'Approved':'',' ok')+k('Runs waiting for approval',pend,pend?'Needs review':'All approved')+'</div>';
+ if(!L)return h+'<div class="card"><h2>Welcome</h2><div class="ds-sub">Add your employees, then open “Run payroll”. This dashboard updates after every approved run.</div></div>';
  var rs=A.slice(0,6).reverse(),mx=Math.max.apply(null,rs.map(function(r){return +r.total_gross}))||1;
- h+='<div class="card"><h2>Gross pay, recent approved runs</h2><div class="bar">'+rs.map(function(r){return'<div><i style="height:'+Math.max(4,r.total_gross/mx*100)+'%"></i>'+esc(fd(r.period_to))+'</div>'}).join('')+'</div></div>';
- var d={};LI.forEach(function(x){var k=x.department||'General';d[k]=(d[k]||0)+ +x.gross_pay});var dm=Math.max.apply(null,Object.keys(d).map(function(k){return d[k]}))||1;
- h+='<div class="card"><h2>Last run by department ('+esc(per(L))+')</h2>'+Object.keys(d).map(function(k){return'<div style="display:flex;gap:10px;align-items:center;margin:6px 0;font-size:13px"><span style="width:110px;color:var(--mu);overflow:hidden;text-overflow:ellipsis">'+esc(k)+'</span><i style="display:block;height:14px;background:var(--ac);border-radius:4px;width:'+(d[k]/dm*55)+'%"></i><span>'+m(d[k])+'</span></div>'}).join('')+'</div>';
- function sm(k){return LI.reduce(function(a,x){return a+ +x[k]},0)}
- return h+'<div class="card"><h2>Last run deductions</h2><div class="grid"><div><div class="k">SSS</div><b>'+m(sm('sss'))+'</b></div><div><div class="k">PhilHealth</div><b>'+m(sm('philhealth'))+'</b></div><div><div class="k">Pag-IBIG</div><b>'+m(sm('pagibig'))+'</b></div><div><div class="k">W/tax</div><b>'+m(sm('withholding_tax'))+'</b></div><div><div class="k">Loans</div><b>'+m(sm('salary_loan')+sm('sss_loan')+sm('pagibig_loan'))+'</b></div></div></div>'}
+ h+='<div class="ds-two"><div class="card"><h2>Gross pay, recent approved runs</h2><div class="ds-sub">Recent payroll cycles</div><div class="ds-chart">'+rs.map(function(r){return'<div'+(r===L?' class="on"':'')+'><span><b>'+m(r.total_gross)+'</b><i style="height:'+Math.max(3,r.total_gross/mx*150)+'px"></i></span><small>'+esc(fd(r.period_to))+'</small></div>'}).join('')+'</div></div>';
+ var d={},n={},tot=0;items.forEach(function(x){var g=x.department||'General';d[g]=(d[g]||0)+ +x.gross_pay;n[g]=(n[g]||0)+1;tot+=+x.gross_pay});
+ h+='<div class="card"><h2>Last run by department ('+esc(per(L))+')</h2><div class="ds-sub">'+m(tot)+' total</div>'+Object.keys(d).sort(function(a,b){return d[b]-d[a]}).map(function(g){var p=tot?d[g]/tot*100:0;return'<div class="ds-dep"><div><span>'+esc(g)+'</span><b>'+m(d[g])+'</b></div><div class="ds-track"><i style="width:'+p+'%"></i></div><div class="ds-sub">'+n[g]+(n[g]>1?' employees':' employee')+' · '+p.toFixed(1)+'%</div></div>'}).join('')+'</div></div>';
+ function sm(c){return items.reduce(function(a,x){return a+ +x[c]},0)}
+ return h+'<div class="card"><h2>Last run deductions</h2><div class="grid">'+[['SSS',sm('sss')],['PhilHealth',sm('philhealth')],['Pag-IBIG',sm('pagibig')],['W/tax',sm('withholding_tax')],['Loans',sm('salary_loan')+sm('sss_loan')+sm('pagibig_loan')]].map(function(x){return'<div><div class="k">'+x[0]+'</div><b>'+m(x[1])+'</b></div>'}).join('')+'</div></div>'}
 // ---------- employees ----------
 function empV(){var w=T.role!=='approver',h=(w?'<div style="margin-bottom:12px"><button class="b" onclick="ED={};render()">+ Add employee</button></div>':'');
  h+='<div class="card sc"><table><tr><th>Name</th><th>Department</th><th>Position</th><th>Pay type</th><th class="n">Basic pay</th><th class="n">Allowance</th><th class="n">Commission</th><th class="n">Bonus</th><th class="n">13th month</th><th class="n">Others</th><th></th></tr>'+E.map(function(e,i){return'<tr><td>'+esc(fn(e))+'</td><td>'+esc(e.department)+'</td><td>'+esc(e.position)+'</td><td>'+(e.pay_type==='daily'?'Daily':'Monthly')+'</td><td class="n">'+m(e.basic_pay)+'</td><td class="n">'+m(e.allowance)+'</td><td class="n">'+m(e.commission)+'</td><td class="n">'+m(e.bonus)+'</td><td class="n">'+m(e.thirteenth_month)+'</td><td class="n">'+m(e.other_comp)+'</td><td class="n">'+(w?'<button class="l" onclick="ED=E['+i+'];render()">Edit</button>'+(T.role==='admin'?'<button class="l bad" onclick="rmEmp('+i+')">Remove</button>':'')+'':'')+'</td></tr>'}).join('')+'</table>'+(E.length?'':'<div class="k" style="padding:12px">No employees yet.</div>')+'</div>';
