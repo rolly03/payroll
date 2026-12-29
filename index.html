@@ -117,13 +117,14 @@ function firstRuns(a,b){return RUNS.filter(function(r){return ap(r)&&r.period_to
 function onceOn(){return C&&C.frequency==='semi-monthly'&&[C.sss_mode,C.philhealth_mode,C.pagibig_mode].indexOf('once')>-1}
 function contrib(e,basic,d){var a=PF||dflt()[0],b=PT||dflt()[1];
  function pag(x){return Math.min(x*(x<=1500?0.01:0.02),+C.pagibig_amount)}
- function one(mode,fn,other){if(C.frequency!=='semi-monthly')return other();
-  if(mode!=='once')return fn(basic*2)/2;
-  if(!eom(b))return 0;
-  var ids=firstRuns(a,b);return fn(basic+PRI.filter(function(x){return x.employee_id===e.id&&ids.indexOf(x.run_id)>-1}).reduce(function(s,x){return s+(+x.basic_pay)},0))}
- return{sss:one(C.sss_mode,sss,function(){return sss(basic*d)/d}),
-  philhealth:one(C.philhealth_mode,phic,function(){return phic(basic)}),
-  pagibig:one(C.pagibig_mode,pag,function(){return pag(basic)})}}
+ function one(mode,fn,other,key){if(C.frequency!=='semi-monthly')return other();
+  if(!eom(b))return mode==='once'?0:fn(basic*2)/2;
+  var ids=firstRuns(a,b),prev=PRI.filter(function(x){return x.employee_id===e.id&&ids.indexOf(x.run_id)>-1});
+  function sum(c){return prev.reduce(function(s,x){return s+(+x[c]||0)},0)}
+  return Math.max(0,fn(basic+sum('basic_pay'))-sum(key))}
+ return{sss:one(C.sss_mode,sss,function(){return sss(basic*d)/d},'sss'),
+  philhealth:one(C.philhealth_mode,phic,function(){return phic(basic)},'philhealth'),
+  pagibig:one(C.pagibig_mode,pag,function(){return pag(basic)},'pagibig')}}
 function dflt(){var d=new Date();if(C&&C.frequency==='semi-monthly'){var f=d.getDate()<=15;return[iso(new Date(d.getFullYear(),d.getMonth(),f?1:16)),iso(new Date(d.getFullYear(),d.getMonth()+(f?0:1),f?15:0))]}return[iso(new Date(d.getFullYear(),d.getMonth(),1)),iso(new Date(d.getFullYear(),d.getMonth()+1,0))]}
 var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function rests(e){return[e&&e.rest_day!=null?+e.rest_day:C.rest_day,e&&e.rest_day2!=null?+e.rest_day2:-1]}
@@ -206,8 +207,8 @@ async function loadAll(){if(T.approved===false)return;
  var q=await Promise.all([sb.from('tenant_settings').select().eq('tenant_id',T.id).single(),sb.from('employees').select().eq('tenant_id',T.id).eq('is_active',true).order('last_name'),sb.from('payroll_runs').select().eq('tenant_id',T.id).order('created_at',{ascending:false}),sb.from('wtax_brackets').select(),sb.from('sss_schedule').select()]);
  C=q[0].data;E=q[1].data||[];RUNS=q[2].data||[];WT=q[3].data||[];SS=q[4].data||[];R={};OPEN={};PF=PT='';MEM=[];LI=[];SEL=EDI=null;SVD={};var L0=RUNS.filter(ap)[0];if(L0){var qi=await sb.from('payroll_run_items').select().eq('run_id',L0.id);LI=qi.data||[]}
  var cp=await sb.from('tenant_profiles').select().eq('tenant_id',T.id);CP=(cp.data&&cp.data[0])||{};LOGO=CP.logo||'';
- PRI=[];var ids=onceOn()?RUNS.filter(function(r){return ap(r)&&!eom(r.period_to)}).slice(0,12).map(function(r){return r.id}):[];
- for(var f=0;ids.length;f+=1000){var pr=await sb.from('payroll_run_items').select('run_id,employee_id,basic_pay').in('run_id',ids).range(f,f+999);if(pr.error){say(pr.error.message);break}PRI=PRI.concat(pr.data);if(pr.data.length<1000)break}
+ PRI=[];var ids=C.frequency==='semi-monthly'?RUNS.filter(function(r){return ap(r)&&!eom(r.period_to)}).slice(0,12).map(function(r){return r.id}):[];
+ for(var f=0;ids.length;f+=1000){var pr=await sb.from('payroll_run_items').select('run_id,employee_id,basic_pay,sss,philhealth,pagibig').in('run_id',ids).range(f,f+999);if(pr.error){say(pr.error.message);break}PRI=PRI.concat(pr.data);if(pr.data.length<1000)break}
  if(T.role==='admin'){var mm=await sb.rpc('list_members',{t:T.id});MEM=mm.data||[];var sn=await sb.from('tenant_snapshots').select('id,label,created_at').eq('tenant_id',T.id).order('created_at',{ascending:false});SNAPS=sn.data||[]}}
 async function refresh(){await loadAll();render()}
 async function boot(){var s=await sb.auth.getSession();U=s.data.session?s.data.session.user:null;await init();
@@ -300,7 +301,7 @@ function pick(i){if(EDI!==null&&EDI!==i){rr();say('Save the employee you are edi
 function hEdit(){if(SEL===null){say('Select an employee first.');return}if(EDI!==null&&EDI!==SEL){say('Save the employee you are editing first.');return}EDI=SEL;SVD[SEL]=false;rr()}
 function hSave(){if(EDI===null){say('Nothing to save. Select an employee and click Edit.');return}var bad=overDays(E[EDI],R[EDI]||{});if(bad){say(bad);return}SVD[EDI]=true;EDI=null;rr();say('Saved.',1)}
 function runV(){if(!E.length)return'<div class="card k">Add employees first.</div>';var d=dflt();
- var h='<div class="card"><div class="f"><div><label>Pay period: from</label><input type="date" value="'+(PF||d[0])+'" onchange="PF=this.value;render()"></div><div><label>Pay period: to</label><input type="date" value="'+(PT||d[1])+'" onchange="PT=this.value;render()"></div><div><button class="b" onclick="submitRun()"'+(clash(PF||d[0],PT||d[1])?' disabled style="opacity:.5;cursor:not-allowed"':'')+'>'+(T.role==='admin'?'Finalize &amp; save run':'Submit for approval')+'</button></div></div><div class="k" style="margin-top:8px">Days per payroll are counted for each employee, excluding their own rest days.</div>'+(clash(PF||d[0],PT||d[1])?'<div style="margin-top:8px;color:#dc2626">'+clashMsg(clash(PF||d[0],PT||d[1]))+'</div>':'')+(onceOn()&&eom(PT||d[1])&&!firstRuns(PF||d[0],PT||d[1]).length?'<div style="margin-top:8px;color:#b45309">No finalized first-half payroll found for this month, so once-a-month contributions use this period\u2019s basic pay only.</div>':'')+'</div>';
+ var h='<div class="card"><div class="f"><div><label>Pay period: from</label><input type="date" value="'+(PF||d[0])+'" onchange="PF=this.value;render()"></div><div><label>Pay period: to</label><input type="date" value="'+(PT||d[1])+'" onchange="PT=this.value;render()"></div><div><button class="b" onclick="submitRun()"'+(clash(PF||d[0],PT||d[1])?' disabled style="opacity:.5;cursor:not-allowed"':'')+'>'+(T.role==='admin'?'Finalize &amp; save run':'Submit for approval')+'</button></div></div><div class="k" style="margin-top:8px">Days per payroll are counted for each employee, excluding their own rest days.</div>'+(clash(PF||d[0],PT||d[1])?'<div style="margin-top:8px;color:#dc2626">'+clashMsg(clash(PF||d[0],PT||d[1]))+'</div>':'')+(C.frequency==='semi-monthly'&&eom(PT||d[1])&&!firstRuns(PF||d[0],PT||d[1]).length?'<div style="margin-top:8px;color:#b45309">No finalized first-half payroll found for this month, so SSS, PhilHealth and Pag-IBIG use this period\u2019s basic pay only.</div>':'')+'</div>';
  h+='<div class="card sc"><table><tr><th style="white-space:nowrap">Actions<div style="margin-top:4px"><button class="l" onclick="hEdit()">1. Edit</button><button class="b" style="padding:4px 12px" onclick="hSave()">2. Save</button></div></th><th>Employee</th><th class="n">Days worked</th><th class="n">Paid leave (days)</th><th class="n">Unpaid leave (days)</th><th class="n">OT hours</th><th class="n">Rest days worked</th>'+OUTK.map(function(x){return'<th class="n">'+x[1]+'</th>'}).join('')+'</tr>';
  h+=E.map(function(e,i){var c='<tr'+(EDI===i?' style="background:var(--ac2)"':'')+'><td style="white-space:nowrap"><label style="cursor:pointer;color:var(--tx);font-size:14px"><input type="radio" name="rsel" style="width:auto;padding:0"'+(SEL===i?' checked':'')+' onclick="pick('+i+')"> Select</label><div class="k" style="color:'+(EDI===i?'var(--ac)':'var(--ok)')+'">'+(EDI===i?'Editing':SVD[i]?'✓ Saved':'')+'</div></td><td>'+esc(fn(e))+'<div class="k">'+(e.pay_type==='daily'?'Daily':'Monthly')+' basic pay</div></td><td class="n">'+(e.pay_type==='daily'?inp(i,'days'):'<span id="dw'+i+'"></span>')+'</td><td class="n">'+inp(i,'pl')+'</td><td class="n">'+inp(i,'ul')+'</td><td class="n">'+popBtn(i,'ot')+'</td><td class="n">'+popBtn(i,'rest')+'</td>';
   OUTK.forEach(function(x){var k=IK[x[0]];c+='<td class="n"'+(k&&!(+e[x[0]]>0)||x[0].indexOf('_loan')>0?'':' id="o_'+x[0]+'_'+i+'"')+'>'+((k&&!(+e[x[0]]>0))||x[0].indexOf('_loan')>0?inp(i,k):'')+'</td>'});return c+'</tr>'}).join('');
