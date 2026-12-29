@@ -79,6 +79,7 @@ header nav button.on{background:none;color:var(--ac);border-color:var(--ac)}
 .ds-dep{margin-top:14px}.ds-dep>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
 .ds-track{height:8px;background:#eef1f3;border-radius:4px;margin-top:6px}.ds-track i{display:block;height:100%;background:var(--ac);border-radius:4px}
 </style>
+<style>.ds-title{display:flex;align-items:center;gap:10px}.ds-logo{height:40px;max-width:120px;object-fit:contain}</style>
 </head>
 <body>
 <header id="hd"></header>
@@ -245,7 +246,7 @@ function pickRun(id){DSEL=id;if(DC[id]){render();return}sb.from('payroll_run_ite
 function dashV(){var A=RUNS.filter(ap),L=A.filter(function(r){return String(r.id)===DSEL&&DC[DSEL]})[0]||A[0],items=L&&L!==A[0]?DC[DSEL]:LI;
  var pend=RUNS.filter(function(r){return r.status==='pending'}).length,act=E.filter(function(e){return e.is_active!==false}).length;
  var base=E.reduce(function(a,e){return a+(e.pay_type==='monthly'?+e.basic_pay:e.basic_pay*wdays(e))},0);
- var h='<div class="ds-top"><div><h2 class="ds-title">Dashboard</h2><div class="ds-sub">'+(L?'Period: '+esc(per(L)):'No approved runs yet')+'</div></div><div class="ds-act">'+(L?'<select aria-label="Pay period" onchange="pickRun(this.value)">'+A.map(function(r){return'<option value="'+esc(r.id)+'"'+(r===L?' selected':'')+'>'+esc(per(r))+'</option>'}).join('')+'</select>':'')+(can('run')?'<button class="b" onclick="go(\'run\')">+ Run Payroll</button>':'')+'</div></div>';
+ var h='<div class="ds-top"><div><h2 class="ds-title">'+(LOGO?'<img class="ds-logo" alt="" src="'+esc(LOGO)+'">':'')+'<span>'+esc(CP.company_name||T.name)+'</span></h2><div class="ds-sub">'+(L?'Period: '+esc(per(L)):'No approved runs yet')+'</div></div><div class="ds-act">'+(L?'<select aria-label="Pay period" onchange="pickRun(this.value)">'+A.map(function(r){return'<option value="'+esc(r.id)+'"'+(r===L?' selected':'')+'>'+esc(per(r))+'</option>'}).join('')+'</select>':'')+(can('run')?'<button class="b" onclick="go(\'run\')">+ Run Payroll</button>':'')+'</div></div>';
  function k(l,v,s,c){return'<div class="card"><div class="k">'+l+'</div><div class="v'+(c||'')+'">'+v+'</div><div class="ds-sub">'+s+'</div></div>'}
  h+='<div class="ds-kpi">'+k('Employees',E.length,act+' active')+k('Monthly base payroll (est.)',m(base),'Based on current pay rates')+k('Last run gross',L?m(L.total_gross):'—',L?esc(fd(L.period_to)):'')+k('Last run net pay',L?m(L.total_net):'—',L?'Approved':'',' ok')+k('Runs waiting for approval',pend,pend?'Needs review':'All approved')+'</div>';
  if(!L)return h+'<div class="card"><h2>Welcome</h2><div class="ds-sub">Add your employees, then open “Run payroll”. This dashboard updates after every approved run.</div></div>';
