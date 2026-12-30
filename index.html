@@ -366,12 +366,14 @@ async function rmEmp(i){var r=await sb.from('employees').update({is_active:false
 // ---------- run payroll ----------
 var SEL=null,EDI=null,SVD={},IK={allowance:'al',commission:'cm',bonus:'bn',thirteenth_month:'m13',other_comp:'co'};
 function calDays(){var d=dflt();return Math.round((Date.parse(PT||d[1])-Date.parse(PF||d[0]))/864e5)+1}
-function dworked(e,r){if(r.days===undefined||r.days==='')return Math.max(0,pdays(e)-num(r.pl)-num(r.ul));return Math.max(0,num(r.days)-(num(r.ul)-num(r.dul)))}
+function dworked(e,r){if(r.days===undefined||r.days==='')return Math.max(0,pdays(e)-num(r.pl)-num(r.ul));return num(r.days)}
 function overDays(e,r){var D=pdays(e),R0=calDays()-D,dy=e.pay_type==='daily';var w=dy?dworked(e,r):0;
- if(w+num(r.pl)+num(r.ul)>D)return fn(e)+': days worked and leave cannot exceed the '+D+' working days (rest days excluded) in this pay period.';
+ var W=dy?w:Math.max(0,D-num(r.pl)-num(r.ul)),tot=W+num(r.pl)+num(r.ul)+R0;
+ if(Math.abs(tot-calDays())>1e-9)return fn(e)+': days worked ('+W+') + paid leave ('+num(r.pl)+') + unpaid leave ('+num(r.ul)+') + rest days ('+R0+') = '+Math.round(tot*100)/100+', but the pay period has '+calDays()+' days.';
  if(num(r.rd)+num(r.rh)+num(r.rg)>R0)return fn(e)+': rest days worked cannot exceed the '+R0+' rest days in this pay period.';
  return''}
-function setR(i,k,v){(R[i]=R[i]||{})[k]=v;if(k==='days')R[i].dul=num(R[i].ul);upd();if(['days','pl','ul','rd','rh','rg'].indexOf(k)>-1){var x=overDays(E[i],R[i]);if(x)say(x)}}
+function flagDays(i){var x=overDays(E[i],R[i]||{});if(x)say(x)}
+function setR(i,k,v){(R[i]=R[i]||{})[k]=v;if(k==='pl'||k==='ul')delete R[i].days;upd();if(['rd','rh','rg'].indexOf(k)>-1){var x=overDays(E[i],R[i]);if(x)say(x)}}
 var POP={ot:{title:'Overtime hours',unit:'hr',f:[['ot','Regular'],['ots','Special holiday'],['oth','Regular holiday']]},
  rest:{title:'Rest days worked',unit:'day',f:[['rd','Regular rest day'],['rh','Special holiday'],['rg','Regular holiday']]}};
 function popBtn(i,kind){var p=POP[kind],r=R[i]||{},t=p.f.reduce(function(s,x){return s+num(r[x[0]])},0);return'<button class="b g" style="min-width:80px'+(EDI===i?'':';opacity:.5;cursor:not-allowed')+'"'+(EDI===i?'':' disabled')+' onclick="popWin('+i+',\''+kind+'\')">'+(t?t+' '+p.unit:'Enter')+'</button>'}
@@ -384,7 +386,7 @@ function popWin(i,kind){if($('popw')||EDI!==i)return;var p=POP[kind],r=R[i]||{},
    R[i]=Object.assign(R[i]||{},v)}
   w.remove();rr()};
  document.body.appendChild(w);$('w_'+p.f[0][0]).focus()}
-function inp(i,k){return'<input type="number" min="0" step="any" value="'+esc((R[i]||{})[k]||'')+'"'+(EDI===i?'':' disabled')+' oninput="setR('+i+',\''+k+'\',this.value)">'}
+function inp(i,k){return'<input type="number" min="0" step="any" value="'+esc((R[i]||{})[k]||'')+'"'+(EDI===i?'':' disabled')+' oninput="setR('+i+',\''+k+'\',this.value)"'+(k==='pl'||k==='ul'?' onchange="flagDays('+i+')"':'')+'>'}
 function rr(){var q=document.querySelector('.sc'),x=q?q.scrollLeft:0,t=q?q.scrollTop:0,y=window.scrollY;render();var q2=document.querySelector('.sc');if(q2){q2.scrollLeft=x;q2.scrollTop=t}window.scrollTo(0,y)}
 function pick(i){if(EDI!==null&&EDI!==i){rr();say('Save the employee you are editing first.');return}SEL=i;rr()}
 var DR={rows:{}};
@@ -405,13 +407,14 @@ function hSave(){if(EDI===null){say('Nothing to save. Select an employee and cli
 function runV(){if(!E.length)return'<div class="card k">Add employees first.</div>';var d=dflt();
  var h='<div class="card"><div class="f"><div><label>Pay period: from</label><input type="date" value="'+(PF||d[0])+'" onchange="PF=this.value;drMove();render()"></div><div><label>Pay period: to</label><input type="date" value="'+(PT||d[1])+'" onchange="PT=this.value;drMove();render()"></div><div><button class="b" onclick="submitRun()"'+(clash(PF||d[0],PT||d[1])?' disabled style="opacity:.5;cursor:not-allowed"':'')+'>'+(T.role==='admin'?'Finalize &amp; save run':'Submit for approval')+'</button></div></div><div class="k" style="margin-top:8px">Days per payroll are counted for each employee, excluding their own rest days.</div>'+retNote(PF||d[0],PT||d[1])+(clash(PF||d[0],PT||d[1])?'<div style="margin-top:8px;color:#dc2626">'+clashMsg(clash(PF||d[0],PT||d[1]))+'</div>':'')+(C.frequency==='semi-monthly'&&eom(PT||d[1])&&!firstRuns(PF||d[0],PT||d[1]).length?'<div style="margin-top:8px;color:#b45309">No finalized first-half payroll found for this month, so SSS, PhilHealth and Pag-IBIG use this period\u2019s basic pay only.</div>':'')+'</div>';
  h+='<div class="card sc" id="runsc"><table><tr><th style="white-space:nowrap">Actions<div style="margin-top:4px"><button class="l" onclick="hEdit()">Edit</button><button class="b" style="padding:4px 12px" onclick="hSave()">Save</button></div></th><th class="n">No.</th><th>Employee</th><th class="n">Days worked</th><th class="n">Paid leave (days)</th><th class="n">Unpaid leave (days)</th><th class="n">OT hours</th><th class="n">Rest days worked</th>'+OUTK.map(function(x){return'<th class="n">'+x[1]+'</th>'}).join('')+'</tr>';
- h+=E.map(function(e,i){var c='<tr'+(EDI===i?' style="background:var(--ac2)"':'')+'><td style="white-space:nowrap"><label style="cursor:pointer;color:var(--tx);font-size:14px"><input type="radio" name="rsel" style="width:auto;padding:0"'+(SEL===i?' checked':'')+' onclick="pick('+i+')"> Select</label><div class="k" style="color:'+(EDI===i?'var(--ac)':'var(--ok)')+'">'+(EDI===i?'Editing':SVD[i]?'✓ Saved':'')+'</div></td><td class="n">'+(i+1)+'</td><td>'+esc(fn(e))+'<div class="k">'+(e.pay_type==='daily'?'Daily':'Monthly')+' basic pay</div></td><td class="n">'+(e.pay_type==='daily'?'<input id="dd'+i+'" type="number" min="0" step="any" value="'+dworked(e,R[i]||{})+'"'+(EDI===i?'':' disabled')+' oninput="setR('+i+',\'days\',this.value)" onchange="upd()">':'<span id="dw'+i+'"></span>')+'</td><td class="n">'+inp(i,'pl')+'</td><td class="n">'+inp(i,'ul')+'</td><td class="n">'+popBtn(i,'ot')+'</td><td class="n">'+popBtn(i,'rest')+'</td>';
+ h+=E.map(function(e,i){var c='<tr'+(EDI===i?' style="background:var(--ac2)"':'')+'><td style="white-space:nowrap"><label style="cursor:pointer;color:var(--tx);font-size:14px"><input type="radio" name="rsel" style="width:auto;padding:0"'+(SEL===i?' checked':'')+' onclick="pick('+i+')"> Select</label><div class="k" style="color:'+(EDI===i?'var(--ac)':'var(--ok)')+'">'+(EDI===i?'Editing':SVD[i]?'✓ Saved':'')+'</div></td><td class="n">'+(i+1)+'</td><td>'+esc(fn(e))+'<div class="k">'+(e.pay_type==='daily'?'Daily':'Monthly')+' basic pay</div><div id="dwarn'+i+'" style="color:var(--bad);font-size:11px;font-weight:600"></div></td><td class="n">'+(e.pay_type==='daily'?'<input id="dd'+i+'" type="number" min="0" step="any" value="'+dworked(e,R[i]||{})+'"'+(EDI===i?'':' disabled')+' oninput="setR('+i+',\'days\',this.value)" onchange="upd();flagDays('+i+')">':'<span id="dw'+i+'"></span>')+'</td><td class="n">'+inp(i,'pl')+'</td><td class="n">'+inp(i,'ul')+'</td><td class="n">'+popBtn(i,'ot')+'</td><td class="n">'+popBtn(i,'rest')+'</td>';
   OUTK.forEach(function(x){var k=IK[x[0]];var ed=k&&!(+e[x[0]]>0);c+='<td class="n"'+(ed?'':' id="o_'+x[0]+'_'+i+'"')+'>'+(ed?inp(i,k):'')+'</td>'});return c+'</tr>'}).join('');
  return h+'<tr class="tot"><td></td><td></td><td>Total</td><td></td><td></td><td></td><td></td><td></td>'+OUTK.map(function(x){return'<td class="n" id="t_'+x[0]+'"></td>'}).join('')+'</tr></table></div><div id="negw" role="alert" style="color:var(--bad);font-weight:600"></div>'}
 function freeze(){var q=$('runsc');if(!q)return;var rows=q.querySelectorAll('tr');if(!rows.length)return;var h=rows[0].cells,w0=h[0].offsetWidth,w1=h[1].offsetWidth,narrow=window.matchMedia('(max-width:700px)').matches,l=narrow?[null,0,w1]:[0,w0,w0+w1];
  Array.prototype.forEach.call(rows,function(r){for(var i=0;i<3;i++)r.cells[i].style.left=l[i]===null?'':l[i]+'px'})}
 window.addEventListener('resize',freeze);
 function upd(){var t={},neg=[];E.forEach(function(e,i){var r=R[i]||{},c=calc(e,r);if(c.cut>0)neg.push(fn(e)+' ('+m(c.cut)+' not deducted)');OUTK.forEach(function(x){t[x[0]]=(t[x[0]]||0)+c[x[0]];var el=$('o_'+x[0]+'_'+i);if(el)el.textContent=m(c[x[0]])});
+ var wn=$('dwarn'+i);if(wn){var bad=overDays(e,r);wn.textContent=bad?'\u26a0 Check days':'';wn.title=bad}
  var dd=$('dd'+i);if(dd&&dd!==document.activeElement)dd.value=dworked(e,r);
  var dw=$('dw'+i);if(dw)dw.textContent=Math.max(0,pdays(e)-num(r.pl)-num(r.ul))});
  OUTK.forEach(function(x){var el=$('t_'+x[0]);if(el)el.textContent=m(t[x[0]])});
