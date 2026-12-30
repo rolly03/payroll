@@ -139,7 +139,7 @@ function pdays(emp){var d=dflt(),a=PF||d[0],b=PT||d[1];if(b<a)return 0;var x=a.s
 function mrate(emp){return +emp.basic_pay*12/(rests(emp)[1]>=0?261:313)}
 function phic(b){if(b<=0)return 0;if(b<=10000)return 250;if(b>=100000)return 2500;return b*C.philhealth_pct/100}
 function calc(e,r){var d=DIV[C.frequency],D=pdays(e),dy=e.pay_type==='daily',bp=+e.basic_pay,hr=dy?bp/8:bp/wdays(e)/8;
- var o={basic_pay:dy?bp*((r.days===undefined||r.days===''?Math.max(0,D-num(r.pl)):num(r.days))+num(r.pl)):(D>0&&num(r.ul)>=D?0:Math.max(0,bp/d-num(r.ul)*mrate(e)))};
+ var o={basic_pay:dy?bp*((r.days===undefined||r.days===''?Math.max(0,D-num(r.pl)-num(r.ul)):num(r.days))+num(r.pl)):(D>0&&num(r.ul)>=D?0:Math.max(0,bp/d-num(r.ul)*mrate(e)))};
  var ohr=dy?hr:mrate(e)/8;
  o.overtime_pay=ohr*(C.overtime_multiplier*num(r.ot)+1.69*num(r.ots)+3.38*num(r.oth));
  var rate=dy?bp:mrate(e);o.rest_day_pay=rate*1.3*num(r.rd)+rate*1.5*num(r.rh)+rate*2.6*num(r.rg);
@@ -360,8 +360,8 @@ async function rmEmp(i){var r=await sb.from('employees').update({is_active:false
 // ---------- run payroll ----------
 var SEL=null,EDI=null,SVD={},IK={allowance:'al',commission:'cm',bonus:'bn',thirteenth_month:'m13',other_comp:'co'};
 function calDays(){var d=dflt();return Math.round((Date.parse(PT||d[1])-Date.parse(PF||d[0]))/864e5)+1}
-function overDays(e,r){var D=pdays(e),R0=calDays()-D,dy=e.pay_type==='daily';var w=dy?(r.days===undefined||r.days===''?Math.max(0,D-num(r.pl)):num(r.days)):0;
- if(w+num(r.pl)+(dy?0:num(r.ul))>D)return fn(e)+': days worked and leave cannot exceed the '+D+' working days (rest days excluded) in this pay period.';
+function overDays(e,r){var D=pdays(e),R0=calDays()-D,dy=e.pay_type==='daily';var w=dy?(r.days===undefined||r.days===''?Math.max(0,D-num(r.pl)-num(r.ul)):num(r.days)):0;
+ if(w+num(r.pl)+num(r.ul)>D)return fn(e)+': days worked and leave cannot exceed the '+D+' working days (rest days excluded) in this pay period.';
  if(num(r.rd)+num(r.rh)+num(r.rg)>R0)return fn(e)+': rest days worked cannot exceed the '+R0+' rest days in this pay period.';
  return''}
 function setR(i,k,v){(R[i]=R[i]||{})[k]=v;upd();if(['days','pl','ul','rd','rh','rg'].indexOf(k)>-1){var x=overDays(E[i],R[i]);if(x)say(x)}}
@@ -402,7 +402,7 @@ async function submitRun(){var d=dflt(),a=PF||d[0],b=PT||d[1];if(b<a){say('The e
  var rows=E.map(function(e,i){return{e:e,r:R[i]||{},c:calc(e,R[i]||{})}}),tg=0,td=0,tn=0;rows.forEach(function(x){tg+=x.c.gross_pay;td+=x.c.total_deductions;tn+=x.c.net_pay});
  var ins=await sb.from('payroll_runs').insert({tenant_id:T.id,period_from:a,period_to:b,status:T.role==='admin'?'approved':'pending',total_gross:tg,total_deductions:td,total_net:tn}).select().single();
  if(ins.error){say(ins.error.message);return}
- var items=rows.map(function(x){var dy=x.e.pay_type==='daily',D=pdays(x.e);return Object.assign({tenant_id:T.id,run_id:ins.data.id,employee_id:x.e.id,employee_name:fn(x.e),department:x.e.department,days_worked:dy?(x.r.days===undefined||x.r.days===''?Math.max(0,D-num(x.r.pl)):num(x.r.days)):Math.max(0,D-num(x.r.pl)-num(x.r.ul)),paid_leave_days:num(x.r.pl),unpaid_leave_days:num(x.r.ul),overtime_hours:num(x.r.ot),overtime_special_hours:num(x.r.ots),overtime_holiday_hours:num(x.r.oth),rest_days:num(x.r.rd),rest_holiday_days:num(x.r.rh),rest_regular_days:num(x.r.rg)},x.c)});
+ var items=rows.map(function(x){var dy=x.e.pay_type==='daily',D=pdays(x.e);return Object.assign({tenant_id:T.id,run_id:ins.data.id,employee_id:x.e.id,employee_name:fn(x.e),department:x.e.department,days_worked:dy?(x.r.days===undefined||x.r.days===''?Math.max(0,D-num(x.r.pl)-num(x.r.ul)):num(x.r.days)):Math.max(0,D-num(x.r.pl)-num(x.r.ul)),paid_leave_days:num(x.r.pl),unpaid_leave_days:num(x.r.ul),overtime_hours:num(x.r.ot),overtime_special_hours:num(x.r.ots),overtime_holiday_hours:num(x.r.oth),rest_days:num(x.r.rd),rest_holiday_days:num(x.r.rh),rest_regular_days:num(x.r.rg)},x.c)});
  var it=await sb.from('payroll_run_items').insert(items);if(it.error){say(it.error.message);return}
  say(T.role==='admin'?'Payroll run saved.':'Submitted for approval.',1);R={};PF=PT='';SEL=EDI=null;SVD={};tab='hist';await refresh()}
 // ---------- history ----------
