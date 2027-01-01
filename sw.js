@@ -1,7 +1,7 @@
 // Payroll System app-shell cache. Change VERSION whenever you upload a new index.html.
 // Only files from this site are cached. Calls to Supabase always go to the network.
-var VERSION='payroll-v95';
-var FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+var VERSION='payroll-v96';
+var FILES=['./','./index.html','./remittance.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(VERSION).then(function(c){
     return Promise.all(FILES.map(function(f){return c.add(f).catch(function(){})}));
