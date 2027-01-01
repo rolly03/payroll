@@ -1,108 +1,500 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AccountPlus | Business apps for Philippine SMEs</title>
-<meta name="claude:search" content="A website for AccountPlus, subscription business software for small and medium companies in the Philippines. Visitors see the payroll app with a sample payslip, upcoming accounting, inventory and ERP apps, and can ask to join a pilot.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<title>Payroll System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{--bg:#fff;--soft:#f3f6f8;--ink:#122033;--muted:#566578;--line:#dce3ea;--brand:#087a5c;--on:#fff;--tint:#e0f4ec;--warn:#fdf0c4;--wink:#6f5200;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
-.w{max-width:1100px;margin:auto;padding:0 20px}
-h1,h2,h3,.logo,.price{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
-h1{font-size:clamp(2.1rem,5vw,3.3rem);margin:14px 0}
-h2{font-size:clamp(1.5rem,3.5vw,2rem);text-align:center;margin-bottom:8px}
-a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #f4b32a;outline-offset:3px}
-header .w,nav,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-header .w{justify-content:space-between;padding-top:14px;padding-bottom:14px}
-.logo{font-size:1.4rem;font-weight:700}.logo b,.ok{color:var(--brand)}
-.btn{display:inline-block;background:var(--brand);color:var(--on);border:1px solid var(--brand);border-radius:7px;padding:10px 18px;font-weight:600;text-align:center}
-.alt{background:var(--bg);color:var(--ink);border-color:var(--line)}
-section{padding:48px 0}.soft{background:var(--soft)}
-.two,.grid{display:grid;gap:18px}
-.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center}
-.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:28px}
-.pill{display:inline-block;background:var(--tint);color:var(--brand);border-radius:20px;padding:3px 12px;font-weight:600;font-size:.85rem}
-.wait{background:var(--warn);color:var(--wink)}
-.muted{color:var(--muted)}.small{font-size:.85rem;color:var(--muted);margin-top:14px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.card .btn{align-self:stretch;margin-top:auto}
-.best{border:2px solid var(--brand)}
-.price{font-size:2rem;font-weight:700}.price small{font-size:1rem;color:var(--muted)}
-ul{list-style:none;padding:0;border-top:1px solid var(--line);padding-top:10px;align-self:stretch}ul li::before{content:"✓ ";color:var(--brand)}
-.dash{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stats div{background:var(--soft);border-radius:8px;padding:12px}.stats b{display:block;font-size:1.4rem}
-.line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:7px 0}
-footer{padding:28px 0;text-align:center;color:var(--muted)}
-.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
-nav{font-size:.92rem;font-weight:600}.logo svg{vertical-align:-6px;margin-right:6px}
-.app-ui{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px #1220331f;display:grid;grid-template-columns:110px 1fr;overflow:hidden;font-size:.72rem}
-.side{border-right:1px solid var(--line);padding:12px 8px;display:grid;gap:6px;align-content:start}.side span{padding:4px 8px;border-radius:5px}.side .on{background:var(--tint);color:var(--brand);font-weight:600}
-.main{padding:14px;display:grid;gap:10px;min-width:0}.main h3{font-size:.95rem}
-.tri,.duo{display:grid;gap:8px}.tri{grid-template-columns:repeat(3,1fr)}.duo{grid-template-columns:1fr 1fr}
-.box{border:1px solid var(--line);border-radius:7px;padding:8px;min-width:0}.box b{display:block;font-size:1rem}
-.bar{height:5px;background:var(--brand);border-radius:3px;margin:4px 0 8px}
-.box .line{padding:3px 0}
-.banner{margin-top:20px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;font-weight:600}
-@media(max-width:560px){.app-ui{grid-template-columns:1fr}.side{display:none}}
-.demo{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:28px;border-radius:12px;background:#0a6b4a;box-shadow:0 18px 40px #1220331f}
-.feel{display:grid;gap:8px;margin:0 0 18px;font-size:1.08rem}.feel b{color:var(--brand)}
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1c2430;--mu:#6b7686;--bd:#e3e7ed;--ac:#2563eb;--ac2:#e8f0fe;--ok:#15803d;--bad:#b91c1c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1f26;--tx:#e8ecf1;--mu:#93a0b2;--bd:#2a313b;--ac:#6ea0ff;--ac2:#1e2a40;--ok:#4ade80;--bad:#f87171;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main{max-width:1150px;margin:auto;padding:0 20px}header{padding-top:14px}main{padding-bottom:40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}h1{font-size:20px;margin:0 0 10px}h2{font-size:16px;margin:0 0 10px}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--bd);margin-bottom:14px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;color:var(--mu);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--ac);border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.k{color:var(--mu);font-size:13px}.v{font-size:24px;font-weight:700}.ok{color:var(--ok)}.bad{color:var(--bad)}.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{font-size:12px;color:var(--mu);text-transform:uppercase}td.n,th.n{text-align:right}.tot td{font-weight:700;border-top:2px solid var(--bd)}
+input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;width:100%}
+td input{width:84px;padding:5px 7px;text-align:right}label{display:block;font-size:13px;color:var(--mu)}
+.f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:end}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+button.g{background:var(--ac2);color:var(--ac)}button.l{background:none;border:0;color:var(--ac);cursor:pointer;font:inherit;padding:2px 6px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.mod{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;width:100%;max-width:480px;max-height:90vh;overflow:auto}.mod .f{grid-template-columns:1fr 1fr}
+.bar{display:flex;align-items:flex-end;gap:10px;height:130px}.bar div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mu);text-align:center}.bar i{display:block;width:100%;max-width:44px;background:var(--ac);border-radius:5px 5px 0 0}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:99;max-width:90vw}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b7a53">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>/* AccountPlus look */
+:root{--bg:#f8faf9;--card:#fff;--tx:#111827;--mu:#6b7280;--bd:#e5e7eb;--ac:#0b7a53;--ac2:#e6f4ee;color-scheme:light}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:none;background:#fff;border-bottom:1px solid var(--bd);margin-bottom:20px;padding-left:max(20px,calc(50% - 600px));padding-right:max(20px,calc(50% - 600px))}
+main{max-width:1240px}header nav{border:0;margin:6px 0 0}
+h1{display:flex;align-items:center;gap:10px}h1 b{color:var(--ac);font-size:22px}h1 span{border-left:1px solid var(--bd);padding-left:10px;font-weight:600}
+.card{border-radius:12px;padding:20px;box-shadow:0 1px 3px #0000000d}.v{font-size:28px;margin-top:8px}
+</style>
+<style>/* sharper finish */
+:root{--bg:#f3f5f7;--tx:#0b1726;--mu:#5b6778;--bd:#d9dfe6;--ac:#0a6b4a;--ac2:#e7f2ed}
+body{letter-spacing:-.005em;font-variant-numeric:tabular-nums}
+header{background:#0c1b2a;color:#fff;border-bottom:3px solid #12a574;padding-top:16px}
+header .k,header button.l{color:#b9c6d4}header h1 b{color:#4fd1a5}header h1 span{border-color:#3a4b5e;font-weight:500}
+header nav{gap:2px;margin-top:10px}
+header nav button{display:flex;align-items:center;gap:8px;color:#b9c6d4;border-radius:4px 4px 0 0;font-size:14px;padding:11px 14px}
+header nav button:hover{background:#ffffff12;color:#fff}
+header nav button.on{background:var(--bg);color:#0a6b4a;border-color:transparent}
+.ic{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card{border-radius:6px;box-shadow:0 1px 2px #0b17260f}
+.grid>.card{border-top:3px solid var(--ac)}
+.k{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}header .k{text-transform:none;letter-spacing:0;font-size:13px}
+.v{font-size:27px;letter-spacing:-.02em}h2{letter-spacing:-.01em}
+input,select,button.b{border-radius:4px}input,select{background:#fff}th{background:#f3f5f7;letter-spacing:.05em}tbody tr:hover td{background:#f7faf9}
+</style>
+<style>/* white header */
+header{background:#fff;color:var(--tx);border-bottom:1px solid var(--bd)}
+header .k,header button.l,header nav button{color:var(--mu)}header button.l{color:var(--ac)}
+header h1 b{color:var(--ac)}header h1 span{border-color:var(--bd)}
+header nav button{border-radius:0}header nav button:hover{background:var(--ac2);color:var(--ac)}
+header nav button.on{background:none;color:var(--ac);border-color:var(--ac)}
+</style>
+<style>/* dashboard layout */
+.ds-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.ds-title{font-size:22px;margin:0}.ds-sub{color:var(--mu);font-size:12.5px;margin-top:4px}
+.ds-act{display:flex;gap:10px;flex-wrap:wrap}.ds-act select{width:auto}
+.ds-kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:12px}
+.ds-kpi .card{border-top:3px solid var(--ac);margin:0}
+.ds-two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-bottom:12px}.ds-two .card{margin:0;min-width:0}
+.ds-chart{display:flex;align-items:flex-end;gap:10px;margin-top:20px;overflow-x:auto}
+.ds-chart>div{flex:1;text-align:center;font-size:11px;color:var(--mu)}
+.ds-chart span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:175px;border-bottom:1px solid var(--bd);color:var(--tx)}
+.ds-chart i{display:block;width:100%;max-width:48px;background:#bfe0d0;border-radius:3px 3px 0 0;margin-top:4px}.ds-chart .on i{background:#1c9a66}
+.ds-chart small{display:block;margin-top:6px}
+.ds-dep{margin-top:14px}.ds-dep>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.ds-track{height:8px;background:#eef1f3;border-radius:4px;margin-top:6px}.ds-track i{display:block;height:100%;background:var(--ac);border-radius:4px}
+</style>
+<style>.ds-title{display:flex;align-items:center;gap:10px}.ds-logo{height:40px;max-width:120px;object-fit:contain}</style>
+<style>.lrbar select,.lrbar input,.lrbar .lrg{height:40px;margin:0;box-sizing:border-box}#runsc{max-height:70vh;overflow:auto;padding:0}#runsc table{border-collapse:separate;border-spacing:0}
+#runsc th{position:sticky;top:0;z-index:2}#runsc th,#runsc td{border:0}#runsc td:nth-child(-n+3){position:sticky;z-index:1;background:var(--card)}#runsc th:nth-child(-n+3){z-index:3}
+#runsc tr[style] td:nth-child(-n+3){background:var(--ac2)}
+@media(max-width:700px){#runsc td:first-child{position:static}#runsc th:first-child{left:auto!important;z-index:2}}
+#runsc{max-height:70vh}#runsc table{min-width:0;font-size:12px}#runsc th,#runsc td{padding:2px 4px;line-height:1.25}
+#runsc th{font-size:10px;letter-spacing:0;white-space:normal;vertical-align:bottom;min-width:44px}#runsc th:nth-child(3){min-width:90px}
+#runsc td input[type=number]{width:54px;padding:2px 4px;font-size:12px}#runsc td .k{font-size:9px;letter-spacing:0;line-height:1.2}
+#runsc td label{font-size:12px!important}#runsc td button.b{min-width:0!important;padding:2px 8px;font-size:11px}#runsc th button{padding:2px 6px!important;font-size:11px;margin-right:2px}
+#runsc th:nth-child(4),#runsc td:nth-child(4),#runsc td:nth-child(4) input[type=number]{text-align:center}
+#runsc td:nth-child(4) input{-moz-appearance:textfield;appearance:textfield}#runsc td:nth-child(4) input::-webkit-inner-spin-button,#runsc td:nth-child(4) input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 </style>
 </head>
 <body>
-<header><div class="w"><a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="#087a5c" stroke-width="3"><path d="M4 4l20 20M24 4L4 24"/><circle cx="14" cy="14" r="11"/></svg>Account<b>Plus</b></a>
-<nav><a href="#apps">Features</a><a href="#reports">Reports</a><a href="#contact">Pilot payroll</a><a href="#apps">Upcoming apps</a><a href="#pricing">Pricing</a><a href="#roadmap">Roadmap</a></nav>
-<div class="row"><a class="btn alt" id="login" href="#apps">Client login</a><a class="btn" href="#contact">Join pilot program</a></div></div></header>
-<main id="top">
-<section class="soft"><div class="w two"><div>
-<span class="pill">Built for Philippine SMEs. Pilot open</span>
-<h1>Tired, stressed and worried every payday?</h1>
-<div class="feel"><p><b>Tired</b> of repetitive computations and long hours of manual work.</p>
-<p><b>Stressed</b> by payroll deadlines you have to meet.</p>
-<p><b>Worried</b> that you missed a government-mandated rule.</p></div>
-<p>If that sounds like you, the AccountPlus payroll system is made for you. It computes SSS, PhilHealth, Pag-IBIG and withholding tax, and prepares a payslip for every employee.</p>
-<p class="muted" style="margin-top:12px">AccountPlus is the all-in-one platform for growing Philippine businesses. Start with our pilot program: the payroll system.</p>
-<div class="row" style="margin-top:22px"><a class="btn" href="#contact">Join payroll pilot (free setup)</a><a class="btn alt" href="#demo">▷ See how it works</a></div>
-<p class="small">✓ DOLE overtime and rest day rates &nbsp; ✓ SSS, PhilHealth, Pag-IBIG and BIR &nbsp; ✓ No server fees &nbsp; ✓ Free migration support</p></div>
-<div class="app-ui" aria-label="Sample payroll dashboard"><div class="side"><b>AccountPlus</b><span class="">Dashboard</span><span class="on">Payroll</span><span class="">Employees</span><span class="">Accounting</span><span class="">Inventory</span><span class="">Invoices</span><span class="">Reports</span><span class="">Settings</span></div><div class="main">
-<h3>Payroll and employee hub <span class="pill">Sample</span></h3>
-<div class="tri"><div class="box">Monthly payroll<b>₱324,500</b></div><div class="box">Employees<b>15</b></div><div class="box">Status<svg viewBox="0 0 80 28" width="100%" fill="none" stroke="#087a5c" stroke-width="2" aria-hidden="true"><path d="M0 24L14 18L26 21L40 10L54 15L66 6L80 4"/></svg></div></div>
-<div class="duo"><div class="box"><strong>Compliance</strong><div class="line"><span>SSS</span><span>Computed</span></div><div class="line"><span>PhilHealth</span><span>Computed</span></div><div class="line"><span>Pag-IBIG</span><span>Computed</span></div></div>
-<div class="box"><strong>13th month</strong><div>Accrued</div><div class="bar" style="width:90%"></div><div>For release</div><div class="bar" style="width:55%"></div></div></div>
-<div class="box"><strong>Digital payslips</strong><div class="line"><span>Employee A</span><span>₱11,305.67</span></div><div class="line"><span>Employee B</span><span>₱11,305.67</span></div><div class="line"><span>Employee C</span><span>₱11,305.67</span></div></div></div></div></div></section>
-<section id="demo"><div class="w"><h2>See the payroll system in one minute</h2><p class="muted" style="text-align:center">From adding an employee to approving payroll and printing payslips.</p>
-<video class="demo" controls playsinline preload="none" width="1920" height="1080" poster="payroll-demo.jpg" aria-label="AccountPlus payroll demo, no sound, with on-screen captions"><source src="payroll-demo.mp4" type="video/mp4"><a href="payroll-demo.mp4">Watch the payroll demo</a></video>
-<p class="small" style="text-align:center">No sound needed. Sample company and employee data shown.</p></div></section>
-<section class="soft" id="apps"><div class="w"><h2>One workspace, all your business apps</h2><div class="grid"><div class="card best"><h3>Payroll system</h3><span class="pill ">Live (pilot product)</span><p class="muted">Automated tax tables, government forms, digital payslips and 13th month pay.</p><a class="btn" href="#contact">Start pilot</a></div><div class="card "><h3>Accounting</h3><span class="pill wait">In development</span><p class="muted">BIR forms, invoicing, cash flow, expense tracking and ledger.</p><a class="btn alt" href="#contact">Join waitlist</a></div><div class="card "><h3>Inventory</h3><span class="pill wait">In development</span><p class="muted">Stock tracking, low-stock alerts, purchase orders and suppliers.</p></div><div class="card "><h3>Full ERP</h3><span class="pill wait">Coming soon</span><p class="muted">Workflows, procurement, sales and company analytics.</p></div></div></div></section>
-<section id="reports"><div class="w"><h2>Payroll reports in one place</h2><p class="muted" style="text-align:center">Ready to use today, with government remittance reports to follow.</p><div class="grid">
-<div class="card"><h3>Payroll summary report</h3><span class="pill">Available now</span><p class="muted">Pay, deductions and net pay per employee, by period and department. Export to Excel or PDF.</p></div>
-<div class="card"><h3>Employee loans report</h3><span class="pill">Available now</span><p class="muted">SSS, Pag-IBIG and salary loans with the amount paid and the balance. Export to CSV or PDF.</p></div>
-<div class="card"><h3>Payslips</h3><span class="pill">Available now</span><p class="muted">Earnings, deductions and net pay for each employee, ready to print or save as PDF.</p></div>
-<div class="card"><h3>Payroll history</h3><span class="pill">Available now</span><p class="muted">Every payroll run with its totals and approval status.</p></div>
-<div class="card"><h3>Monthly SSS remittance</h3><span class="pill wait">Coming soon</span><p class="muted">Monthly SSS contributions per employee.</p></div>
-<div class="card"><h3>Monthly PhilHealth remittance</h3><span class="pill wait">Coming soon</span><p class="muted">Monthly PhilHealth contributions per employee.</p></div>
-<div class="card"><h3>Monthly Pag-IBIG remittance</h3><span class="pill wait">Coming soon</span><p class="muted">Monthly Pag-IBIG contributions per employee.</p></div>
-<div class="card"><h3>Tax and 13th month reports</h3><span class="pill wait">Coming soon</span><p class="muted">Withholding tax and 13th month pay totals per employee.</p></div>
-</div></div></section>
-<section class="soft" id="pricing"><div class="w"><h2>Simple, SME-friendly pricing for our payroll pilot</h2><p class="muted" style="text-align:center">Founding client rates for the first 10 businesses.</p><div class="grid"><div class="card "><h3>Micro</h3><span class="muted">Up to 15 employees</span><div class="price">₱1,200<small> /month</small></div><ul><li>SSS, PhilHealth and Pag-IBIG</li><li>BIR 2316 and 1601-C reports</li><li>13th month computation</li><li>Payslips by email</li><li>Migration support</li></ul><a class="btn alt" href="#contact">Choose Micro</a></div><div class="card best"><span class="pill">Best for SMEs</span><h3>Growth</h3><span class="muted">16 to 40 employees</span><div class="price">₱2,500<small> /month</small></div><ul><li>SSS, PhilHealth and Pag-IBIG</li><li>BIR 2316 and 1601-C reports</li><li>13th month computation</li><li>Payslips by email</li><li>Migration support</li></ul><a class="btn " href="#contact">Choose Growth</a></div><div class="card "><h3>Scale</h3><span class="muted">41 to 150 employees</span><div class="price">₱4,800<small> /month</small></div><ul><li>SSS, PhilHealth and Pag-IBIG</li><li>BIR 2316 and 1601-C reports</li><li>13th month computation</li><li>Payslips by email</li><li>Migration support</li></ul><a class="btn alt" href="#contact">Choose Scale</a></div></div><div class="banner">Join our first founding Philippine companies shaping the platform.<div class="small">Direct developer support by Viber and phone</div></div></div></section>
-<section id="roadmap"><div class="w"><h2>Roadmap</h2><div class="grid">
-<div class="card"><h3>Now</h3><p>Payroll pilot: we set up your account, move your employee data and run your first payroll with you.</p></div>
-<div class="card"><h3>Next</h3><p>Accounting and Inventory.</p></div><div class="card"><h3>Later</h3><p>Full ERP connecting all your apps.</p></div></div></div></section>
-<section class="soft" id="contact"><div class="w" style="text-align:center"><h2>Join our founding Philippine companies</h2><p class="muted" style="margin-bottom:18px">Direct developer support while you try the payroll system.</p>
-<a class="btn" id="mail" href="#contact">Email us to join</a><p class="small" id="addr"></p></div></section>
-</main>
-<footer>© 2027 AccountPlus. Made for businesses in the Philippines.</footer>
+<header id="hd"></header>
+<main id="app"><div class="card">Loading…</div></main>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0/dist/umd/supabase.js"></script>
 <script>
-// Replace these two values before going live
-const EMAIL="rolito_bithao@yahoo.com";
-APP_LOGIN_URL="https://payroll.accountplus.pro";  // e.g. your payroll app's login page
-document.getElementById("mail").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Payroll pilot")+"&body="+encodeURIComponent("Company name:\nNumber of employees:\nContact number:\n");
-document.getElementById("addr").textContent="Or write to "+EMAIL;
-if(APP_LOGIN_URL)document.getElementById("login").href=APP_LOGIN_URL;
+var SB_URL='https://kwouqsxizekjvbsllxgh.supabase.co',SB_KEY='sb_publishable_ruqgU_Ks5z1AnXsv_Z_dFQ_aV0MgwR0';
+var REC=/type=recovery|[?&]reset=1/.test(location.search+location.hash),LINKERR=/error_code=/.test(location.search+location.hash);
+var sb=supabase.createClient(SB_URL,SB_KEY);
+var U=null,Ts=[],T=null,C=null,E=[],RUNS=[],MEM=[],WT=[],SS=[],OPEN={},tab='dash',R={},PF='',PT='',ED=null;
+var RL={admin:'Administrator',user:'Maker',approver:'Approver'},DIV={monthly:1,'semi-monthly':2,weekly:4.3333,daily:21.75};
+var CPM={al:'allowance',cm:'commission',bn:'bonus',m13:'thirteenth_month',co:'other_comp'};
+var ALL=['admin','user','approver'],TABS=[['dash','Dashboard',ALL],['co','Company Profile',ALL],['emp','Employees',ALL],['run','Run payroll',['admin','user']],['hist','History',ALL],['rep','Reports',ALL],['set','Settings',['admin']],['mem','Members',['admin']],['db','Database',['admin']]];
+var OUTK=[['basic_pay','Basic pay'],['overtime_pay','Overtime'],['rest_day_pay','Rest day pay'],['allowance','Allowance'],['commission','Commission'],['bonus','Bonus'],['thirteenth_month','13th month pay'],['other_comp','Others'],['gross_pay','Gross pay'],['sss','SSS'],['philhealth','PhilHealth'],['pagibig','Pag-IBIG'],['withholding_tax','W/tax'],['salary_loan','Salary loan'],['sss_loan','SSS loan'],['pagibig_loan','Pag-IBIG loan'],['total_deductions','Total deductions'],['net_pay','Net pay']];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function num(v){v=parseFloat(v);return isNaN(v)?0:v}
+function m(n){return(C?C.currency:'₱')+num(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fn(e){return e.last_name+', '+e.first_name+(e.middle_name&&!/^n\/?a$/i.test(e.middle_name)?' '+e.middle_name:'')}
+function iso(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+function fd(s){var a=String(s||'').slice(0,10).split('-');return a.length<3?'':a[2]+'-'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][a[1]-1]+'-'+a[0].slice(2)}
+function fdt(v){var d=new Date(v);return fd(iso(d))+' '+d.toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})}
+function per(r){return fd(r.period_from)+' to '+fd(r.period_to)}
+function say(t,ok){var e=$('toast');e.textContent=t;e.style.background=ok?'var(--ok)':'var(--bad)';e.style.color='#fff';e.style.display='block';clearTimeout(say.t);say.t=setTimeout(function(){e.style.display='none'},4500)}
+function can(id){if(id==='pw')return true;var t=TABS.filter(function(x){return x[0]===id})[0];return !!(T&&t&&t[2].indexOf(T.role)>-1)}
+function ap(r){return r.status==='approved'}
+function clash(a,b){return RUNS.filter(function(r){return ap(r)&&a<=r.period_to&&b>=r.period_from})[0]}
+function clashMsg(r){return 'This period overlaps a finalized payroll ('+fd(r.period_from)+' to '+fd(r.period_to)+'). Choose other dates.'}
+// ---------- tax tables ----------
+function wtax(t){if(t<=0||!WT.length)return 0;var y=Math.max.apply(null,WT.map(function(x){return x.effective_year})),rows=WT.filter(function(x){return x.effective_year===y&&x.frequency===C.frequency}).sort(function(a,b){return a.bracket_no-b.bracket_no}),r=rows[0];if(!r)return 0;rows.forEach(function(x){if(t>=+x.lower_limit)r=x});return Math.round((+r.fixed_tax+ +r.rate_on_excess*(t-r.lower_limit))*100)/100}
+function sss(x){if(x<=0||!SS.length)return 0;var y=Math.max.apply(null,SS.map(function(a){return a.effective_year})),r=null;SS.filter(function(a){return a.effective_year===y}).sort(function(a,b){return a.comp_from-b.comp_from}).forEach(function(a){if(r===null||x>=+a.comp_from)r=a});return r?+r.employee_share:0}
+var PRI=[];
+function eom(s){var x=s.split('-');return +x[2]===new Date(+x[0],+x[1],0).getDate()}
+function firstRuns(a,b){return RUNS.filter(function(r){return ap(r)&&r.period_to<a&&r.period_to.slice(0,7)===b.slice(0,7)}).map(function(r){return r.id})}
+function onceOn(){return C&&C.frequency==='semi-monthly'&&[C.sss_mode,C.philhealth_mode,C.pagibig_mode].indexOf('once')>-1}
+function contrib(e,basic,d){var a=PF||dflt()[0],b=PT||dflt()[1];
+ function pag(x){return Math.min(x*(x<=1500?0.01:0.02),+C.pagibig_amount)}
+ function one(mode,fn,other,key){if(C.frequency!=='semi-monthly')return other();
+  if(!eom(b))return mode==='once'?0:fn(basic*2)/2;
+  var ids=firstRuns(a,b),prev=PRI.filter(function(x){return x.employee_id===e.id&&ids.indexOf(x.run_id)>-1});
+  function sum(c){return prev.reduce(function(s,x){return s+(+x[c]||0)},0)}
+  return Math.max(0,fn(basic+sum('basic_pay'))-sum(key))}
+ return{sss:one(C.sss_mode,sss,function(){return sss(basic*d)/d},'sss'),
+  philhealth:one(C.philhealth_mode,phic,function(){return phic(basic)},'philhealth'),
+  pagibig:one(C.pagibig_mode,pag,function(){return pag(basic)},'pagibig')}}
+function dflt(){var d=new Date();if(C&&C.frequency==='semi-monthly'){var f=d.getDate()<=15;return[iso(new Date(d.getFullYear(),d.getMonth(),f?1:16)),iso(new Date(d.getFullYear(),d.getMonth()+(f?0:1),f?15:0))]}return[iso(new Date(d.getFullYear(),d.getMonth(),1)),iso(new Date(d.getFullYear(),d.getMonth()+1,0))]}
+var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function rests(e){return[e&&e.rest_day!=null?+e.rest_day:C.rest_day,e&&e.rest_day2!=null?+e.rest_day2:-1]}
+function wdays(e){return +e.work_days>0?+e.work_days:26}
+function pdays(emp){var d=dflt(),a=PF||d[0],b=PT||d[1];if(b<a)return 0;var x=a.split('-'),y=b.split('-'),s=new Date(+x[0],x[1]-1,+x[2]),e=new Date(+y[0],y[1]-1,+y[2]),n=0;for(;s<=e;s.setDate(s.getDate()+1)){if(rests(emp).indexOf(s.getDay())<0)n++}return n}
+function mrate(emp){return +emp.basic_pay*12/(rests(emp)[1]>=0?261:313)}
+function phic(b){if(b<=0)return 0;if(b<=10000)return 250;if(b>=100000)return 2500;return b*C.philhealth_pct/100}
+function calc(e,r){var d=DIV[C.frequency],D=pdays(e),dy=e.pay_type==='daily',bp=+e.basic_pay,hr=dy?bp/8:bp/wdays(e)/8;
+ var o={basic_pay:dy?bp*(dworked(e,r)+num(r.pl)):(D>0&&num(r.ul)>D/2?Math.max(0,D-num(r.ul))*mrate(e):Math.max(0,bp/d-num(r.ul)*mrate(e)))};
+ var ohr=dy?hr:mrate(e)/8;
+ o.overtime_pay=ohr*(C.overtime_multiplier*num(r.ot)+1.69*num(r.ots)+3.38*num(r.oth));
+ var rate=dy?bp:mrate(e);o.rest_day_pay=rate*1.3*num(r.rd)+rate*1.5*num(r.rh)+rate*2.6*num(r.rg);
+ Object.keys(CPM).forEach(function(k){var v=+e[CPM[k]];o[CPM[k]]=v>0?v:num(r[k])});
+ if(+e.allowance>0){var full=dy?bp*D:bp/d;o.allowance*=full>0?Math.min(1,o.basic_pay/full):0}
+ o.gross_pay=o.basic_pay+o.overtime_pay+o.rest_day_pay+o.allowance+o.commission+o.bonus+o.thirteenth_month+o.other_comp;
+ var k=o.basic_pay>0?contrib(e,o.basic_pay,d):{sss:0,philhealth:0,pagibig:0};o.sss=k.sss;o.philhealth=k.philhealth;o.pagibig=k.pagibig;
+ var yr=String(PT||dflt()[1]).slice(0,4),pid={};RUNS.forEach(function(x){if(ap(x)&&String(x.period_to).slice(0,4)===yr&&x.period_to<(PT||dflt()[1]))pid[x.id]=1});
+ var used=LP.reduce(function(a,x){return x.employee_id===e.id&&pid[x.run_id]?a+(+x.thirteenth_month||0)+(+x.bonus||0):a},0),ex=Math.min((+o.thirteenth_month||0)+(+o.bonus||0),Math.max(0,90000-used));
+ var taxable=o.gross_pay-ex-(e.is_mwe?o.basic_pay+o.overtime_pay+o.rest_day_pay:o.sss+o.philhealth+o.pagibig);
+ o.withholding_tax=wtax(taxable);
+ o.salary_loan=due(e,'salary');o.sss_loan=due(e,'sss');o.pagibig_loan=due(e,'pagibig');
+ o.total_deductions=o.sss+o.philhealth+o.pagibig+o.withholding_tax+o.salary_loan+o.sss_loan+o.pagibig_loan;o.net_pay=o.gross_pay-o.total_deductions;
+ var over=Math.round(-o.net_pay*100)/100,cut=0;
+ if(over>0){['pagibig_loan','sss_loan','salary_loan','withholding_tax','pagibig','philhealth','sss'].forEach(function(k){var x=Math.min(o[k],over);if(x>0){o[k]=Math.round((o[k]-x)*100)/100;over=Math.round((over-x)*100)/100;cut+=x}});o.total_deductions=Math.max(0,o.gross_pay);o.net_pay=0}
+ Object.defineProperty(o,'cut',{value:cut});
+ Object.keys(o).forEach(function(k){o[k]=Math.round(o[k]*100)/100});return o}
+// ---------- data ----------
+async function loadTenants(){var r=await sb.from('tenant_members').select('role,tenants(id,name,approved)').eq('user_id',U.id).eq('active',true);
+ Ts=(r.data||[]).filter(function(x){return x.tenants}).map(function(x){return{id:x.tenants.id,name:x.tenants.name,approved:x.tenants.approved,role:x.role}});
+ T=Ts.filter(function(x){return T&&x.id===T.id})[0]||Ts[0]||null;
+ var ia=await sb.rpc('is_app_admin');ADM=ia.data===true;PCO=[];if(ADM){var pc=await sb.rpc('pending_companies');if(pc.error)say(pc.error.message);else PCO=pc.data||[]}
+ if(T)await loadAll()}
+var ADM=false,PCO=[];
+function pendV(){if(!ADM||!PCO.length)return'';return'<div class="card sc"><h2>Companies waiting for your approval</h2><table><tr><th>Company</th><th>Created by</th><th></th></tr>'+PCO.map(function(p,i){return'<tr><td>'+esc(p.name)+'</td><td>'+esc(p.owner_email)+'</td><td class="n"><button class="b" onclick="decide('+i+',true)">Approve</button> <button class="l bad" onclick="decide('+i+',false)">Reject</button></td></tr>'}).join('')+'</table></div>'}
+async function decide(i,yes){var p=PCO[i];if(!yes&&!confirm('Reject and delete "'+p.name+'"?'))return;var r=await sb.rpc('approve_company',{t:p.id,approve:yes});if(r.error){say(r.error.message);return}say(yes?'Company approved.':'Company rejected.',1);await loadTenants();render()}
+function waitV(){return'<div class="card" style="max-width:460px;margin:30px auto"><h2>Waiting for approval</h2><p class="k">'+esc(T.name)+' must be approved by the app administrator before you can use it.</p><button class="b" onclick="init()">Check again</button></div>'}
+var CP={},LOGO='';
+var CPF=[['company_name','Company Name','text'],['address','Address','text'],['email','Email Address','email'],['contact_number','Contact Number','tel'],['contact_person','Contact Person','text']];
+function logoV(){return LOGO&&/^data:image\/(png|jpeg);base64,/.test(LOGO)?'<img src="'+esc(LOGO)+'" alt="Company logo" style="max-width:100%;max-height:150px;object-fit:contain">':'<span class="k">No logo uploaded</span>'}
+function coV(){var ed=T.role==='admin',dis=ed?'':' disabled';
+ var F=CPF.map(function(x){var v=CP[x[0]]||(x[0]==='company_name'?T.name:'');return'<div style="margin-bottom:6px"><label style="margin:0">'+x[1]+'</label><input id="cp_'+x[0]+'" type="'+x[2]+'" value="'+esc(v)+'" style="padding-top:5px;padding-bottom:5px"'+dis+'></div>'}).join('');
+ var L='<label>Company Logo</label><div id="logobox" style="border:2px dashed #cbd5e1;border-radius:10px;height:170px;display:flex;align-items:center;justify-content:center;padding:8px;margin-bottom:8px">'+logoV()+'</div>'+(ed?'<input type="file" accept="image/png,image/jpeg" onchange="pickLogo(this)" style="max-width:100%"> <button class="l bad" onclick="LOGO=\'\';$(\'logobox\').innerHTML=logoV()">Remove logo</button>':'');
+ return'<div class="card" style="padding-top:12px;padding-bottom:12px"><h2 style="margin:0 0 8px">Company Profile</h2><div style="display:flex;flex-wrap:wrap;gap:20px"><div style="flex:1 1 300px">'+F+'</div><div style="flex:1 1 240px">'+L+'</div></div>'+(ed?'<div style="margin-top:8px"><button class="b" onclick="saveCo()">Save</button></div>':'<p class="k" style="margin:8px 0 0">Only an administrator can change the profile.</p>')+'</div>'}
+function pickLogo(el){var f=el.files[0];if(!f)return;if(!/^image\/(png|jpeg)$/.test(f.type)){say('Choose a PNG or JPG image.');return}
+ var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,300/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));c.getContext('2d').drawImage(im,0,0,c.width,c.height);LOGO=c.toDataURL('image/png');$('logobox').innerHTML=logoV()};im.onerror=function(){say('That image could not be read.')};im.src=rd.result};rd.readAsDataURL(f)}
+async function saveCo(){var o={tenant_id:T.id,logo:LOGO,updated_at:new Date().toISOString()};CPF.forEach(function(x){o[x[0]]=$('cp_'+x[0]).value.trim()});
+ if(!o.company_name){say('Enter the company name.');return}
+ if(o.email&&!/^\S+@\S+\.\S+$/.test(o.email)){say('Enter a valid email address.');return}
+ var r=await sb.from('tenant_profiles').upsert(o);if(r.error){say(r.error.message);return}CP=o;T.name=o.company_name;render();say('Company profile saved.',1)}
+var RPT=null,SIGN=['Prepared by','Checked/Reviewed by','Approved by'];
+var LRT='all',LRD='',LRG='',LRE='all';
+function lrEmp(){return E.filter(function(e){return String(e.id)===LRE})[0]}
+function lrRows(){var cut=LRD||iso(new Date()),out=[];E.forEach(function(e){if(lrEmp()&&e!==lrEmp())return;Object.keys(LN).forEach(function(k){var l=(e.loans||{})[k];if(!l||(LRT!=='all'&&LRT!==k)||l.start>cut)return;var ids={};RUNS.forEach(function(r){if(ap(r)&&r.period_to>=l.start&&r.period_to<=cut)ids[r.id]=1});var paid=LP.reduce(function(a,x){return x.employee_id===e.id&&ids[x.run_id]?a+(+x[COL[k]]||0):a},0),total=+l.total||0,bal=Math.round((total-paid)*100)/100;if(total&&bal<=0)return;out.push([e.last_name+', '+e.first_name,LN[k],total,paid,total?bal:0,+l.amt,l.start,l.end])})});return out}
+function lrTable(){var r=lrRows(),h=['Employee','Kind of loan','Loan amount','Paid','Balance','Per period','Start','End'];if(!r.length)return'<div class="k">No outstanding loans.</div>';
+ function sum(i){return r.reduce(function(a,x){return a+x[i]},0)}
+ return'<table><tr>'+h.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr>'+r.map(function(x){return'<tr><td>'+esc(x[0])+'</td><td>'+x[1]+'</td><td class="n">'+m(x[2])+'</td><td class="n">'+m(x[3])+'</td><td class="n">'+m(x[4])+'</td><td class="n">'+m(x[5])+'</td><td>'+fd(x[6])+'</td><td>'+fd(x[7])+'</td></tr>'}).join('')+'<tr><th colspan="2">Total</th><th class="n">'+m(sum(2))+'</th><th class="n">'+m(sum(3))+'</th><th class="n">'+m(sum(4))+'</th><th class="n">'+m(sum(5))+'</th><th colspan="2"></th></tr></table>'}
+function lrTitle(){var x=lrEmp();return(x?x.last_name+', '+x.first_name+': ':'')+'Outstanding loans ('+(LRT==='all'?'All loans':LN[LRT])+') as of '+fd(LRD||iso(new Date()))}
+function lrCsv(){var rows=[[CP.company_name||T.name],[lrTitle()],['Employee','Kind of loan','Loan amount','Paid','Balance','Per period','Start','End']].concat(lrRows().map(function(x){return x.slice(0,6).concat(fd(x[6]),fd(x[7]))}));var t='\ufeff'+rows.map(function(r){return r.map(function(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='outstanding-loans-'+fd(LRD||iso(new Date()))+'.csv';a.click()}
+function lrPrint(){var w=window.open('','_blank');if(!w){say('Allow pop-ups to print the report.');return}w.document.write('<meta charset="utf-8"><title>Outstanding loans</title><style>body{font:12px sans-serif}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:4px 6px;text-align:left}.n{text-align:right}@page{size:landscape}</style><h3>'+esc(CP.company_name||T.name)+'</h3><h4>'+esc(lrTitle())+'</h4>'+lrTable());w.document.close();w.focus();w.print()}
+function loanRep(){return'<div class="card"><h2>Outstanding loans report</h2><div class="lrbar" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end"><div style="width:220px"><label>Employee</label><select style="width:100%" onchange="LRE=this.value;LRG=\'\';render()"><option value="all">All employees</option>'+E.map(function(e){return'<option value="'+esc(e.id)+'"'+(String(e.id)===LRE?' selected':'')+'>'+esc(e.last_name+', '+e.first_name)+'</option>'}).join('')+'</select></div><div style="width:180px"><label>Kind of loan</label><select style="width:100%" onchange="LRT=this.value;LRG=\'\';render()">'+[['all','All loans']].concat(Object.keys(LN).map(function(k){return[k,LN[k]]})).map(function(x){return'<option value="'+x[0]+'"'+(x[0]===LRT?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></div><div style="width:180px"><label>Cutoff date</label><input style="width:100%" type="date" value="'+(LRD||iso(new Date()))+'" onchange="LRD=this.value;LRG=\'\';render()"></div><button class="b lrg" onclick="LRG=T.id;render()">Generate</button></div><p>'+(LRG===T.id?'<button class="b g" onclick="lrCsv()">Excel (CSV)</button> <button class="b g" onclick="lrPrint()">Print / PDF</button></p><h2>'+esc(lrTitle())+'</h2><div style="overflow:auto">'+lrTable()+'</div>':'</p>')+'</div>'}
+var RTAB='pay';
+function repMenu(ev,btn){ev.stopPropagation();var old=document.getElementById('rmenu');if(old){old.remove();return}
+ var r=btn.getBoundingClientRect(),d=document.createElement('div');d.id='rmenu';
+ d.style.cssText='position:fixed;z-index:50;top:'+r.bottom+'px;left:'+Math.max(8,Math.min(r.left,window.innerWidth-220))+'px;width:210px;background:#fff;border:1px solid var(--bd);border-radius:6px;box-shadow:0 8px 20px #0b172622;padding:4px';
+ [['pay','Payroll summary'],['loan','Outstanding loans']].forEach(function(x){var b=document.createElement('button');b.className='l';b.textContent=x[1];b.style.cssText='display:block;width:100%;text-align:left;padding:9px 12px'+(x[0]===RTAB?';background:var(--ac2);font-weight:600':'');b.onclick=function(){d.remove();RTAB=x[0];go('rep')};d.appendChild(b)});
+ document.body.appendChild(d);setTimeout(function(){document.addEventListener('click',function(){d.remove()},{once:true});window.addEventListener('scroll',function(){d.remove()},{once:true})},0)}
+function repV(){return(RTAB==='loan'?loanRep():repP())}
+var RDEP='all';
+function dname(x){return x.department||'No department'}
+function depItems(a){return RDEP==='all'?a:a.filter(function(x){return dname(x)===RDEP})}
+function depList(){var d={};E.forEach(function(e){d[dname(e)]=1});if(RPT)RPT.all.forEach(function(x){d[dname(x)]=1});return Object.keys(d).sort()}
+function setDep(v){RDEP=v;if(RPT){RPT.items=depItems(RPT.all);render()}}
+var RF='',RT='';
+function pickPer(k,v){if(k==='f')RF=v;else RT=v;RPT=null;render()}
+function sumItems(a){var g={},out=[];a.forEach(function(x){var k=x.employee_id||x.employee_name,o=g[k];if(!o){o=g[k]={employee_id:x.employee_id,employee_name:x.employee_name,department:x.department};out.push(o)}else o.department=x.department||o.department;OUTK.forEach(function(c){o[c[0]]=Math.round((num(o[c[0]])+num(x[c[0]]))*100)/100})});return out.sort(function(p,q){return String(p.employee_name).localeCompare(String(q.employee_name))})}
+function repP(){var LR=RUNS.filter(ap);if(!LR.length){RPT=null;return'<div class="card k">No finalized payroll to report yet.</div>'}
+ if(RPT&&(RPT.tid!==T.id||!LR.some(function(r){return r.id===RPT.run.id})))RPT=null;
+ if(!LR.some(function(r){return String(r.id)===RF}))RF=String(LR[0].id);if(!LR.some(function(r){return String(r.id)===RT}))RT=String(LR[0].id);
+ function opts(sel){return LR.map(function(r){return'<option value="'+esc(r.id)+'"'+(String(r.id)===sel?' selected':'')+'>'+esc(fd(r.period_from)+' to '+fd(r.period_to)+(ap(r)?'':' ('+r.status+')'))+'</option>'}).join('')}
+ function box(l,inner){return'<div style="width:240px;max-width:100%"><label>'+l+'</label>'+inner+'</div>'}
+ return'<div class="card"><h2>Payroll summary report</h2><div class="lrbar" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">'+box('Pay period from','<select id="rpf" style="width:100%" onchange="pickPer(\'f\',this.value)">'+opts(RF)+'</select>')+box('Pay period to','<select id="rpt" style="width:100%" onchange="pickPer(\'t\',this.value)">'+opts(RT)+'</select>')+box('Department','<select style="width:100%" onchange="setDep(this.value)"><option value="all">All departments</option>'+depList().map(function(d){return'<option value="'+esc(d)+'"'+(d===RDEP?' selected':'')+'>'+esc(d)+'</option>'}).join('')+'</select>')+'<button class="b lrg" onclick="genRep()">Generate</button></div>'+(RPT?'<p><button class="b g" onclick="repXls()">Excel</button> <button class="b g" onclick="repPdf()">PDF</button></p>'+(RPT.range?'<div class="k">Totals of '+RPT.range+' approved payroll run(s). For payslips, choose the same period in both boxes.</div>':''):'')+'</div>'+(RPT?'<div class="card sc" style="overflow:auto">'+repHtml(!RPT.range)+'</div>':'')}
+async function genRep(){var by=function(id){return RUNS.filter(function(r){return ap(r)&&String(r.id)===id})[0]},a=by($('rpf').value),b=by($('rpt').value);if(!a||!b)return;if(a.period_from>b.period_from){var t=a;a=b;b=t}
+ var range=a.id!==b.id,runs=range?RUNS.filter(function(r){return ap(r)&&r.period_from>=a.period_from&&r.period_from<=b.period_from}):[a];if(!runs.length){RPT=null;render();say('No approved payroll in that range.');return}
+ var all=[],ids=runs.map(function(r){return r.id});
+ for(var c=0;c<ids.length;c+=100)for(var f=0;;f+=1000){var q=await sb.from('payroll_run_items').select().in('run_id',ids.slice(c,c+100)).order('employee_name').range(f,f+999);if(q.error){say(q.error.message);return}all=all.concat(q.data);if(q.data.length<1000)break}
+ if(range)all=sumItems(all);RF=String(a.id);RT=String(b.id);
+ var run=range?{id:b.id,period_from:a.period_from,period_to:b.period_to,status:'approved'}:a;
+ RPT={tid:T.id,run:run,range:range?runs.length:0,all:all,items:depItems(all)};render()}
+function repData(){var keep=['gross_pay','total_deductions','net_pay'];
+ var cols=OUTK.filter(function(c){return keep.indexOf(c[0])>-1||RPT.items.some(function(x){return num(x[c[0]])!==0})});
+ var rows=RPT.items.map(function(x){return[x.employee_name,x.department||''].concat(cols.map(function(c){return num(x[c[0]])}))});
+ var tot=['TOTAL',''].concat(cols.map(function(c){return Math.round(RPT.items.reduce(function(s,x){return s+num(x[c[0]])},0)*100)/100}));
+ var head=[CP.company_name||T.name,CP.address||'','Payroll Summary'+(RDEP==='all'?'':' - '+RDEP+' Department'),'Pay period: '+fd(RPT.run.period_from)+' to '+fd(RPT.run.period_to)];
+ if(RPT.run.status!=='approved')head.push('Status: '+RPT.run.status.toUpperCase()+' (not approved)');
+ return{head:head,cols:['Employee','Department'].concat(cols.map(function(c){return c[1]})),rows:rows,tot:tot}}
+function repHtml(pay){var d=repData();function tr(r,b,i){return'<tr'+(b?' style="font-weight:700"':'')+'>'+r.map(function(v,i){return i<2?'<td>'+esc(v)+'</td>':'<td class="n" style="text-align:right">'+m(v)+'</td>'}).join('')+(pay?'<td>'+(b?'':'<button class="b g" style="padding:4px 10px" onclick="paySlip('+i+')">Payslip</button>')+'</td>':'')+'</tr>'}
+ return'<div style="text-align:center;margin-bottom:10px">'+d.head.map(function(t,i){return'<div style="'+(i===0?'font-weight:700;font-size:18px':i===2?'font-weight:700;margin-top:6px':'')+'">'+esc(t)+'</div>'}).join('')+'</div><table style="width:100%;border-collapse:collapse"><tr>'+d.cols.map(function(c){return'<th>'+esc(c)+'</th>'}).join('')+(pay?'<th>Payslip</th>':'')+'</tr>'+d.rows.map(function(r,i){return tr(r,false,i)}).join('')+tr(d.tot,true)+'</table><div style="display:flex;gap:40px;margin-top:36px;break-inside:avoid">'+SIGN.map(function(t){return'<div style="flex:1">'+t+':<br><div style="display:inline-block;padding-right:40px"><div style="border-bottom:1px solid #000;height:34px;margin-right:-40px"></div><div style="white-space:nowrap;margin-top:3px">Name and Signature</div></div></div>'}).join('')+'</div>'}
+function slipHtml(x){
+ function part(title,keys,last){var rows=OUTK.filter(function(c){return keys.indexOf(c[0])>-1&&num(x[c[0]])!==0}).map(function(c){return'<tr><td>'+c[1]+'</td><td class="a">'+m(x[c[0]])+'</td></tr>'}).join('');
+  var t=OUTK.filter(function(c){return c[0]===last})[0];return'<table><tr><th colspan="2">'+title+'</th></tr>'+rows+'<tr class="t"><td>'+t[1]+'</td><td class="a">'+m(x[last])+'</td></tr></table>'}
+ var d=repData(),earn=['basic_pay','overtime_pay','rest_day_pay','allowance','commission','bonus','thirteenth_month','other_comp'],ded=['sss','philhealth','pagibig','withholding_tax','salary_loan','sss_loan','pagibig_loan'];
+ var logo=LOGO&&/^data:image\/(png|jpeg);base64,/.test(LOGO)?'<img src="'+esc(LOGO)+'" style="max-height:60px"><br>':'';
+ return'<div class="h">'+logo+'<b style="font-size:16px">'+esc(d.head[0])+'</b><br>'+esc(d.head[1])+'<br><b>PAYSLIP</b><br>'+esc(d.head[3])+(d.head[4]?'<br>'+esc(d.head[4]):'')+'</div><p><b>Employee:</b> '+esc(x.employee_name)+'<br><b>Department:</b> '+esc(x.department||'')+'</p><div class="c">'+part('Earnings',earn,'gross_pay')+part('Deductions',ded,'total_deductions')+'</div><div class="net">NET PAY: '+m(x.net_pay)+'</div><div class="sig"><span>Prepared by</span><span>Received by</span></div>'}
+function paySlip(i){var x=RPT.items[i];if(!x)return;var w=window.open('','_blank');if(!w){say('Allow pop-ups for this site, then click Payslip again.');return}
+ w.document.write('<!doctype html><meta charset="utf-8"><title>Payslip '+esc(x.employee_name+' '+fd(RPT.run.period_to))+'</title><style>body{font:12px Arial,sans-serif;max-width:700px;margin:20px auto;padding:0 12px}.h{text-align:center}.c{display:flex;gap:16px;align-items:flex-start}table{flex:1;border-collapse:collapse}th,td{border:1px solid #999;padding:4px 6px;text-align:left}.a{text-align:right}.t{font-weight:700}.net{margin-top:14px;font-size:16px;font-weight:700;text-align:right}.sig{display:flex;gap:40px;margin-top:50px}.sig span{flex:1;border-top:1px solid #000;text-align:center;padding-top:4px}@media print{button{display:none}}</style>'+slipHtml(x)+'<p style="text-align:center"><button id="pr">Print / Save as PDF</button></p>');
+ w.document.close();w.document.getElementById('pr').onclick=function(){w.print()};w.focus()}
+function repPdf(){var w=window.open('','_blank');if(!w){say('Allow pop-ups for this site, then click PDF again.');return}
+ w.document.write('<!doctype html><meta charset="utf-8"><title>Payroll summary '+esc(fd(RPT.run.period_from)+' to '+fd(RPT.run.period_to))+'</title><style>@page{size:landscape;margin:8mm}body{font:9px Arial,sans-serif}th,td{border:1px solid #999;padding:3px}thead{display:table-header-group}</style>'+repHtml());
+ w.document.close();w.focus();setTimeout(function(){w.print()},300)}
+function repXls(){if(!window.XLSX){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=repXls;s.onerror=function(){s.remove();say('Could not load the Excel tool. Check your connection.')};document.head.appendChild(s);return}
+ var d=repData(),aoa=d.head.map(function(t){return[t]}).concat([[],d.cols],d.rows,[d.tot],[[],[],[SIGN[0]+':','',SIGN[1]+':','',SIGN[2]+':'],[],['_______________________','','_______________________','','_______________________'],['Name and Signature','','Name and Signature','','Name and Signature']]),ws=XLSX.utils.aoa_to_sheet(aoa);
+ Object.keys(ws).forEach(function(k){if(k[0]!=='!'&&ws[k].t==='n')ws[k].z='#,##0.00'});
+ ws['!cols']=d.cols.map(function(c,i){return{wch:i===0?28:i===1?16:15}});
+ ws['!merges']=d.head.map(function(t,i){return{s:{r:i,c:0},e:{r:i,c:d.cols.length-1}}});
+ var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Payroll Summary');XLSX.writeFile(wb,'payroll-summary-'+fd(RPT.run.period_from)+'-to-'+fd(RPT.run.period_to)+'.xlsx')}
+async function loadAll(){if(T.approved===false)return;
+ var q=await Promise.all([sb.from('tenant_settings').select().eq('tenant_id',T.id).single(),sb.from('employees').select().eq('tenant_id',T.id).eq('is_active',true).order('last_name'),sb.from('payroll_runs').select().eq('tenant_id',T.id).order('created_at',{ascending:false}),sb.from('wtax_brackets').select(),sb.from('sss_schedule').select()]);
+ C=q[0].data;E=q[1].data||[];RUNS=q[2].data||[];WT=q[3].data||[];SS=q[4].data||[];R={};OPEN={};PF=PT='';MEM=[];LI=[];await drLoad();var rq=await sb.from('payroll_returns').select().eq('tenant_id',T.id).order('returned_at',{ascending:false}).limit(20);RETS=rq.data||[];var L0=RUNS.filter(ap)[0];if(L0){var qi=await sb.from('payroll_run_items').select().eq('run_id',L0.id);LI=qi.data||[]}
+ var cp=await sb.from('tenant_profiles').select().eq('tenant_id',T.id);CP=(cp.data&&cp.data[0])||{};LOGO=CP.logo||'';
+ LP=[];var froms=[(new Date().getFullYear()-1)+'-01-01'];E.forEach(function(e){Object.keys(e.loans||{}).forEach(function(k){froms.push(e.loans[k].start)})});froms.sort();
+ var lids=froms.length?RUNS.filter(function(r){return ap(r)&&r.period_to>=froms[0]}).map(function(r){return r.id}):[];
+ for(var c=0;c<lids.length;c+=100)for(var f2=0;;f2+=1000){var lp=await sb.from('payroll_run_items').select('run_id,employee_id,salary_loan,sss_loan,pagibig_loan,thirteenth_month,bonus').in('run_id',lids.slice(c,c+100)).range(f2,f2+999);if(lp.error){say(lp.error.message);break}LP=LP.concat(lp.data);if(lp.data.length<1000)break}
+ PRI=[];var ids=C.frequency==='semi-monthly'?RUNS.filter(function(r){return ap(r)&&!eom(r.period_to)}).slice(0,12).map(function(r){return r.id}):[];
+ for(var f=0;ids.length;f+=1000){var pr=await sb.from('payroll_run_items').select('run_id,employee_id,basic_pay,sss,philhealth,pagibig').in('run_id',ids).range(f,f+999);if(pr.error){say(pr.error.message);break}PRI=PRI.concat(pr.data);if(pr.data.length<1000)break}
+ if(T.role==='admin'){var mm=await sb.rpc('list_members',{t:T.id});MEM=mm.data||[];var sn=await sb.from('tenant_snapshots').select('id,label,created_at').eq('tenant_id',T.id).order('created_at',{ascending:false});SNAPS=sn.data||[]}}
+async function refresh(){await loadAll();render()}
+async function boot(){var s=await sb.auth.getSession();U=s.data.session?s.data.session.user:null;await init();
+ sb.auth.onAuthStateChange(function(ev,se){var u=se?se.user:null;if(ev==='PASSWORD_RECOVERY'){REC=true;if(u&&U&&u.id===U.id)render()}if((u&&u.id)!==(U&&U.id)){U=u;init()}})}
+async function init(){if(LINKERR){LINKERR=false;setTimeout(function(){say('That link is invalid or has expired. Click Forgot password to get a new one.')},300)}if(!U){T=null;Ts=[];render();return}await loadTenants();render()}
+// ---------- auth ----------
+function authV(){return'<div class="card" style="max-width:380px;margin:40px auto"><h2>Sign in to Payroll System</h2><div class="f" style="grid-template-columns:1fr"><div><label>Email</label><input id="ae" type="email" autocomplete="username"></div><div><label>Password</label><input id="ap" type="password" autocomplete="current-password" onkeydown="if(event.keyCode==13)signin()"></div><div><button class="b" onclick="signin()">Sign in</button> <button class="b g" onclick="signup()">Create account</button> <button class="l" onclick="forgot()">Forgot password?</button></div></div></div>'}
+function chk(){var e=$('ae').value.trim(),p=$('ap').value;if(e.indexOf('@')<1){say('Type a valid email address in the Email box first.');return null}if(p.length<6){say('Type a password of at least 6 characters in the Password box.');return null}return{email:e,password:p}}
+async function signin(){var c=chk();if(!c)return;var r=await sb.auth.signInWithPassword(c);if(r.error)say(r.error.message)}
+async function signup(){var c=chk();if(!c)return;var r=await sb.auth.signUp(c);if(r.error)say(r.error.message);else if(r.data.user&&r.data.user.identities&&!r.data.user.identities.length)say('This email is already registered. Sign in instead, or use a different email.');else if(!r.data.session)say('Account created. Check your email to confirm it, then sign in.',1)}
+async function out(){await sb.auth.signOut()}
+function noco(){return'<div class="card" style="max-width:460px;margin:30px auto"><h2>Create your company</h2><p class="k">You are not a member of any company yet. Create one and you become its administrator, or ask your administrator to add <b>'+esc(U.email)+'</b>.</p><label>Company name</label><input id="cn"><div style="margin-top:10px"><button class="b" onclick="mkCo()">Create company</button></div></div>'}
+async function mkCo(){var n=$('cn').value.trim();if(!n){say('Enter the company name.');return}var r=await sb.rpc('create_tenant',{tenant_name:n});if(r.error){say(r.error.message);return}await loadTenants();render()}
+async function swT(id){T=Ts.filter(function(x){return x.id===id})[0];tab='dash';await refresh()}
+// ---------- layout ----------
+function render(){var a=$('app'),h=$('hd');
+ if(!U){h.innerHTML='';a.innerHTML=authV()+(RD?'<div class="ov"><div class="mod" style="text-align:center"><h2>Restoration complete</h2><p>Your data has been restored successfully. Please log in to continue.</p><button class="b" onclick="RD=false;render()">Log in</button></div></div>':'');return}
+ var top='<div class="top"><h1><b>✳ AccountPlus</b><span>Payroll System</span></h1><div class="k">'+esc(U.email)+(T?' · '+esc(T.name)+' ('+RL[T.role]+')':'')+(Ts.length>1?' <select style="width:auto" onchange="swT(this.value)">'+Ts.map(function(x){return'<option value="'+x.id+'"'+(x.id===T.id?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select>':'')+' <button class="l" onclick="go(\'pw\')">Password</button><button class="l" onclick="out()">Sign out</button></div></div>';
+ if(REC){h.innerHTML=top;a.innerHTML=pwV();return}
+ if(!T){h.innerHTML=top;a.innerHTML=pendV()+noco();return}
+ if(T.approved===false){h.innerHTML=top;a.innerHTML=pendV()+waitV();return}
+ if(!can(tab))tab='dash';
+ h.innerHTML=top+'<nav>'+TABS.filter(function(t){return can(t[0])}).map(function(t){return'<button class="'+(t[0]===tab?'on':'')+'" onclick="'+(t[0]==='rep'?'repMenu(event,this)':'go(\''+t[0]+'\')')+'">'+ico(t[1])+t[1]+(t[0]==='rep'?' ▾':'')+'</button>'}).join('')+'</nav>';
+ a.innerHTML=pendV()+({dash:dashV,emp:empV,run:runV,hist:histV,co:coV,rep:repV,set:setV,mem:memV,db:dbV,pw:pwV})[tab]();if(tab==='run')upd()}
+function go(t){if($('sf')&&setChanged()){askSave(function(yes){if(yes){tab=t;doSave(readSet())}else{tab=t;render()}});return}tab=t;render()}
+function setChanged(){var o=readSet();return Object.keys(o).some(function(k){return typeof o[k]==='number'?o[k]!==+(C[k]||0):o[k]!==String(C[k])})}
+function askSave(done){if($('ask'))return;var m=document.createElement('div');m.id='ask';
+ m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:99';
+ m.innerHTML='<div class="card" style="text-align:center;margin:16px"><h2>Save new settings? (Y/N)</h2><button class="b" data-a="y">Y - Yes</button> <button class="b" data-a="n">N - No</button></div>';
+ function end(yes){document.removeEventListener('keydown',key);m.remove();done(yes)}
+ function key(ev){var k=ev.key.toLowerCase();if(k==='y'||k==='n'){ev.preventDefault();end(k==='y')}}
+ m.onclick=function(ev){var a=ev.target.getAttribute('data-a');if(a)end(a==='y')};
+ document.addEventListener('keydown',key);document.body.appendChild(m);document.activeElement.blur()}
+// ---------- dashboard ----------
+function ico(n){n=n.toLowerCase();var P={"dash": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z", "compan|profile": "M4 21V4h11v17M15 9h5v12M2 21h20M8 8h3M8 12h3M8 16h3", "emp": "M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M17 4a4 4 0 010 7M18 14a7 7 0 014 7", "run": "M12 22a10 10 0 100-20 10 10 0 000 20zM15 8.5c-1-2-6-2-6 .7 0 3 6 2 6 5 0 2.700-5 3-6.500 1M12 5v14", "hist": "M3 12a9 9 0 103-6.700L3 8M3 3v5h5M12 7v5l4 2", "report": "M4 20V10M10 20V4M16 20v-7M2 20h20", "sett": "M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M16 4v4M8 10v4M18 16v4", "member": "M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M19 8v6M16 11h6", "data|backup|snap": "M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"};for(var k in P)if(new RegExp(k).test(n))return'<svg class="ic" viewBox="0 0 24 24"><path d="'+P[k]+'"/></svg>';return''}
+function kp(l,v){return'<div class="card"><div class="k">'+l+'</div><div class="v">'+v+'</div></div>'}
+var DSEL='',DC={};
+function pickRun(id){DSEL=id;if(DC[id]){render();return}sb.from('payroll_run_items').select().eq('run_id',id).then(function(r){if(r.error){say(r.error.message);return}DC[id]=r.data||[];render()})}
+function dashV(){var A=RUNS.filter(ap),L=A.filter(function(r){return String(r.id)===DSEL&&DC[DSEL]})[0]||A[0],items=L&&L!==A[0]?DC[DSEL]:LI;
+ var pend=RUNS.filter(function(r){return r.status==='pending'}).length,act=E.filter(function(e){return e.is_active!==false}).length;
+ var base=E.reduce(function(a,e){return a+(e.pay_type==='monthly'?+e.basic_pay:e.basic_pay*wdays(e))},0);
+ var h='<div class="ds-top"><div><h2 class="ds-title">'+(LOGO?'<img class="ds-logo" alt="" src="'+esc(LOGO)+'">':'')+'<span>'+esc(CP.company_name||T.name)+'</span></h2><div class="ds-sub">'+(L?'Period: '+esc(per(L)):'No approved runs yet')+'</div></div><div class="ds-act">'+(L?'<select aria-label="Pay period" onchange="pickRun(this.value)">'+A.map(function(r){return'<option value="'+esc(r.id)+'"'+(r===L?' selected':'')+'>'+esc(per(r))+'</option>'}).join('')+'</select>':'')+(can('run')?'<button class="b" onclick="go(\'run\')">+ Run Payroll</button>':'')+'</div></div>';
+ function k(l,v,s,c){return'<div class="card"><div class="k">'+l+'</div><div class="v'+(c||'')+'">'+v+'</div><div class="ds-sub">'+s+'</div></div>'}
+ h+='<div class="ds-kpi">'+k('Employees',E.length,act+' active')+k('Monthly base payroll (est.)',m(base),'Based on current pay rates')+k('Last run gross',L?m(L.total_gross):'—',L?esc(fd(L.period_to)):'')+k('Last run net pay',L?m(L.total_net):'—',L?'Approved':'',' ok')+k('Runs waiting for approval',pend,pend?'Needs review':'All approved')+'</div>';
+ if(!L)return h+'<div class="card"><h2>Welcome</h2><div class="ds-sub">Add your employees, then open “Run payroll”. This dashboard updates after every approved run.</div></div>';
+ var rs=A.slice(0,6).reverse(),mx=Math.max.apply(null,rs.map(function(r){return +r.total_gross}))||1;
+ h+='<div class="ds-two"><div class="card"><h2>Gross pay, recent approved runs</h2><div class="ds-sub">Recent payroll cycles</div><div class="ds-chart">'+rs.map(function(r){return'<div'+(r===L?' class="on"':'')+'><span><b>'+m(r.total_gross)+'</b><i style="height:'+Math.max(3,r.total_gross/mx*150)+'px"></i></span><small>'+esc(fd(r.period_to))+'</small></div>'}).join('')+'</div></div>';
+ var d={},n={},tot=0;items.forEach(function(x){var g=x.department||'General';d[g]=(d[g]||0)+ +x.gross_pay;n[g]=(n[g]||0)+1;tot+=+x.gross_pay});
+ h+='<div class="card"><h2>Last run by department ('+esc(per(L))+')</h2><div class="ds-sub">'+m(tot)+' total</div>'+Object.keys(d).sort(function(a,b){return d[b]-d[a]}).map(function(g){var p=tot?d[g]/tot*100:0;return'<div class="ds-dep"><div><span>'+esc(g)+'</span><b>'+m(d[g])+'</b></div><div class="ds-track"><i style="width:'+p+'%"></i></div><div class="ds-sub">'+n[g]+(n[g]>1?' employees':' employee')+' · '+p.toFixed(1)+'%</div></div>'}).join('')+'</div></div>';
+ function sm(c){return items.reduce(function(a,x){return a+ +x[c]},0)}
+ return h+'<div class="card"><h2>Last run deductions</h2><div class="grid">'+[['SSS',sm('sss')],['PhilHealth',sm('philhealth')],['Pag-IBIG',sm('pagibig')],['W/tax',sm('withholding_tax')],['Loans',sm('salary_loan')+sm('sss_loan')+sm('pagibig_loan')]].map(function(x){return'<div><div class="k">'+x[0]+'</div><b>'+m(x[1])+'</b></div>'}).join('')+'</div></div>'}
+// ---------- employees ----------
+var LN={sss:'SSS loan',pagibig:'Pag-IBIG loan',salary:'Salary loan'};
+var LP=[],COL={sss:'sss_loan',pagibig:'pagibig_loan',salary:'salary_loan'};
+function due(e,k){var l=(e.loans||{})[k],t=PT||dflt()[1];if(!l||t<l.start||t>l.end)return 0;var amt=+l.amt||0;if(!l.total)return amt;
+ var ids={};RUNS.forEach(function(r){if(ap(r)&&r.period_to>=l.start&&r.period_to<t)ids[r.id]=1});
+ var paid=LP.reduce(function(s,x){return x.employee_id===e.id&&ids[x.run_id]?s+(+x[COL[k]]||0):s},0);return Math.max(0,Math.min(amt,Math.round((l.total-paid)*100)/100))}
+function empV(){return empList()}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function startRange(){var last=RUNS.filter(ap).map(function(r){return r.period_to}).sort().pop(),min=dflt()[0];if(last){var a=last.split('-');min=iso(new Date(+a[0],a[1]-1,+a[2]+1))}var t=new Date(),mx=new Date(t.getFullYear(),t.getMonth()+6,1);mx.setDate(Math.min(t.getDate(),new Date(mx.getFullYear(),mx.getMonth()+1,0).getDate()));return[min,iso(mx)]}
+function loanFields(e){var keys=Object.keys(LN),first=keys.filter(function(k){return(e.loans||{})[k]})[0]||keys[0],rg=startRange();
+ return'<h2 style="grid-column:1/-1;margin:8px 0 0">Loans</h2><div style="grid-column:1/-1"><label>Kind of loan</label><select id="lkind" onchange="showLoan(this.value)">'+keys.map(function(k){return'<option value="'+k+'"'+(k===first?' selected':'')+'>'+LN[k]+((e.loans||{})[k]?' (saved)':'')+'</option>'}).join('')+'</select></div>'+keys.map(function(k){var l=(e.loans||{})[k]||{};function f(x,label,type,v){return'<div><label>'+label+'</label><input id="ln_'+k+x+'" type="'+type+'"'+(type==='number'?' min="0" step="0.01"':'')+(x==='s'?' min="'+(v&&v<rg[0]?v:rg[0])+'" max="'+rg[1]+'"':'')+' value="'+esc(v||'')+'"></div>'}return'<div id="lbox_'+k+'" class="f" style="grid-column:1/-1;display:'+(k===first?'grid':'none')+'">'+f('t','Amount of loan','number',l.total)+f('a','Deduction per pay period','number',l.amt)+f('s','Start of deduction','date',l.start)+f('e','End of deduction','date',l.end)+'</div>'}).join('')}
+function showLoan(v){Object.keys(LN).forEach(function(k){$('lbox_'+k).style.display=k===v?'grid':'none'})}
+function readLoans(){var all={},bad='';var rg=startRange();Object.keys(LN).forEach(function(k){var t=$('ln_'+k+'t').value,v=$('ln_'+k+'a').value,a=$('ln_'+k+'s').value,b=$('ln_'+k+'e').value;if(!t&&!v&&!a&&!b)return;if(!(+t>0&&+v>0&&+v<=+t&&a&&b&&b>=a)){bad=k;return}var old=((ED&&ED.loans)||{})[k];if((!old||old.start!==a)&&(a<rg[0]||a>rg[1])){bad=k;say(LN[k]+': the start of deduction must be from '+fd(rg[0])+' to '+fd(rg[1])+'.');return}all[k]={total:+t,amt:+v,start:a,end:b}});
+ if(bad){$('lkind').value=bad;showLoan(bad);if(!((ED&&ED.loans)||{})[bad]&&$('ln_'+bad+'s').value&&($('ln_'+bad+'s').value<rg[0]||$('ln_'+bad+'s').value>rg[1]))return null;say(LN[bad]+': fill in all four fields. The deduction cannot exceed the loan, and the end date cannot be before the start.');return null}return all}
+var ETABS=['Personal data','Compensation','Loans'];
+function empTab(n){ETABS.forEach(function(x,i){$('etp'+i).style.display=i===n?'grid':'none';var b=$('etb'+i);b.style.borderBottomColor=i===n?'var(--ac)':'transparent';b.style.color=i===n?'var(--ac)':'var(--mu)'})}
+function tabBar(){return'<div role="tablist" style="display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--bd);margin-bottom:14px">'+ETABS.map(function(x,i){return'<button type="button" id="etb'+i+'" class="l" style="padding:8px 12px;font-weight:600;border-bottom:2px solid '+(i?'transparent':'var(--ac)')+';color:'+(i?'var(--mu)':'var(--ac)')+'" onclick="empTab('+i+')">'+x+'</button>'}).join('')+'</div>'}
+function tabBox(i,inner){return'<div id="etp'+i+'" class="f" style="display:'+(i?'none':'grid')+';align-content:start;min-height:300px">'+inner+'</div>'}
+var REQ=[['ml','Last name',0],['mf','First name',0],['mm','Middle name',0],['mr1','Rest day 1',0],['mb','Basic pay',1]];
+function missing(e){return[['last_name','Last name'],['first_name','First name'],['middle_name','Middle name'],['rest_day','Rest day 1'],['basic_pay','Basic pay']].filter(function(x){var v=e[x[0]];return v==null||String(v).trim()===''||(x[0]==='basic_pay'&&!(+v>0))}).map(function(x){return x[1]})}
+function mark(el,bad){var w=el.parentNode,n=w.querySelector('.reqm');el.style.borderColor=bad?'var(--bad)':'';el.setAttribute('aria-invalid',bad?'true':'false');if(bad&&!n){n=document.createElement('div');n.className='reqm';n.style.cssText='color:var(--bad);font-size:12px;font-weight:600';n.textContent='\u26a0 Required';w.appendChild(n)}if(!bad&&n)n.remove()}
+function checkReq(){var bad=REQ.filter(function(x){var el=$(x[0]),b=x[0]==='mb'?!(num(el.value)>0):!el.value.trim();mark(el,b);if(b)el.oninput=function(){if(x[0]==='mb'?num(el.value)>0:el.value.trim())mark(el,false)};return b});
+ if(bad.length){empTab(bad[0][2]);$(bad[0][0]).focus();say('Please fill in: '+bad.map(function(x){return x[1]}).join(', ')+'.')}return!bad.length}
+function empDirty(){return Array.prototype.some.call(document.querySelectorAll('.mod input,.mod select'),function(el){if(el.tagName!=='SELECT')return el.value!==el.defaultValue;var d=0;Array.prototype.forEach.call(el.options,function(o,i){if(o.defaultSelected)d=i});if(el.id==='lkind')return false;return el.selectedIndex!==d})}
+function ynBox(msg,yes,no,yl,nl){var d=document.createElement('div');d.id='yn';d.style.cssText='position:fixed;inset:0;z-index:100;background:#0b172699;display:flex;align-items:center;justify-content:center;padding:16px';
+ d.innerHTML='<div role="alertdialog" aria-modal="true" aria-label="'+esc(msg)+'" style="background:var(--card);border-radius:6px;padding:10px;width:190px;max-width:100%;text-align:center;font-size:11px"><p style="margin:0 0 8px;font-weight:600">'+esc(msg)+'</p><div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap"><button type="button" class="b" style="font-size:11px;padding:4px 8px" id="yny">'+(yl||'Y - Save')+'</button><button type="button" class="b g" style="font-size:11px;padding:4px 8px" id="ynn">'+(nl||'N - Don\u2019t save')+'</button></div></div>';
+ document.body.appendChild(d);var y=d.querySelector('#yny'),n=d.querySelector('#ynn');
+ function done(f){document.removeEventListener('keydown',key,true);d.remove();if(f)f()}
+ function key(e){var k=e.key.toLowerCase();if(k==='y'||k==='n'||k==='escape'){e.preventDefault();done(k==='y'?yes:k==='n'?no:null)}else if(k==='tab'){e.preventDefault();(document.activeElement===y?n:y).focus()}}
+ y.onclick=function(){done(yes)};n.onclick=function(){done(no)};document.addEventListener('keydown',key,true);y.focus()}
+function belowMin(){var w=num(C.minimum_wage),b=num($('mb').value);if(!(w>0&&b>0))return false;return($('mt').value==='daily'?b:b*12/($('mr2').value===''?313:261))<w-0.005}
+function mwKey(){return[$('mb').value,$('mt').value,$('mr2').value].join('|')}
+function mwCheck(then){if(!ED||$('yn')||!belowMin()||ED._mw===mwKey())return false;ynBox('Below required Minimum wage, do you want to continue?',function(){ED._mw=mwKey();if(then)then()},function(){empTab(1);$('mb').focus();$('mb').select()},'Y - Yes','N - No');return true}
+function askEmp(){if(empDirty())ynBox('Save changes made?',saveEmp);else saveEmp()}
+function closeEmp(){if(ED)delete ED._mw;ED=null;render()}
+function askCancel(){if(empDirty())ynBox('Are you sure you don\u2019t want to save the changes made?',saveEmp,closeEmp);else closeEmp()}
+function empList(){var w=T.role!=='approver',h=(w?'<div style="margin-bottom:12px"><button class="b" onclick="ED={};render()">+ Add employee</button></div>':'');
+ h+='<div class="card sc"><table><tr><th class="n">No.</th><th>Name</th><th>Department</th><th>Position</th><th>Pay type</th><th class="n">Basic pay</th><th class="n">Allowance</th><th class="n">Commission</th><th class="n">Bonus</th><th class="n">13th month</th><th class="n">Others</th><th></th></tr>'+E.map(function(e,i){return'<tr><td class="n">'+(i+1)+'</td><td>'+esc(fn(e))+(missing(e).length?'<div style="color:var(--bad);font-size:12px;font-weight:600">\u26a0 Missing: '+missing(e).join(', ')+'</div>':'')+'</td><td>'+esc(e.department)+'</td><td>'+esc(e.position)+'</td><td>'+(e.pay_type==='daily'?'Daily':'Monthly')+'</td><td class="n">'+(e.is_mwe?'<span class="k">MWE </span>':'')+m(e.basic_pay)+'</td><td class="n">'+m(e.allowance)+'</td><td class="n">'+m(e.commission)+'</td><td class="n">'+m(e.bonus)+'</td><td class="n">'+m(e.thirteenth_month)+'</td><td class="n">'+m(e.other_comp)+'</td><td class="n">'+(w?'<button class="l" onclick="ED=E['+i+'];render()">Edit</button>'+(T.role==='admin'?'<button class="l bad" onclick="rmEmp('+i+')">Remove</button>':'')+'':'')+'</td></tr>'}).join('')+'</table>'+(E.length?'':'<div class="k" style="padding:12px">No employees yet.</div>')+'</div>';
+ if(ED){var e=ED,STAR=' <span style="color:var(--bad)">*</span>';function f(id,l,v,t){return'<div><label>'+l+'</label><input id="'+id+'" '+(t||'')+' value="'+esc(v==null?'':v)+'"></div>'}
+  function nf(id,l,v){return f(id,l,v||0,'type="number" min="0" step="0.01"')}
+  h+='<div class="ov"><div class="mod"><h2>Employee information</h2><p class="k" style="margin:0 0 8px">'+STAR+' Required</p>'+tabBar()+tabBox(0,f('ml','Last name'+STAR,e.last_name)+f('mf','First name'+STAR,e.first_name)+f('mm','Middle name'+STAR,e.middle_name,'placeholder="Type N/A if none"')+f('md','Department',e.department)+f('mp','Position',e.position)+'<div><label>Pay type</label><select id="mt"><option value="monthly"'+(e.pay_type!=='daily'?' selected':'')+'>1. Monthly</option><option value="daily"'+(e.pay_type==='daily'?' selected':'')+'>2. Daily</option></select></div>'+'<div><label>Classification</label><select id="mwe"><option value="0">Not a minimum wage earner</option><option value="1"'+(e.is_mwe?' selected':'')+'>Minimum wage earner (MWE)</option></select></div>'+f('mwd','Work days per month (for daily-paid estimates)',e.work_days||26)+rsel('mr1','Rest day 1'+STAR,e.rest_day!=null?+e.rest_day:null)+rsel('mr2','Rest day 2',e.rest_day2!=null?+e.rest_day2:null,1))+tabBox(1,f('mb','Basic pay (monthly salary or daily rate)'+STAR,e.basic_pay||0,'type="number" min="0" step="0.01" onchange="mwCheck()"')+'<div class="k" style="grid-column:1/-1;font-weight:700;color:var(--tx)">Other forms of compensation (per pay period)</div>'+nf('ma','Allowance',e.allowance)+nf('mc','Commission',e.commission)+nf('mbn','Bonus',e.bonus)+nf('m13','13th month pay',e.thirteenth_month)+nf('mo','Others',e.other_comp))+tabBox(2,loanFields(e))+'<div style="margin-top:14px"><button class="b" onclick="askEmp()">Save</button> <button class="b g" onclick="askCancel()">Cancel</button></div></div></div>'}
+ return h}
+function rsel(id,label,v,none){return'<div><label>'+label+'</label><select id="'+id+'">'+(none?'<option value="">None</option>':'<option value="">Select a day</option>')+DN.map(function(x,i){return'<option value="'+i+'"'+(v===i?' selected':'')+'>'+x+'</option>'}).join('')+'</select></div>'}
+async function saveEmp(){if(!checkReq())return;if(mwCheck(saveEmp)){empTab(1);return}var o={tenant_id:T.id,last_name:$('ml').value.trim(),first_name:$('mf').value.trim(),middle_name:$('mm').value.trim()||null,department:$('md').value.trim()||'General',position:$('mp').value.trim()||null,pay_type:$('mt').value,basic_pay:num($('mb').value),allowance:num($('ma').value),commission:num($('mc').value),bonus:num($('mbn').value),thirteenth_month:num($('m13').value),other_comp:num($('mo').value),work_days:num($('mwd').value),rest_day:+$('mr1').value,rest_day2:$('mr2').value===''?null:+$('mr2').value};
+ if(!(o.work_days>0&&o.work_days<=31)){say('Work days per month must be from 1 to 31.');return}
+ if(o.rest_day===o.rest_day2){say('Choose two different rest days, or None for the second.');return}
+ o.is_mwe=$('mwe').value==='1';
+ o.loans=readLoans();if(!o.loans){empTab(2);return}
+ var r=ED.id?await sb.from('employees').update(o).eq('id',ED.id):await sb.from('employees').insert(o);
+ if(r.error){say(r.error.message);return}ED=null;say('Employee saved.',1);await refresh()}
+async function rmEmp(i){var r=await sb.from('employees').update({is_active:false}).eq('id',E[i].id);if(r.error){say(r.error.message);return}await refresh()}
+// ---------- run payroll ----------
+var SEL=null,EDI=null,SVD={},IK={allowance:'al',commission:'cm',bonus:'bn',thirteenth_month:'m13',other_comp:'co'};
+function calDays(){var d=dflt();return Math.round((Date.parse(PT||d[1])-Date.parse(PF||d[0]))/864e5)+1}
+function dworked(e,r){if(r.days===undefined||r.days==='')return Math.max(0,pdays(e)-num(r.pl)-num(r.ul));return num(r.days)}
+function overDays(e,r){var D=pdays(e),R0=calDays()-D,dy=e.pay_type==='daily';var w=dworked(e,r);
+ var W=w,tot=W+num(r.pl)+num(r.ul)+R0;
+ if(Math.abs(tot-calDays())>1e-9)return fn(e)+': days worked ('+W+') + paid leave ('+num(r.pl)+') + unpaid leave ('+num(r.ul)+') + rest days ('+R0+') = '+Math.round(tot*100)/100+', but the pay period has '+calDays()+' days.';
+ if(num(r.rd)+num(r.rh)+num(r.rg)>R0)return fn(e)+': rest days worked cannot exceed the '+R0+' rest days in this pay period.';
+ return''}
+function flagDays(i){var x=overDays(E[i],R[i]||{});if(x)say(x)}
+function setR(i,k,v){(R[i]=R[i]||{})[k]=v;if(k==='pl'||k==='ul')delete R[i].days;upd();if(['rd','rh','rg'].indexOf(k)>-1){var x=overDays(E[i],R[i]);if(x)say(x)}}
+var POP={ot:{title:'Overtime hours',unit:'hr',f:[['ot','Regular'],['ots','Special holiday'],['oth','Regular holiday']]},
+ rest:{title:'Rest days worked',unit:'day',f:[['rd','Regular rest day'],['rh','Special holiday'],['rg','Regular holiday']]}};
+function popBtn(i,kind){var p=POP[kind],r=R[i]||{},t=p.f.reduce(function(s,x){return s+num(r[x[0]])},0);return'<button class="b g" style="min-width:80px'+(EDI===i?'':';opacity:.5;cursor:not-allowed')+'"'+(EDI===i?'':' disabled')+' onclick="popWin('+i+',\''+kind+'\')">'+(t?t+' '+p.unit:'Enter')+'</button>'}
+function popWin(i,kind){if($('popw')||EDI!==i)return;var p=POP[kind],r=R[i]||{},w=document.createElement('div');w.id='popw';
+ w.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:99';
+ w.innerHTML='<div class="card" style="width:300px;margin:16px"><h2>'+p.title+'</h2><p class="k">'+esc(fn(E[i]))+'</p>'+p.f.map(function(x){var l=x[1];return'<div style="margin-bottom:10px"><label>'+l+'</label><input id="w_'+x[0]+'" type="number" min="0" step="any" value="'+esc(r[x[0]]||'')+'"></div>'}).join('')+'<button class="b" data-a="ok">OK</button> <button class="b g" data-a="no">Cancel</button></div>';
+ w.onclick=function(ev){var a=ev.target.getAttribute('data-a');if(!a)return;
+  if(a==='ok'){var v={};for(var j=0;j<p.f.length;j++){var k=p.f[j][0];v[k]=$('w_'+k).value;if(num(v[k])<0){say('Entries cannot be negative.');return}}
+   var bad=kind==='rest'?overDays(E[i],Object.assign({},R[i],v)):'';if(bad){say(bad);return}
+   R[i]=Object.assign(R[i]||{},v)}
+  w.remove();rr()};
+ document.body.appendChild(w);$('w_'+p.f[0][0]).focus()}
+function inp(i,k){return'<input type="number" min="0" step="any" value="'+esc((R[i]||{})[k]||'')+'"'+(EDI===i?'':' disabled')+' oninput="setR('+i+',\''+k+'\',this.value)"'+(k==='pl'||k==='ul'?' onchange="flagDays('+i+')"':'')+'>'}
+function rr(){var q=document.querySelector('.sc'),x=q?q.scrollLeft:0,t=q?q.scrollTop:0,y=window.scrollY;render();var q2=document.querySelector('.sc');if(q2){q2.scrollLeft=x;q2.scrollTop=t}window.scrollTo(0,y)}
+function pick(i){if(EDI!==null&&EDI!==i){rr();say('Save the employee you are editing first.');return}SEL=i;rr()}
+var DR={rows:{}};
+function canDraft(){return T&&(T.role==='admin'||T.role==='user')}
+function same(a,b){var f=function(o){return Object.keys(o).sort().map(function(k){return k+'='+o[k]}).join('&')};return f(a)===f(b)}
+async function drFetch(){var r=await sb.from('payroll_drafts').select().eq('tenant_id',T.id);if(r.error)return{error:r.error};var list=(r.data||[]).slice().sort(function(a,b){return String(b.updated_at).localeCompare(String(a.updated_at))});if(!list.length)return{rows:{}};
+ var pf=list[0].period_from,pt=list[0].period_to,rows={};list.forEach(function(x){if(x.period_from===pf&&x.period_to===pt)rows[x.employee_id]=x.data||{}});return{pf:pf,pt:pt,rows:rows}}
+function drApply(d){DR={rows:d.rows};PF=d.pf;PT=d.pt;E.forEach(function(e,i){if(d.rows[e.id]){R[i]=Object.assign({},d.rows[e.id]);SVD[i]=true}})}
+async function drLoad(){DR={rows:{}};R={};SVD={};SEL=EDI=null;if(!canDraft())return;var d=await drFetch();if(d.error||!d.pf||clash(d.pf,d.pt))return;drApply(d)}
+async function drSave(i){var d=dflt(),row=Object.assign({},R[i]||{}),id=String(E[i].id);
+ var r=await sb.from('payroll_drafts').upsert({tenant_id:T.id,employee_id:id,period_from:PF||d[0],period_to:PT||d[1],data:row,updated_by:U.id,updated_at:new Date().toISOString()},{onConflict:'tenant_id,employee_id'});
+ if(r.error){say('Not saved online, so it will be lost when you sign out: '+r.error.message);return}DR.rows[id]=row;say('Saved. It stays until you finalize.',1)}
+async function drMove(){if(!canDraft()||!Object.keys(DR.rows).length)return;var d=dflt(),r=await sb.from('payroll_drafts').update({period_from:PF||d[0],period_to:PT||d[1]}).eq('tenant_id',T.id);if(r.error)say(r.error.message)}
+async function drClear(){DR={rows:{}};var r=await sb.from('payroll_drafts').delete().eq('tenant_id',T.id);if(r.error&&!/payroll_drafts/.test(r.error.message))say(r.error.message)}
+async function drChanged(a,b){var d=await drFetch();if(d.error||d.pf!==a||d.pt!==b)return false;if(!Object.keys(d.rows).some(function(k){return!DR.rows[k]||!same(d.rows[k],DR.rows[k])}))return false;drApply(d);return true}
+function hEdit(){if(SEL===null){say('Select an employee first.');return}if(EDI!==null&&EDI!==SEL){say('Save the employee you are editing first.');return}EDI=SEL;SVD[SEL]=false;rr()}
+function hSave(){if(EDI===null){say('Nothing to save. Select an employee and click Edit.');return}var bad=overDays(E[EDI],R[EDI]||{});if(bad){say(bad);return}var i=EDI;SVD[i]=true;EDI=null;rr();drSave(i)}
+function runV(){if(!E.length)return'<div class="card k">Add employees first.</div>';var d=dflt();
+ var h='<div class="card"><div class="f"><div><label>Pay period: from</label><input type="date" value="'+(PF||d[0])+'" onchange="PF=this.value;drMove();render()"></div><div><label>Pay period: to</label><input type="date" value="'+(PT||d[1])+'" onchange="PT=this.value;drMove();render()"></div><div><button class="b" onclick="submitRun()"'+(clash(PF||d[0],PT||d[1])?' disabled style="opacity:.5;cursor:not-allowed"':'')+'>'+(T.role==='admin'?'Finalize &amp; save run':'Submit for approval')+'</button></div></div><div class="k" style="margin-top:8px">Days per payroll are counted for each employee, excluding their own rest days.</div>'+retNote(PF||d[0],PT||d[1])+(clash(PF||d[0],PT||d[1])?'<div style="margin-top:8px;color:#dc2626">'+clashMsg(clash(PF||d[0],PT||d[1]))+'</div>':'')+(C.frequency==='semi-monthly'&&eom(PT||d[1])&&!firstRuns(PF||d[0],PT||d[1]).length?'<div style="margin-top:8px;color:#b45309">No finalized first-half payroll found for this month, so SSS, PhilHealth and Pag-IBIG use this period\u2019s basic pay only.</div>':'')+'</div>';
+ h+='<div class="card sc" id="runsc"><table><tr><th style="white-space:nowrap">Actions<div style="margin-top:4px"><button class="l" onclick="hEdit()">Edit</button><button class="b" style="padding:4px 12px" onclick="hSave()">Save</button></div></th><th class="n">No.</th><th>Employee</th><th class="n">Days worked</th><th class="n">Paid leave (days)</th><th class="n">Unpaid leave (days)</th><th class="n">OT hours</th><th class="n">Rest days worked</th>'+OUTK.map(function(x){return'<th class="n">'+x[1]+'</th>'}).join('')+'</tr>';
+ h+=E.map(function(e,i){var c='<tr'+(EDI===i?' style="background:var(--ac2)"':'')+'><td style="white-space:nowrap"><label style="cursor:pointer;color:var(--tx);font-size:14px"><input type="radio" name="rsel" style="width:auto;padding:0"'+(SEL===i?' checked':'')+' onclick="pick('+i+')"> Select</label><div class="k" style="color:'+(EDI===i?'var(--ac)':'var(--ok)')+'">'+(EDI===i?'Editing':SVD[i]?'✓ Saved':'')+'</div></td><td class="n">'+(i+1)+'</td><td>'+esc(fn(e))+'<div class="k">'+(e.pay_type==='daily'?'Daily':'Monthly')+' basic pay</div><div id="dwarn'+i+'" style="color:var(--bad);font-size:11px;font-weight:600"></div></td><td class="n">'+('<input id="dd'+i+'" type="number" min="0" step="any" value="'+dworked(e,R[i]||{})+'"'+(EDI===i?'':' disabled')+' oninput="setR('+i+',\'days\',this.value)" onchange="upd();flagDays('+i+')">')+'</td><td class="n">'+inp(i,'pl')+'</td><td class="n">'+inp(i,'ul')+'</td><td class="n">'+popBtn(i,'ot')+'</td><td class="n">'+popBtn(i,'rest')+'</td>';
+  OUTK.forEach(function(x){var k=IK[x[0]];var ed=k&&!(+e[x[0]]>0);c+='<td class="n"'+(ed?'':' id="o_'+x[0]+'_'+i+'"')+'>'+(ed?inp(i,k):'')+'</td>'});return c+'</tr>'}).join('');
+ return h+'<tr class="tot"><td></td><td></td><td>Total</td><td></td><td></td><td></td><td></td><td></td>'+OUTK.map(function(x){return'<td class="n" id="t_'+x[0]+'"></td>'}).join('')+'</tr></table></div><div id="negw" role="alert" style="color:var(--bad);font-weight:600"></div>'}
+function freeze(){var q=$('runsc');if(!q)return;var rows=q.querySelectorAll('tr');if(!rows.length)return;var h=rows[0].cells,w0=h[0].offsetWidth,w1=h[1].offsetWidth,narrow=window.matchMedia('(max-width:700px)').matches,l=narrow?[null,0,w1]:[0,w0,w0+w1];
+ Array.prototype.forEach.call(rows,function(r){for(var i=0;i<3;i++)r.cells[i].style.left=l[i]===null?'':l[i]+'px'})}
+window.addEventListener('resize',freeze);
+function upd(){var t={},neg=[];E.forEach(function(e,i){var r=R[i]||{},c=calc(e,r);if(c.cut>0)neg.push(fn(e)+' ('+m(c.cut)+' not deducted)');OUTK.forEach(function(x){t[x[0]]=(t[x[0]]||0)+c[x[0]];var el=$('o_'+x[0]+'_'+i);if(el)el.textContent=m(c[x[0]])});
+ var wn=$('dwarn'+i);if(wn){var bad=overDays(e,r);wn.textContent=bad?'\u26a0 Check days':'';wn.title=bad}
+ var dd=$('dd'+i);if(dd&&dd!==document.activeElement)dd.value=dworked(e,r);
+ var dw=$('dw'+i);if(dw)dw.textContent=Math.max(0,pdays(e)-num(r.pl)-num(r.ul))});
+ OUTK.forEach(function(x){var el=$('t_'+x[0]);if(el)el.textContent=m(t[x[0]])});
+ var w=$('negw');if(w)w.textContent=neg.length?'Deductions were reduced so net pay is not negative: '+neg.join(', ')+'. Collect these amounts later.':'';freeze()}
+async function submitRun(){var d=dflt(),a=PF||d[0],b=PT||d[1];if(b<a){say('The end date cannot be earlier than the start date.');return}
+ var bad=E.map(function(e,i){return e.is_active===false?'':overDays(e,R[i]||{})}).filter(Boolean)[0];if(bad){say(bad);return}
+ if(clash(a,b)){say(clashMsg(clash(a,b)));return}
+ if(EDI!==null){say('Click Save for the employee you are editing first.');return}
+ if(await drChanged(a,b)){render();say('Saved entries were added or changed by another member. Check them, then finalize again.');return}
+ var rows=E.map(function(e,i){return{e:e,r:R[i]||{},c:calc(e,R[i]||{})}}),tg=0,td=0,tn=0;rows.forEach(function(x){tg+=x.c.gross_pay;td+=x.c.total_deductions;tn+=x.c.net_pay});
+ var ins=await sb.from('payroll_runs').insert({tenant_id:T.id,period_from:a,period_to:b,status:T.role==='admin'?'approved':'pending',total_gross:tg,total_deductions:td,total_net:tn}).select().single();
+ if(ins.error){say(ins.error.message);return}
+ var items=rows.map(function(x){var dy=x.e.pay_type==='daily',D=pdays(x.e);return Object.assign({tenant_id:T.id,run_id:ins.data.id,employee_id:x.e.id,employee_name:fn(x.e),department:x.e.department,days_worked:dworked(x.e,x.r),paid_leave_days:num(x.r.pl),unpaid_leave_days:num(x.r.ul),overtime_hours:num(x.r.ot),overtime_special_hours:num(x.r.ots),overtime_holiday_hours:num(x.r.oth),rest_days:num(x.r.rd),rest_holiday_days:num(x.r.rh),rest_regular_days:num(x.r.rg)},x.c)});
+ var it=await sb.from('payroll_run_items').insert(items);if(it.error){say(it.error.message);return}
+ say(T.role==='admin'?'Payroll run saved.':'Submitted for approval.',1);await drClear();R={};PF=PT='';SEL=EDI=null;SVD={};tab='hist';await refresh()}
+// ---------- history ----------
+function histV(){var back=openRets().map(function(x){return'<div class="card"><h2>'+esc(per(x))+' · <span class="bad">Returned to Maker</span></h2><div><b>Remarks:</b> '+esc(x.remarks)+'</div></div>'}).join('');if(!RUNS.length)return back||'<div class="card k">No payroll runs yet.</div>';
+ return back+RUNS.map(function(r,i){var st=r.status==='pending'?'<span class="bad">Pending approval</span>':r.status==='rejected'?'<span class="bad">Rejected</span>':'<span class="ok">Approved</span>';
+  var b='<button class="l" onclick="viewRun('+i+')">'+(OPEN[r.id]?'Hide':'View')+'</button>'+(r.status==='pending'&&(T.role==='admin'||T.role==='approver')?'<button class="l" onclick="review('+i+',true)">Approve</button><button class="l" onclick="sendBack('+i+',true)">Return to Maker</button><button class="l bad" onclick="sendBack('+i+',false)">Reject</button>':'')+(T.role==='admin'?'<button class="l bad" onclick="delRun('+i+')">Delete</button>':'');
+  var t=OPEN[r.id]?'<div class="sc" style="margin-top:8px"><table><tr><th>Employee</th><th>Department</th>'+OUTK.map(function(x){return'<th class="n">'+x[1]+'</th>'}).join('')+'</tr>'+OPEN[r.id].map(function(x){return'<tr><td>'+esc(x.employee_name)+'</td><td>'+esc(x.department)+'</td>'+OUTK.map(function(k){return'<td class="n">'+m(x[k[0]])+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>':'';
+  return'<div class="card"><div class="top"><h2>'+esc(per(r))+' · '+st+'</h2><div>'+b+'</div></div><div class="k">Gross '+m(r.total_gross)+' · Deductions '+m(r.total_deductions)+' · Net '+m(r.total_net)+'</div>'+(r.review_remarks?'<div style="margin-top:6px"><b>Remarks:</b> '+esc(r.review_remarks)+'</div>':'')+t+'</div>'}).join('')}
+async function viewRun(i){var r=RUNS[i];if(OPEN[r.id]){delete OPEN[r.id];render();return}var q=await sb.from('payroll_run_items').select().eq('run_id',r.id).order('employee_name');if(q.error){say(q.error.message);return}OPEN[r.id]=q.data;render()}
+var RETS=[];
+function samePer(r,a,b){return r.period_from===a&&r.period_to===b}
+function openRets(){return RETS.filter(function(x){return!RUNS.some(function(r){return r.status!=='rejected'&&samePer(r,x.period_from,x.period_to)})})}
+function retNote(a,b){var x=openRets().filter(function(r){return samePer(r,a,b)})[0];return x?'<div role="alert" style="margin-top:8px;color:#b45309;font-weight:600">Returned by the approver. Remarks: '+esc(x.remarks)+'</div>':''}
+function askRemarks(title,done){if($('rmk'))return;var d=document.createElement('div');d.id='rmk';d.style.cssText='position:fixed;inset:0;z-index:100;background:#0b172699;display:flex;align-items:center;justify-content:center;padding:16px';
+ d.innerHTML='<div class="card" role="dialog" aria-modal="true" style="width:360px;max-width:100%;margin:0"><h2>'+title+'</h2><label for="rmkt">Remarks</label><textarea id="rmkt" rows="4" maxlength="500" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:4px"></textarea><div id="rmke" style="color:var(--bad);font-size:13px;min-height:18px"></div><button class="b" id="rmko">OK</button> <button class="b g" id="rmkx">Cancel</button></div>';
+ document.body.appendChild(d);var t=d.querySelector('#rmkt');t.focus();
+ d.querySelector('#rmkx').onclick=function(){d.remove()};
+ d.querySelector('#rmko').onclick=function(){var v=t.value.trim();if(!v){d.querySelector('#rmke').textContent='Please enter your remarks.';t.focus();return}d.remove();done(v)}}
+function sendBack(i,back){var run=RUNS[i];askRemarks(back?'Return to Maker':'Reject payroll',async function(v){var r=await sb.rpc(back?'return_run':'reject_run',{run:run.id,remarks:v});if(r.error){say(r.error.message);return}delete OPEN[run.id];say(back?'Returned to the Maker.':'Run rejected.',1);await refresh()})}
+async function review(i,ok){var r=await sb.rpc('review_run',{run:RUNS[i].id,approve:ok});if(r.error){say(r.error.message);return}say(ok?'Run approved.':'Run rejected.',1);await refresh()}
+async function delRun(i){var r=await sb.from('payroll_runs').delete().eq('id',RUNS[i].id);if(r.error){say(r.error.message);return}await refresh()}
+// ---------- settings ----------
+function setV(){var c=C;function f(id,l,v,s){return'<div><label>'+l+'</label><input id="'+id+'" type="number" step="'+(s||'0.01')+'" value="'+v+'"></div>'}
+ return'<div class="card"><h2>Payroll settings</h2><div class="f"><div><label>Currency symbol</label><input id="sc" value="'+esc(c.currency)+'"></div><div><label>Payroll frequency (selects the W/tax table)</label><select id="sf">'+['monthly','semi-monthly','weekly','daily'].map(function(x){return'<option value="'+x+'"'+(c.frequency===x?' selected':'')+'>'+x.charAt(0).toUpperCase()+x.slice(1)+'</option>'}).join('')+'</select></div>'+f('so','Overtime multiplier',c.overtime_multiplier)+f('sh','PhilHealth contribution %',c.philhealth_pct)+f('sp','Pag-IBIG maximum (monthly; per pay period if weekly or daily)',c.pagibig_amount)+f('smw','Minimum wage per day (0 = no check)',c.minimum_wage||0)+[['sss_mode','SSS'],['philhealth_mode','PhilHealth'],['pagibig_mode','Pag-IBIG']].map(function(x){return'<div><label>'+x[1]+' deduction (semi-monthly payroll)</label><select id="'+x[0]+'"><option value="once"'+(c[x[0]]==='once'?' selected':'')+'>1. Once a month (month-end)</option><option value="split"'+(c[x[0]]!=='once'?' selected':'')+'>2. Split into 2</option></select></div>'}).join('')+'<div><button class="b" onclick="saveSet()">Save settings</button></div></div></div>'+taxV()+sssV()}
+function saveSet(){if(!setChanged()){say('No changes to save.',1);return}askSave(function(yes){if(yes)doSave(readSet());else{render();say('Settings were not changed.',1)}})}
+function readSet(){var mw=num($('smw').value),o={currency:$('sc').value||'₱',frequency:$('sf').value,overtime_multiplier:num($('so').value),philhealth_pct:num($('sh').value),pagibig_amount:num($('sp').value),sss_mode:$('sss_mode').value,philhealth_mode:$('philhealth_mode').value,pagibig_mode:$('pagibig_mode').value};if(C.minimum_wage!==undefined||mw>0)o.minimum_wage=mw;return o}
+async function doSave(o){var r=await sb.from('tenant_settings').update(o).eq('tenant_id',T.id);if(r.error){say(r.error.message);return}say('New settings saved.',1);await refresh()}
+// ---------- members ----------
+function memV(){return'<div class="card"><h2>Add a member</h2><p class="k">The person must already have an account (they can use “Create account” on the sign-in page).</p><div class="f"><div><label>Email</label><input id="me" type="email"></div><div><label>Access level</label><select id="mr"><option value="admin">1. Administrator</option><option value="user" selected>2. Maker</option><option value="approver">3. Approver</option></select></div><div><button class="b" onclick="addMem()">Add member</button></div></div></div><div class="card sc"><h2>Members</h2><table><tr><th>Email</th><th>Access level</th><th>Status</th><th></th></tr>'+MEM.map(function(x,i){return'<tr><td>'+esc(x.email)+'</td><td><select style="width:auto" onchange="setRole('+i+',this.value)">'+ALL.map(function(r,j){return'<option value="'+r+'"'+(x.role===r?' selected':'')+'>'+(j+1)+'. '+RL[r]+'</option>'}).join('')+'</select></td><td>'+(x.active?'<span class="ok">Active</span>':'<span class="bad">Disabled</span>')+'</td><td class="n"><button class="l" onclick="togMem('+i+')">'+(x.active?'Disable':'Enable')+'</button></td></tr>'}).join('')+'</table></div>'+matrixV()}
+async function addMem(){var r=await sb.rpc('add_member',{t:T.id,member_email:$('me').value.trim(),member_role:$('mr').value});if(r.error){say(r.error.message);return}say('Member added.',1);await refresh()}
+async function setRole(i,v){var r=await sb.from('tenant_members').update({role:v}).eq('tenant_id',T.id).eq('user_id',MEM[i].user_id);if(r.error)say(r.error.message);await refresh()}
+async function togMem(i){var r=await sb.from('tenant_members').update({active:!MEM[i].active}).eq('tenant_id',T.id).eq('user_id',MEM[i].user_id);if(r.error)say(r.error.message);await refresh()}
+// ---------- tax tables, access matrix ----------
+var LI=[],PEND=null,RD=false,SNAPS=[];
+function taxV(){if(!WT.length)return'';var y=Math.max.apply(null,WT.map(function(x){return x.effective_year})),rows=WT.filter(function(x){return x.effective_year===y&&x.frequency===C.frequency}).sort(function(a,b){return a.bracket_no-b.bracket_no});
+ return'<div class="card sc"><h2>W/tax table in use: '+esc(C.frequency)+' ('+y+')</h2><p class="k">Taxable pay = gross pay minus SSS, PhilHealth and Pag-IBIG. W/tax = fixed tax + rate on excess over the bracket’s lower limit.</p><table><tr><th>Bracket</th><th class="n">From</th><th class="n">To</th><th class="n">Fixed tax</th><th class="n">Rate on excess</th></tr>'+rows.map(function(x){return'<tr><td>'+x.bracket_no+'</td><td class="n">'+m(x.lower_limit)+'</td><td class="n">'+(x.upper_limit==null?'and above':m(x.upper_limit))+'</td><td class="n">'+m(x.fixed_tax)+'</td><td class="n">'+Math.round(x.rate_on_excess*100)+'%</td></tr>'}).join('')+'</table></div>'}
+function sssV(){if(!SS.length)return'';var y=Math.max.apply(null,SS.map(function(x){return x.effective_year})),rows=SS.filter(function(x){return x.effective_year===y}).sort(function(a,b){return a.comp_from-b.comp_from});
+ return'<div class="card sc"><details><summary style="cursor:pointer;font-weight:700">SSS contribution table in use ('+y+')</summary><p class="k">SSS = employee share of the monthly salary credit, from monthly compensation (gross pay excluding 13th month pay).</p><table><tr><th class="n">Compensation from</th><th class="n">To</th><th class="n">Monthly salary credit</th><th class="n">Employee share</th></tr>'+rows.map(function(x){return'<tr><td class="n">'+m(x.comp_from)+'</td><td class="n">'+(x.comp_to==null?'and over':m(x.comp_to))+'</td><td class="n">'+m(x.salary_credit)+'</td><td class="n">'+m(x.employee_share)+'</td></tr>'}).join('')+'</table></details></div>'}
+function matrixV(){var M=[['View dashboard, employees and history',1,1,1],['Add / edit employees',1,1,0],['Remove employees',1,0,0],['Prepare payroll run (Administrator finalizes; Maker submits for approval)',1,1,0],['Approve / reject submitted runs',1,0,1],['Delete saved runs',1,0,0],['Change settings',1,0,0],['Manage members, backup and restore',1,0,0]];
+ return'<div class="card sc"><h2>Access matrix</h2><table><tr><th>Function</th><th class="n">1. Administrator</th><th class="n">2. Maker</th><th class="n">3. Approver</th></tr>'+M.map(function(r){return'<tr><td>'+r[0]+'</td>'+[1,2,3].map(function(i){return'<td class="n '+(r[i]?'ok':'k')+'">'+(r[i]?'✓':'—')+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>'}
+// ---------- password ----------
+function pwV(){return'<div class="card" style="max-width:420px"><h2>Change password</h2><div class="f" style="grid-template-columns:1fr"><div><label>New password (at least 6 characters)</label><input id="p1" type="password"></div><div><label>Confirm new password</label><input id="p2" type="password"></div><div><button class="b" onclick="setPw()">Save password</button></div></div></div>'}
+async function setPw(){var a=$('p1').value;if(a.length<6){say('Use at least 6 characters.');return}if(a!==$('p2').value){say('Passwords do not match.');return}var r=await sb.auth.updateUser({password:a});if(r.error){say(r.error.message);return}say('Password changed.',1);REC=false;history.replaceState(null,'',location.pathname);tab='dash';render()}
+async function forgot(){var e=$('ae').value.trim();if(e.indexOf('@')<1){say('Type your email in the Email box first.');return}var r=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+'/?reset=1'});if(r.error)say(r.error.message);else say('Password reset link sent. Check your email.',1)}
+// ---------- database: backup and restore ----------
+function stamp(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes())+'-'+p(d.getSeconds())}
+async function allRows(tbl){var out=[],f=0;for(;;){var r=await sb.from(tbl).select().eq('tenant_id',T.id).range(f,f+999);if(r.error)throw r.error;out=out.concat(r.data);if(r.data.length<1000)break;f+=1000}return out}
+function dbV(){return'<div class="card"><h2>Current data</h2><p>'+E.length+' employees, '+RUNS.length+' payroll runs</p></div>'+(PEND?'<div class="card" style="border-color:var(--ac)"><h2>Ready to restore</h2><p>'+PEND.employees.length+' employees, '+PEND.runs.length+' payroll runs'+(PEND.date?' · made '+esc(fdt(PEND.date)):'')+'</p><p class="k">This replaces all payroll runs and settings of this company. Employees in the file are added or updated, and other employees are kept. You will be signed out afterwards. Download a backup of the current data first.</p><button class="b" onclick="doRestore()">Restore now</button> <button class="b g" onclick="PEND=null;render()">Cancel</button></div>':'')+'<div class="card"><h2>Back up</h2><p class="k">Saves this company’s settings, employees and payroll runs to a file you can keep safe. The file name includes the date and time.</p><button class="b" onclick="dl()">Download backup file</button></div><div class="card"><h2>Restore from a backup</h2><label>Choose a backup file (.json)</label><input type="file" accept=".json,application/json" onchange="rdFile(this)"></div>'+snapV()}
+async function dl(){var d;try{var q=await Promise.all([sb.from('tenant_settings').select().eq('tenant_id',T.id).single(),allRows('employees'),allRows('payroll_runs'),allRows('payroll_run_items')]);if(q[0].error)throw q[0].error;d={app:'payroll-supabase',v:1,date:new Date().toISOString(),company:T.name,settings:q[0].data,employees:q[1],runs:q[2],items:q[3]}}catch(e){say(e.message);return}
+ var u=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='payroll-backup-'+stamp()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);say('Backup downloaded.',1)}
+function rdFile(i){var f=i.files&&i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var o;try{o=JSON.parse(r.result)}catch(e){say('That is not a valid backup file.');return}if(!o||o.app!=='payroll-supabase'||!Array.isArray(o.employees)||!Array.isArray(o.runs)||!Array.isArray(o.items)||!o.settings){say('That file is not a backup from this app.');return}PEND=o;render()};r.readAsText(f)}
+async function doRestore(){var o=PEND,t=T.id,uid=U.id,i;
+ try{await mkSnap('Before restore');var d=await sb.from('payroll_runs').delete().eq('tenant_id',t);if(d.error)throw d.error;
+  var emps=o.employees.map(function(e){return Object.assign({},e,{tenant_id:t})});for(i=0;i<emps.length;i+=200){var r1=await sb.from('employees').upsert(emps.slice(i,i+200));if(r1.error)throw r1.error}
+  var st=Object.assign({},o.settings);delete st.tenant_id;delete st.updated_at;var s1=await sb.from('tenant_settings').update(st).eq('tenant_id',t);if(s1.error)throw s1.error;
+  var runs=o.runs.map(function(r){return Object.assign({},r,{tenant_id:t,created_by:uid,approved_by:r.approved_by?uid:null})});for(i=0;i<runs.length;i+=200){var r2=await sb.from('payroll_runs').insert(runs.slice(i,i+200));if(r2.error)throw r2.error}
+  var its=o.items.map(function(x){return Object.assign({},x,{tenant_id:t})});for(i=0;i<its.length;i+=200){var r3=await sb.from('payroll_run_items').insert(its.slice(i,i+200));if(r3.error)throw r3.error}
+ }catch(e){say('Restore stopped: '+e.message);return}
+ PEND=null;RD=true;await sb.auth.signOut()}
+async function bkData(){var q=await Promise.all([sb.from('tenant_settings').select().eq('tenant_id',T.id).single(),allRows('employees'),allRows('payroll_runs'),allRows('payroll_run_items')]);if(q[0].error)throw q[0].error;return{app:'payroll-supabase',v:1,date:new Date().toISOString(),company:T.name,settings:q[0].data,employees:q[1],runs:q[2],items:q[3]}}
+async function mkSnap(label){var d=await bkData(),r=await sb.from('tenant_snapshots').insert({tenant_id:T.id,label:label,data:d});if(r.error)throw r.error;var old=await sb.from('tenant_snapshots').select('id').eq('tenant_id',T.id).order('created_at',{ascending:false}).range(10,200);if(old.data&&old.data.length)await sb.from('tenant_snapshots').delete().in('id',old.data.map(function(x){return x.id}))}
+async function snapNow(){try{await mkSnap('Manual');say('Restore point created.',1);await refresh()}catch(e){say(e.message+' (Run supabase_snapshots.sql in the SQL Editor first.)')}}
+async function snapRestore(id){var r=await sb.from('tenant_snapshots').select('data').eq('id',id).single();if(r.error){say(r.error.message);return}PEND=r.data.data;render()}
+async function snapDel(id){var r=await sb.from('tenant_snapshots').delete().eq('id',id);if(r.error){say(r.error.message);return}await refresh()}
+function snapV(){return'<div class="card sc"><h2>Restore points</h2><p class="k">Quick snapshots of this company’s data (latest 10). One is created automatically before every restore.</p><button class="b g" onclick="snapNow()">Create restore point now</button>'+(SNAPS.length?'<table style="margin-top:10px"><tr><th>Created</th><th>Type</th><th></th></tr>'+SNAPS.map(function(x){return'<tr><td>'+esc(fdt(x.created_at))+'</td><td>'+esc(x.label)+'</td><td class="n"><button class="l" onclick="snapRestore(\''+x.id+'\')">Restore</button><button class="l bad" onclick="snapDel(\''+x.id+'\')">Delete</button></td></tr>'}).join('')+'</table>':'<div class="k" style="padding-top:10px">No restore points yet.</div>')+'</div>'}
+boot();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
