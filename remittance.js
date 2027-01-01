@@ -8,9 +8,10 @@ var RATE={sssEr:0.10,ecLow:10,ecHigh:30,ecFrom:15000,regularMax:20000,hdmfEr:0.0
 var MON='',REP=null,NAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function r2(x){return Math.round((x+Number.EPSILON)*100)/100}
 function label(k){var a=k.split('-');return NAMES[a[1]-1]+' '+a[0]}
-function months(){var d={};RUNS.forEach(function(r){if(ap(r))d[r.period_to.slice(0,7)]=1});return Object.keys(d).sort().reverse()}
-function runsOf(k){return RUNS.filter(function(r){return ap(r)&&r.period_to.slice(0,7)===k})}
-function complete(k){return runsOf(k).some(function(r){return eom(r.period_to)})}
+function months(){var d={};RUNS.forEach(function(r){if(ap(r))d[monthOf(r)]=1});return Object.keys(d).sort().reverse()}
+function runsOf(k){return RUNS.filter(function(r){return ap(r)&&monthOf(r)===k})}
+function complete(k){var R=runsOf(k),f=C.frequency;if(f==='semi-monthly')return R.some(function(r){return cutOf(r)===1})&&R.some(function(r){return cutOf(r)===2});if(f==='monthly')return R.length>0;
+ return R.some(function(r){var x=r.period_to.split('-'),n=new Date(+x[0],x[1]-1,+x[2]+(f==='weekly'?7:1));return n.getMonth()!==x[1]-1})}
 function credit(basic){if(basic<=0||!SS.length)return null;var y=Math.max.apply(null,SS.map(function(a){return a.effective_year})),hit=null;
  SS.filter(function(a){return a.effective_year===y}).sort(function(a,b){return a.comp_from-b.comp_from}).forEach(function(a){if(hit===null||basic>=+a.comp_from)hit=a});return hit}
 function line(kind,x){var b=x.basic,ee=r2(x.ee),want=0,er=0,o={name:x.name,basic:r2(b),ee:ee};
@@ -25,7 +26,7 @@ function sum(rows,k){return r2(rows.reduce(function(a,o){return a+num(o[k])},0))
 function title(){return KIND[REP.kind]+' remittance report for '+label(REP.month)+(complete(REP.month)?'':' (PARTIAL)')}
 function table(){var c=cols(REP.kind),R=REP.rows;
  return'<table style="width:100%;border-collapse:collapse"><tr><th>No.</th><th>Employee</th>'+c.map(function(x){return'<th class="n">'+x[1]+'</th>'}).join('')+'</tr>'+R.map(function(o,i){return'<tr><td>'+(i+1)+'</td><td>'+esc(o.name)+(o.diff?' *':'')+'</td>'+c.map(function(x){return'<td class="n">'+m(o[x[0]])+'</td>'}).join('')+'</tr>'}).join('')+'<tr class="tot"><td></td><td>TOTAL</td>'+c.map(function(x){return'<td class="n">'+m(sum(R,x[0]))+'</td>'}).join('')+'</tr></table>'}
-function notes(){var n=[];if(!complete(REP.month))n.push('Partial: no approved payroll reaches the end of this month yet, so these amounts are not final.');
+function notes(){var n=[];if(!complete(REP.month))n.push('Partial: not every payroll for this month is approved yet, so these amounts are not final.');
  if(REP.rows.some(function(o){return o.diff}))n.push('* The amount deducted differs from the computed monthly share. Check this employee before you remit.');
  return n.map(function(t){return'<p style="color:#b45309;font-weight:600;margin:10px 0 0">'+t+'</p>'}).join('')}
 function head(){return'<div style="text-align:center;margin-bottom:10px"><div style="font-weight:700;font-size:18px">'+esc(CP.company_name||T.name)+'</div><div>'+esc(CP.address||'')+'</div><div style="font-weight:700;margin-top:6px">'+esc(title())+'</div></div>'}
